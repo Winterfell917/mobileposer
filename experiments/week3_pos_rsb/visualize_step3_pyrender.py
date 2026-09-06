@@ -203,6 +203,12 @@ def main():
     parser.add_argument("--max-frames", type=int, default=0, help="Cap video length; 0 = full sequence")
     parser.add_argument("--no-video", action="store_true")
     parser.add_argument("--no-stills", action="store_true")
+    parser.add_argument(
+        "--out-dir",
+        type=str,
+        default="experiments/week3_pos_rsb/outputs/figures/step3_pyrender",
+        help="PNG/MP4 output directory (use a separate folder for 0–180 Pred-pack runs)",
+    )
     args = parser.parse_args()
 
     os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
@@ -219,7 +225,7 @@ def main():
     keys = parse_panels(args.panels, bool(args.include_none))
     cfg = load_config(resolve_path(args.config))
     set_seed(cfg["experiment"]["seed"])
-    out_dir = resolve_path("experiments/week3_pos_rsb/outputs/figures/step3_pyrender")
+    out_dir = resolve_path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     device = torch.device(cfg["train"]["device"] if torch.cuda.is_available() else "cpu")
@@ -249,6 +255,10 @@ def main():
     acc_scale = float(cfg["data"]["acc_scale"])
     offset_range = float(cfg["data"]["offset_range_deg"])
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
+    print(
+        f"protocol euler=[{lo_deg},{hi_deg}]  Pred-pack for pred_seq  "
+        f"combo={args.combo}  out={out_dir}"
+    )
     seed = int(cfg["experiment"]["seed"])
     seq_ids = [int(x) for x in args.seq_ids.split(",") if x.strip() != ""]
 
