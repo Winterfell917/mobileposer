@@ -22,6 +22,7 @@ from dataset import (
     make_rms_features,
     mask_ori_channels,
     offset_euler_bounds,
+    offset_mode_from_cfg,
     resolve_path,
     sample_random_offsets,
     select_rms_features,
@@ -60,6 +61,7 @@ def _inject_pair(
     hi_deg: float | None = None,
     yaw_align: bool = False,
     yaw_ref_slot: int = YAW_REF_SLOT,
+    offset_mode: str = "haar",
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Return (x[T,24], R_BS_watch[3,3], R_BS_phone[3,3]). Seed is window-level.
 
@@ -70,10 +72,12 @@ def _inject_pair(
     w_idx, p_idx = combo_to_indices(int(y_watch), int(y_phone))
     gen = torch.Generator().manual_seed(int(seed))
     r_w = sample_random_offsets(
-        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg,
+        mode=offset_mode,
     )[0]
     r_p = sample_random_offsets(
-        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg,
+        mode=offset_mode,
     )[0]
     sl = slice(int(start), int(start) + int(window_len))
     acc_w = acc[sl, w_idx]
@@ -104,11 +108,12 @@ def _inject_window(
     hi_deg: float | None = None,
     yaw_align: bool = False,
     yaw_ref_slot: int = YAW_REF_SLOT,
+    offset_mode: str = "haar",
 ) -> torch.Tensor:
     x, _, _ = _inject_pair(
         acc, ori, start, window_len, y_watch, y_phone,
         offset_range_deg, acc_scale, seed, lo_deg, hi_deg,
-        yaw_align, yaw_ref_slot,
+        yaw_align, yaw_ref_slot, offset_mode,
     )
     return x
 
@@ -133,6 +138,7 @@ class AmassRmsPosDataset(Dataset):
         mask_ori: bool = False,
         yaw_align: bool = False,
         yaw_ref_slot: int = YAW_REF_SLOT,
+        offset_mode: str = "haar",
     ):
         self.sequences = sequences
         self.index = index.long()
@@ -141,6 +147,7 @@ class AmassRmsPosDataset(Dataset):
         self.offset_range_deg = float(offset_range_deg)
         self.offset_lo_deg = float(lo_deg)
         self.offset_hi_deg = None if hi_deg is None else float(hi_deg)
+        self.offset_mode = str(offset_mode or "haar")
         self.seed = int(seed)
         self.feat_mode = feat_mode or "full"
         self.mask_ori = bool(mask_ori)
@@ -172,6 +179,7 @@ class AmassRmsPosDataset(Dataset):
             self.offset_hi_deg,
             self.yaw_align,
             self.yaw_ref_slot,
+            self.offset_mode,
         )
         x = select_rms_features(x, self.feat_mode)
         if self.mean is not None:
@@ -203,6 +211,7 @@ class ImuposerRmsPosDataset(Dataset):
         mask_ori: bool = False,
         yaw_align: bool = False,
         yaw_ref_slot: int = YAW_REF_SLOT,
+        offset_mode: str = "haar",
     ):
         self.sequences = sequences
         self.index = index.long()  # [N, 2] seq, start
@@ -211,6 +220,7 @@ class ImuposerRmsPosDataset(Dataset):
         self.offset_range_deg = float(offset_range_deg)
         self.offset_lo_deg = float(lo_deg)
         self.offset_hi_deg = None if hi_deg is None else float(hi_deg)
+        self.offset_mode = str(offset_mode or "haar")
         self.seed = int(seed)
         self.y_watch = int(y_watch)
         self.y_phone = int(y_phone)
@@ -244,6 +254,7 @@ class ImuposerRmsPosDataset(Dataset):
             self.offset_hi_deg,
             self.yaw_align,
             self.yaw_ref_slot,
+            self.offset_mode,
         )
         x = select_rms_features(x, self.feat_mode)
         x = (x - self.mean) / self.std
@@ -273,6 +284,7 @@ class AmassRmsCascadeDataset(Dataset):
         seed: int,
         lo_deg: float = 0.0,
         hi_deg: float | None = None,
+        offset_mode: str = "haar",
     ):
         self.sequences = sequences
         self.index = index.long()
@@ -281,6 +293,7 @@ class AmassRmsCascadeDataset(Dataset):
         self.offset_range_deg = float(offset_range_deg)
         self.offset_lo_deg = float(lo_deg)
         self.offset_hi_deg = None if hi_deg is None else float(hi_deg)
+        self.offset_mode = str(offset_mode or "haar")
         self.seed = int(seed)
 
     def __len__(self) -> int:
@@ -294,6 +307,7 @@ class AmassRmsCascadeDataset(Dataset):
             acc, ori, start, self.window_len, yw, yp,
             self.offset_range_deg, self.acc_scale, seed,
             self.offset_lo_deg, self.offset_hi_deg,
+            offset_mode=self.offset_mode,
         )
         return (
             x,
@@ -322,6 +336,7 @@ class ImuposerRmsCascadeDataset(Dataset):
         y_phone: int,
         lo_deg: float = 0.0,
         hi_deg: float | None = None,
+        offset_mode: str = "haar",
     ):
         self.sequences = sequences
         self.index = index.long()
@@ -330,6 +345,7 @@ class ImuposerRmsCascadeDataset(Dataset):
         self.offset_range_deg = float(offset_range_deg)
         self.offset_lo_deg = float(lo_deg)
         self.offset_hi_deg = None if hi_deg is None else float(hi_deg)
+        self.offset_mode = str(offset_mode or "haar")
         self.seed = int(seed)
         self.y_watch = int(y_watch)
         self.y_phone = int(y_phone)
@@ -345,6 +361,7 @@ class ImuposerRmsCascadeDataset(Dataset):
             acc, ori, start, self.window_len, self.y_watch, self.y_phone,
             self.offset_range_deg, self.acc_scale, seed,
             self.offset_lo_deg, self.offset_hi_deg,
+            offset_mode=self.offset_mode,
         )
         return (
             x,
@@ -446,6 +463,7 @@ def compute_norm_stats(
     feat_mode: str = "full",
     yaw_align: bool = False,
     yaw_ref_slot: int = YAW_REF_SLOT,
+    offset_mode: str = "haar",
 ) -> Dict[str, torch.Tensor]:
     """Streaming mean/std over train windows (optionally subsampled)."""
     dim = feat_dim_for_mode(feat_mode)
@@ -467,7 +485,7 @@ def compute_norm_stats(
         seed_i = amass_seed_offset(seq_i, yw, yp, seed, start)
         x = _inject_window(
             acc, ori, start, window_len, yw, yp, offset_range_deg, acc_scale, seed_i,
-            lo_deg, hi_deg, yaw_align, yaw_ref_slot,
+            lo_deg, hi_deg, yaw_align, yaw_ref_slot, offset_mode,
         )
         x = select_rms_features(x, feat_mode)
         sum_x += x.sum(dim=0)
@@ -486,6 +504,7 @@ def offset_kwargs_from_cfg(cfg: dict) -> dict:
         "offset_range_deg": cfg["data"]["offset_range_deg"],
         "lo_deg": lo_deg,
         "hi_deg": hi_deg,
+        "offset_mode": offset_mode_from_cfg(cfg["data"]),
     }
 
 
@@ -497,18 +516,15 @@ def make_amass_rms_loaders(
     yaw_align: bool = False,
 ):
     sequences = pack["sequences"]
-    lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
     common = dict(
         window_len=cfg["data"]["window_len"],
         acc_scale=cfg["data"]["acc_scale"],
-        offset_range_deg=cfg["data"]["offset_range_deg"],
         seed=cfg["experiment"]["seed"],
         mean=stats["mean"],
         std=stats["std"],
-        lo_deg=lo_deg,
-        hi_deg=hi_deg,
         feat_mode=feat_mode,
         yaw_align=yaw_align,
+        **offset_kwargs_from_cfg(cfg),
     )
     train_ds = AmassRmsPosDataset(
         sequences,

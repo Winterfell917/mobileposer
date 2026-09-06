@@ -39,6 +39,7 @@ from dataset import (  # noqa: E402
     geodesic_angle_deg,
     load_config,
     make_device_features,
+    offset_mode_from_cfg,
     resolve_path,
     sample_random_offsets,
     set_seed,
@@ -101,6 +102,7 @@ def main():
     stride = cfg["data"]["test_stride"]
     acc_scale = cfg["data"]["acc_scale"]
     offset_range = float(cfg["data"]["offset_range_deg"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
 
     # collectors
     a_err = []  # D5-A
@@ -123,7 +125,7 @@ def main():
                 continue
 
             for start in range(0, t_len - window_len + 1, stride):
-                r_sb = sample_random_offsets(1, offset_range, generator=gen)[0]
+                r_sb = sample_random_offsets(1, offset_range, generator=gen, mode=offset_mode)[0]
                 acc_w = acc_clean[start : start + window_len]
                 ori_w = ori_clean[start : start + window_len]
                 acc_obs, ori_obs = apply_mount_offset(acc_w, ori_w, r_sb)

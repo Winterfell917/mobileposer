@@ -46,6 +46,7 @@ from dataset import (  # noqa: E402  week2
     load_config,
     make_device_features,
     make_week1_dual_features,
+    offset_mode_from_cfg,
     resolve_path,
     sample_random_offsets,
     set_seed,
@@ -167,6 +168,7 @@ def eval_sequences(
     fps: float,
     acc_scale: float,
     offset_range: float,
+    offset_mode: str,
     gen: torch.Generator,
     w2_mean: torch.Tensor,
     w2_std: torch.Tensor,
@@ -200,8 +202,8 @@ def eval_sequences(
                 ap = acc_all[start : start + window_len, p_idx]
                 op = ori_all[start : start + window_len, p_idx]
 
-                r_w = sample_random_offsets(1, offset_range, generator=gen)[0]
-                r_p = sample_random_offsets(1, offset_range, generator=gen)[0]
+                r_w = sample_random_offsets(1, offset_range, generator=gen, mode=offset_mode)[0]
+                r_p = sample_random_offsets(1, offset_range, generator=gen, mode=offset_mode)[0]
                 aw_o, ow_o = apply_mount_offset(aw, ow, r_w)
                 ap_o, op_o = apply_mount_offset(ap, op, r_p)
 
@@ -375,6 +377,7 @@ def main():
     fps = float(cfg["data"]["fps"])
     acc_scale = float(cfg["data"]["acc_scale"])
     offset_range = float(cfg["data"]["offset_range_deg"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
     combos = [tuple(c) for c in cfg["eval"]["downstream_combos"]]
 
     common_kw = dict(
@@ -386,6 +389,7 @@ def main():
         fps=fps,
         acc_scale=acc_scale,
         offset_range=offset_range,
+        offset_mode=offset_mode,
         w2_mean=w2_mean,
         w2_std=w2_std,
         w1_mean=w1_mean,

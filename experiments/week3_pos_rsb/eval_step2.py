@@ -36,6 +36,8 @@ from dataset import (  # noqa: E402
     geodesic_angle_deg,
     load_config,
     load_norm_stats,
+    offset_mode_from_cfg,
+    offset_protocol_text,
     resolve_path,
     set_seed,
     sides_to_abs_slots,
@@ -388,12 +390,13 @@ def main():
         "protocol": (
             "Cascade: step1 Pred slot → Week2 dual R_SB. "
             "R_MS=R_MB@R_BS window-constant, a_M unchanged. "
-            "XYZ Euler per axis Uniform[lo, hi] deg. "
-            "None=I; pred_window=step1 per window; pred_seq=majority slot; "
+            + offset_protocol_text(cfg["data"])
+            + " None=I; pred_window=step1 per window; pred_seq=majority slot; "
             "gt_slot=oracle position into Week2; oracle R_SB=0°."
         ),
         "pos_checkpoint": str(pos_ckpt),
         "rot_checkpoint": str(rot_ckpt),
+        "offset_mode": offset_mode_from_cfg(cfg["data"]),
         "offset_range_deg": cfg["data"]["offset_range_deg"],
         "offset_euler_lo_deg": cfg["data"].get("offset_euler_lo_deg", 0.0),
         "offset_euler_hi_deg": cfg["data"].get("offset_euler_hi_deg", cfg["data"]["offset_range_deg"]),

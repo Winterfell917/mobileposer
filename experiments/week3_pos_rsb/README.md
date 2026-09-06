@@ -5,12 +5,12 @@
 > **Week2**：位置 **已知**，估 \(R_{SB}\)  
 > **Week3**：输入只有 \(a_M, R_{MS}\)，\(R_{SB}\) **未知**；先位置，再外参，再姿态
 >
-> **对外口径（2026-09-03 起）：** \(R_{BS}\) **窗内恒定、序列内可变**；XYZ 欧拉**每个轴均匀 \([0^\circ, 180^\circ]\)**（不是旧的 \(\pm 45^\circ\)，也不是轴角幅度 180°）。  
-> 下方第 1–3 步结果表若未另行标明，仍是 **\(\pm 45^\circ\)** 旧采样（现成权重的训练分布）。  
-> **\([0^\circ, 180^\circ]\) 零样本（±45° 权重、未重训）**见「零样本评测」；JSON 在 `outputs/logs/euler180/`。  
-> **\([0^\circ, 180^\circ]\) 重训后评测**见文末「重训评测」；JSON 在 `outputs/logs/euler180_retrain/`。  
+> **对外口径（代码，2026-09-06 起）：** \(R_{BS}\) **窗内恒定、序列内可变**；默认 **Haar 均匀 SO(3)**（单位四元数），不是欧拉各轴 \([0,180]\)，也不是轴角 \(\theta\sim U[0,180^\circ]\)。None 列测地线均值应约 **127°**。复现旧表把 yaml `offset_mode` 设回 `euler`。  
+> **本 README 第 1–3 步数字表仍是欧拉各轴 \([0,180]\)**（零样本 `euler180/`、重训 `euler180_retrain/`）。Haar 必须从零重训第 1/2 步，JSON 另开目录（例如 `outputs/logs/haar/`），**不要覆盖** `euler180_retrain/`。  
+> 下方第 1–3 步结果表若未另行标明，是 **\(\pm 45^\circ\)** 旧采样。  
+> **\([0^\circ, 180^\circ]\) 零样本（±45° 权重、未重训）**见「零样本评测」；**\([0^\circ, 180^\circ]\) 重训**见「重训评测」。  
 > **Q4 槽位消融**见「Q4：错槽外参」；JSON 在 `outputs/logs/ablation_q4/`（只评、不重训）。  
-> 四套 JSON **不要混用**：`outputs/logs/metrics_*.json` = ±45°；`euler180/` = 零样本；`euler180_retrain/` = 重训；`ablation_q4/` = 槽位消融。  
+> 四套 JSON **不要混用**：`outputs/logs/metrics_*.json` = ±45°；`euler180/` = 零样本；`euler180_retrain/` = 欧拉重训；`ablation_q4/` = 槽位消融。Haar 评测未写入本表。  
 > 不要与 08-14/08-15「整段序列一个 \(R_{BS}\)」旧表混用。旧 ±45° 权重备份：`outputs/checkpoints/euler45/`、`week2_rot_ext/outputs/checkpoints/euler45/`。旧整段协议备份：`outputs/checkpoints/seq_constant/`。
 
 ## 第 1 步：未知朝向推测设备位置
@@ -21,9 +21,24 @@
 R_{MS} = R_{MB}\, R_{BS},\quad a_M \text{ 不变}
 \]
 
-- 表 / 机各自独立随机 \(R_{BS}\)（XYZ 欧拉**每个轴**均匀 \([0^\circ, 180^\circ]\)）
+- 表 / 机各自独立随机 \(R_{BS}\)（默认 **Haar 均匀四元数**；`offset_mode: euler` 时才是各轴 \([0,180]\)）
 - **一个窗（90 帧）内 \(R_{BS}\) 恒定**；同一条序列的不同窗可以不同
 - 网络 **看不到** \(R_{BS}\)，只输出手表左右腕、手机左右袋
+
+### \(R_{BS}\) 怎么抽（Haar vs 欧拉）
+
+要「覆盖全 SO(3)」有两层，别混：**集合上每个旋转都能抽到**，以及 **按体积均匀抽（Haar）**。
+
+| 做法 | 能否抽到任意朝向 | 是否均匀 | 相对 \(I\) 测地线均值 |
+|------|------------------|----------|----------------------:|
+| 欧拉各轴 \([0,180]\)（本 README 结果表） | 否（正欧拉盒） | 否，还偏向大角 | ~137° |
+| 欧拉各轴 \(\pm 180^\circ\) | 基本能（有重复参数） | 否（边角/万向节锁偏密） | ~126° |
+| 轴均匀 + \(\theta\sim U[0,180^\circ]\) | 能 | 否（小角过多） | — |
+| **均匀单位四元数（现行 yaml `offset_mode: haar`）** | **能** | **能** | **~127°** |
+
+实现：\(q\sim\mathcal{N}(0,I_4)\) 再 \(L_2\) 归一化，转旋转矩阵。\(q\) 与 \(-q\) 是同一旋转。这等价于轴在球面均匀、转角密度 \(p(\theta)=(1-\cos\theta)/\pi\)（\(\theta\in[0,\pi]\)）。**不要**再筛「幅度 ≤ 180°」，轴角本身就在 \([0,\pi]\)。
+
+其余协议不变：\(R_{MS}=R_{MB}R_{BS}\)，**\(a_M\) 不拧**；窗内恒定。欧拉路径留在 `offset_mode: euler` 以便复现本文件数字。Haar 对现成 \([0,180]\) 权是 OOD，必须从零重训第 1/2 步后再评。
 
 ## 实验决策
 
@@ -34,7 +49,7 @@ R_{MS} = R_{MB}\, R_{BS},\quad a_M \text{ 不变}
 | 手机位置 | 0=左袋(LP), 1=右袋(RP) |
 | 输入 | 每设备 `acc(3)+ori_flat(9)` ×2 → **24 维** |
 | 窗长 / 训练步长 | 90 帧 / 15 帧（约 3s @30FPS） |
-| 朝向 | **未知**：\(R_{MS}=R_{MB}R_{BS}\)，\(a_M\) 不拧；\(R_{BS}\) **窗内恒定**；欧拉每轴 \([0^\circ,180^\circ]\) |
+| 朝向 | **未知**：\(R_{MS}=R_{MB}R_{BS}\)，\(a_M\) 不拧；\(R_{BS}\) **窗内恒定**；默认 Haar 四元数（结果表仍是欧拉各轴 \([0,180]\)） |
 | 训练 | AMASS 合成（每条序列枚举 4 种佩戴组合，在线注入 \(R_{BS}\)） |
 | 测试 | IMUPoser 录制流当作 \(R_{MB}\) 再 inject（与 Week2 D5 一致） |
 | 主指标 | **Joint Accuracy**（手表+手机都对） |
@@ -97,7 +112,7 @@ python experiments/week3_pos_rsb/eval.py \
 - `metrics_test_{lw_lp,lw_rp,rw_lp,rw_rp}.json`
 - `metrics_summary.json` / `metrics_step1.json`
 
-现行 yaml 已是每轴 \([0^\circ,180^\circ]\)。评测务必换目录，避免覆盖 ±45° JSON：
+现行 yaml 默认 `offset_mode: haar`。复现本文件欧拉表时设 `offset_mode: euler`。Haar 评测换新目录（例如 `outputs/logs/haar/`），不要覆盖 `euler180_retrain/`：
 
 ```bash
 # 零样本（±45° 权重）：outputs/logs/euler180/
@@ -799,7 +814,7 @@ GT-slot / Pred-seq 与重训第 2 步表对齐（20.70° / 21.03°）。Random �
 - 不要把本表写进 ±45° 第 2 步，也不要覆盖 `euler180_retrain/metrics_step2.json`。
 
 ## 已知注意点
-- **口径：** 现行是 \(R_{BS}\) 窗内恒定，XYZ 欧拉**每个轴均匀 \([0^\circ, 180^\circ]\)**。旧 \(\pm 45^\circ\) 表（Joint 0.90、真机 Pred 7.47 cm 等）是小安装角训练分布；零样本 JSON 在 `outputs/logs/euler180/`；**重训后** JSON 在 `outputs/logs/euler180_retrain/`（真机 Pred **8.56 cm**）；**Q4 槽位消融** JSON 在 `outputs/logs/ablation_q4/`（AMASS Random **49.8°**，不做 4.6）。旧整段协议数字（AMASS Joint 0.832、真机姿态 11.6→6.6 cm 等）也不要写进本周汇报。
+- **口径：** 代码默认是 Haar 均匀 SO(3)。本文件数字仍是 \(R_{BS}\) 窗内恒定 + XYZ 欧拉各轴 \([0^\circ,180^\circ]\)。旧 \(\pm 45^\circ\) 表在 `outputs/logs/metrics_*.json`；零样本 `euler180/`；欧拉重训 `euler180_retrain/`（真机 Pred **8.56 cm**）；Q4 `ablation_q4/`。Haar 评测不要覆盖这些目录。旧整段协议数字不要写进本周汇报。
 - IMUPoser 官方数据是 5 路全开；测试时把录制 ori 当作 \(R_{MB}\) 再乘随机 \(R_{BS}\)。
 - 与 Week1 对照时，输入模态也不相同（gyro vs \(R_{MS}\)），AMASS Val 是更干净的「只改朝向协议」对照。
 - 第 2 步外参网与位置网 **各自归一化**：勿把 Week3 `norm_stats.pt` 喂给 Week2 dual。

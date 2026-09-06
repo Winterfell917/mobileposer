@@ -115,7 +115,7 @@ def _euler_xyz_to_matrix(euler: torch.Tensor) -> torch.Tensor:
 
 
 def offset_euler_bounds(data_cfg: Dict[str, Any]) -> Tuple[float, float]:
-    """XYZ Euler per-axis Uniform[lo, hi] degrees from config.
+    """XYZ Euler per-axis Uniform[lo, hi] degrees (only used if offset_mode=euler).
 
     Default is ``[0, offset_range_deg]``. Legacy ±45: lo=-45, hi=45.
     """
@@ -128,6 +128,44 @@ def offset_euler_bounds(data_cfg: Dict[str, Any]) -> Tuple[float, float]:
     )
 
 
+def offset_mode_from_cfg(data_cfg: Dict[str, Any]) -> str:
+    return str(data_cfg.get("offset_mode", "haar")).strip().lower()
+
+
+def offset_protocol_text(data_cfg: Dict[str, Any]) -> str:
+    mode = offset_mode_from_cfg(data_cfg)
+    if mode == "haar":
+        return (
+            "Haar-uniform SO(3) via unit quaternion (q~N(0,I) on R^4, L2-normalize). "
+            "Not Euler, not Uniform[0,180] axis-angle. Geodesic-to-I mean ~127°."
+        )
+    lo, hi = offset_euler_bounds(data_cfg)
+    return f"XYZ Euler per axis Uniform[{lo}, {hi}] deg (not Haar)"
+
+
+def sample_haar_so3(
+    n: int,
+    generator: torch.Generator | None = None,
+    device: torch.device | None = None,
+) -> torch.Tensor:
+    """Haar-uniform rotations [n, 3, 3] from Gaussian unit quaternions."""
+    q = torch.empty(n, 4, device=device)
+    q.normal_(generator=generator)
+    q = q / q.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    w, x, y, z = q.unbind(-1)
+    r = q.new_empty(n, 3, 3)
+    r[:, 0, 0] = 1 - 2 * (y * y + z * z)
+    r[:, 0, 1] = 2 * (x * y - z * w)
+    r[:, 0, 2] = 2 * (x * z + y * w)
+    r[:, 1, 0] = 2 * (x * y + z * w)
+    r[:, 1, 1] = 1 - 2 * (x * x + z * z)
+    r[:, 1, 2] = 2 * (y * z - x * w)
+    r[:, 2, 0] = 2 * (x * z - y * w)
+    r[:, 2, 1] = 2 * (y * z + x * w)
+    r[:, 2, 2] = 1 - 2 * (x * x + y * y)
+    return r
+
+
 def sample_random_offsets(
     n: int,
     offset_range_deg: float,
@@ -135,12 +173,14 @@ def sample_random_offsets(
     device: torch.device | None = None,
     lo_deg: float | None = None,
     hi_deg: float | None = None,
+    mode: str | None = None,
 ) -> torch.Tensor:
-    """XYZ Euler, each axis Uniform[lo_deg, hi_deg] degrees → [n, 3, 3].
-
-    Default interval is ``[0, offset_range_deg]`` (not ±range).
-    Legacy ±45: ``lo_deg=-45, hi_deg=45``.
-    """
+    """Sample R_SB as [n, 3, 3]. Default ``haar``; ``euler`` uses Uniform[lo, hi]."""
+    mode_s = (mode or "haar").strip().lower()
+    if mode_s == "haar":
+        return sample_haar_so3(n, generator=generator, device=device)
+    if mode_s != "euler":
+        raise ValueError(f"unknown offset mode: {mode}")
     if lo_deg is None:
         lo_deg = 0.0
     if hi_deg is None:

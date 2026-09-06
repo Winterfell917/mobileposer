@@ -34,6 +34,8 @@ from dataset import (  # noqa: E402
     geodesic_angle_deg,
     load_config,
     load_norm_stats,
+    offset_mode_from_cfg,
+    offset_protocol_text,
     resolve_path,
     set_seed,
     sides_to_abs_slots,
@@ -213,10 +215,8 @@ def main():
             raise FileNotFoundError(p)
 
     print(
-        "Q4 slot ablation (eval only). 180° convention: XYZ Euler per axis "
-        f"Uniform[{cfg['data'].get('offset_euler_lo_deg', 0)},"
-        f"{cfg['data'].get('offset_euler_hi_deg', 180)}] "
-        "(NOT axis-angle magnitude)."
+        "Q4 slot ablation (eval only). "
+        + offset_protocol_text(cfg["data"])
     )
 
     pos_stats = load_norm_stats(pos_stats_pt)
@@ -265,15 +265,17 @@ def main():
     out: Dict[str, Any] = {
         "protocol": (
             "Frozen dual; IMU features unchanged; only slot one-hot changes. "
-            "XYZ Euler per axis Uniform[lo, hi]. random=4.2; swap=4.3; zero=4.4."
+            + offset_protocol_text(cfg["data"])
+            + " random=4.2; swap=4.3; zero=4.4."
         ),
         "pos_checkpoint": str(pos_ckpt),
         "rot_checkpoint": str(rot_ckpt),
+        "offset_mode": offset_mode_from_cfg(cfg["data"]),
         "offset_euler_lo_deg": cfg["data"].get("offset_euler_lo_deg", 0.0),
         "offset_euler_hi_deg": cfg["data"].get("offset_euler_hi_deg", 180.0),
         "note": (
-            "Suggestion 2 already trained at Euler-per-axis [0,180], not "
-            "axis-angle magnitude 180. Do not rerun unless advisor wants the other 180."
+            "Existing Q4 JSON in ablation_q4/ is Euler [0,180] retrain dual. "
+            "Haar injection needs a new log dir and Haar-trained dual."
         ),
     }
 

@@ -42,7 +42,7 @@ from cascade_pose import (  # noqa: E402
     run_pose,
     _err_dict,
 )
-from dataset import load_config, load_norm_stats, offset_euler_bounds, resolve_path, set_seed  # noqa: E402
+from dataset import load_config, load_norm_stats, offset_euler_bounds, offset_mode_from_cfg, offset_protocol_text, resolve_path, set_seed  # noqa: E402
 from dataset.pos_dataset import amass_seed_offset  # noqa: E402
 from models import PosClassifier, RotExtrinsicDualNet  # noqa: E402
 
@@ -82,6 +82,7 @@ def eval_source(
     desc: str,
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
+    offset_mode: str = "haar",
 ) -> Dict[str, Any]:
     keys = ("none", "pred_seq", "gt_slot", "oracle")
     pooled = {k: [] for k in keys}
@@ -127,6 +128,7 @@ def eval_source(
                 device=device,
                 lo_deg=lo_deg,
                 hi_deg=hi_deg,
+                offset_mode=offset_mode,
             )
             if pack is None:
                 continue
@@ -301,6 +303,7 @@ def main():
     acc_scale = float(cfg["data"]["acc_scale"])
     offset_range = float(cfg["data"]["offset_range_deg"])
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
     combos = _pose_combos(cfg)
     max_seqs = int(args.max_seqs or step3.get("pose_max_seqs", 12))
     seed = int(cfg["experiment"]["seed"])
@@ -318,11 +321,12 @@ def main():
             "Pred-seq packs those streams into predicted MobilePoser slots; "
             "None/GT-slot/Oracle pack anatomical GT slots. "
             "R_BS window-constant (piecewise). "
-            "XYZ Euler per axis Uniform[lo, hi] deg (not ±range)."
+            + offset_protocol_text(cfg["data"])
         ),
         "pos_checkpoint": str(pos_ckpt),
         "rot_checkpoint": str(rot_ckpt),
         "mobileposer_checkpoint": str(mp_ckpt),
+        "offset_mode": offset_mode,
         "offset_range_deg": offset_range,
         "offset_euler_lo_deg": lo_deg,
         "offset_euler_hi_deg": hi_deg,
@@ -368,6 +372,7 @@ def main():
             desc="pose AMASS",
             lo_deg=lo_deg,
             hi_deg=hi_deg,
+            offset_mode=offset_mode,
         )
         _print_block("AMASS", out["datasets"]["amass"])
 
@@ -399,6 +404,7 @@ def main():
             desc="pose IMUPoser",
             lo_deg=lo_deg,
             hi_deg=hi_deg,
+            offset_mode=offset_mode,
         )
         _print_block("IMUPoser", out["datasets"]["imuposer"])
 

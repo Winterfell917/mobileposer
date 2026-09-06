@@ -220,13 +220,14 @@ def inject_combo(
     seed: int,
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
+    offset_mode: str = "haar",
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     gen = torch.Generator().manual_seed(int(seed))
     r_w = sample_random_offsets(
-        1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+        1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg, mode=offset_mode
     )[0]
     r_p = sample_random_offsets(
-        1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+        1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg, mode=offset_mode
     )[0]
     acc_obs, ori_obs = apply_slot_offset(acc_all, ori_all, w_idx, r_w)
     acc_obs, ori_obs = apply_slot_offset(acc_obs, ori_obs, p_idx, r_p)
@@ -253,6 +254,7 @@ def inject_piecewise(
     window_len: int,
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
+    offset_mode: str = "haar",
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """R_BS constant inside each window_len segment, independent across segments."""
     t_len = acc_all.shape[0]
@@ -266,10 +268,10 @@ def inject_piecewise(
     for start, end in iter_segments(t_len, window_len):
         gen = torch.Generator().manual_seed(int(seed) + 100003 * int(start))
         r_w = sample_random_offsets(
-            1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+            1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg, mode=offset_mode
         )[0]
         r_p = sample_random_offsets(
-            1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+            1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg, mode=offset_mode
         )[0]
         sl = slice(start, end)
         acc_obs[sl, w_idx], ori_obs[sl, w_idx] = apply_mount_offset(
@@ -335,6 +337,7 @@ def cascade_calibrated(
     device: torch.device,
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
+    offset_mode: str = "haar",
 ) -> Optional[Dict[str, Any]]:
     """Return acc/ori for none / pred_seq / gt_slot / oracle.
 
@@ -346,7 +349,7 @@ def cascade_calibrated(
     """
     acc_obs, ori_obs, r_w_t, r_p_t = inject_piecewise(
         acc_all, ori_all, w_idx, p_idx, offset_range, seed, window_len,
-        lo_deg=lo_deg, hi_deg=hi_deg,
+        lo_deg=lo_deg, hi_deg=hi_deg, offset_mode=offset_mode,
     )
     segs = iter_segments(acc_obs.shape[0], window_len)
     if not segs:

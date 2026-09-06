@@ -30,8 +30,9 @@ data:
   # per-device: acc(3) + ori_flat(9) = 12; + slot one-hot(4) at model time
   feat_dim: 12
   n_slots: 4
-  # XYZ Euler, each axis Uniform[offset_euler_lo_deg, offset_euler_hi_deg].
-  # Not ±range, not axis-angle magnitude. Legacy ±45: lo=-45, hi=45.
+  # haar = uniform SO(3) via unit quaternion. euler = XYZ Uniform[lo, hi]
+  # (legacy [0,180] / ±45); not Haar. Rebuild amass_*.pt after switching.
+  offset_mode: haar
   offset_range_deg: 180.0
   offset_euler_lo_deg: 0.0
   offset_euler_hi_deg: 180.0

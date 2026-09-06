@@ -29,7 +29,7 @@ from cascade_pose import (  # noqa: E402
     pack_condition_imu,
     predict_pose_sequence,
 )
-from dataset import load_config, load_norm_stats, offset_euler_bounds, resolve_path, set_seed  # noqa: E402
+from dataset import load_config, load_norm_stats, offset_euler_bounds, offset_mode_from_cfg, offset_protocol_text, resolve_path, set_seed  # noqa: E402
 from dataset.pos_dataset import amass_seed_offset  # noqa: E402
 from models import PosClassifier, RotExtrinsicDualNet  # noqa: E402
 
@@ -295,6 +295,7 @@ def main():
     acc_scale = float(cfg["data"]["acc_scale"])
     offset_range = float(cfg["data"]["offset_range_deg"])
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
     seed = int(cfg["experiment"]["seed"])
     seq_ids = [int(x) for x in args.seq_ids.split(",") if x.strip() != ""]
 
@@ -328,6 +329,7 @@ def main():
             device=device,
             lo_deg=lo_deg,
             hi_deg=hi_deg,
+            offset_mode=offset_mode,
         )
         if pack is None:
             print(f"[warn] seq {sid} cascade failed")

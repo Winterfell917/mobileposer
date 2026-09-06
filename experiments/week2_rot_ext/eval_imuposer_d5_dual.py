@@ -38,6 +38,7 @@ from dataset import (  # noqa: E402
     geodesic_angle_deg,
     load_config,
     make_device_features,
+    offset_mode_from_cfg,
     resolve_path,
     sample_random_offsets,
     set_seed,
@@ -114,6 +115,7 @@ def main():
     stride = cfg["data"]["test_stride"]
     acc_scale = float(cfg["data"]["acc_scale"])
     offset_range = float(cfg["data"]["offset_range_deg"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
 
     a_watch: List[float] = []
     a_phone: List[float] = []
@@ -149,8 +151,8 @@ def main():
                 ap = acc_all[start : start + window_len, p_idx]
                 op = ori_all[start : start + window_len, p_idx]
 
-                r_w = sample_random_offsets(1, offset_range, generator=gen)[0]
-                r_p = sample_random_offsets(1, offset_range, generator=gen)[0]
+                r_w = sample_random_offsets(1, offset_range, generator=gen, mode=offset_mode)[0]
+                r_p = sample_random_offsets(1, offset_range, generator=gen, mode=offset_mode)[0]
                 aw_o, ow_o = apply_mount_offset(aw, ow, r_w)
                 ap_o, op_o = apply_mount_offset(ap, op, r_p)
 

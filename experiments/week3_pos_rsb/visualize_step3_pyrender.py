@@ -37,7 +37,7 @@ from cascade_pose import (  # noqa: E402
     pack_condition_imu,
     predict_pose_sequence,
 )
-from dataset import load_config, offset_euler_bounds, resolve_path, set_seed  # noqa: E402
+from dataset import load_config, offset_euler_bounds, offset_mode_from_cfg, offset_protocol_text, resolve_path, set_seed  # noqa: E402
 from dataset.pos_dataset import amass_seed_offset  # noqa: E402
 from pyrender_smpl import (  # noqa: E402
     PyrenderSMPL,
@@ -255,8 +255,9 @@ def main():
     acc_scale = float(cfg["data"]["acc_scale"])
     offset_range = float(cfg["data"]["offset_range_deg"])
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
     print(
-        f"protocol euler=[{lo_deg},{hi_deg}]  Pred-pack for pred_seq  "
+        f"protocol {offset_protocol_text(cfg['data'])}  Pred-pack for pred_seq  "
         f"combo={args.combo}  out={out_dir}"
     )
     seed = int(cfg["experiment"]["seed"])
@@ -303,6 +304,7 @@ def main():
                 device=device,
                 lo_deg=lo_deg,
                 hi_deg=hi_deg,
+                offset_mode=offset_mode,
             )
             if pack is None:
                 print(f"[warn] seq {sid} cascade failed")

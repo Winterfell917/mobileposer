@@ -116,10 +116,9 @@ def _euler_xyz_to_matrix(euler: torch.Tensor) -> torch.Tensor:
 
 
 def offset_euler_bounds(data_cfg: Dict[str, Any]) -> Tuple[float, float]:
-    """XYZ Euler per-axis Uniform[lo, hi] degrees from config.
+    """XYZ Euler per-axis Uniform[lo, hi] degrees (only used if offset_mode=euler).
 
-    Default is ``[0, offset_range_deg]``. Set ``offset_euler_lo_deg`` /
-    ``offset_euler_hi_deg`` to override (legacy ±45: lo=-45, hi=45).
+    Default is ``[0, offset_range_deg]``. Legacy ±45: lo=-45, hi=45.
     """
     rng = float(data_cfg["offset_range_deg"])
     lo = data_cfg.get("offset_euler_lo_deg")
@@ -130,6 +129,49 @@ def offset_euler_bounds(data_cfg: Dict[str, Any]) -> Tuple[float, float]:
     )
 
 
+def offset_mode_from_cfg(data_cfg: Dict[str, Any]) -> str:
+    """``haar`` (default) or ``euler``."""
+    return str(data_cfg.get("offset_mode", "haar")).strip().lower()
+
+
+def offset_protocol_text(data_cfg: Dict[str, Any]) -> str:
+    mode = offset_mode_from_cfg(data_cfg)
+    if mode == "haar":
+        return (
+            "Haar-uniform SO(3) via unit quaternion (q~N(0,I) on R^4, L2-normalize). "
+            "Not Euler, not Uniform[0,180] axis-angle. Geodesic-to-I mean ~127°."
+        )
+    lo, hi = offset_euler_bounds(data_cfg)
+    return f"XYZ Euler per axis Uniform[{lo}, {hi}] deg (not Haar)"
+
+
+def sample_haar_so3(
+    n: int,
+    generator: torch.Generator | None = None,
+    device: torch.device | None = None,
+) -> torch.Tensor:
+    """Haar-uniform rotations [n, 3, 3] from Gaussian unit quaternions.
+
+    Equivalent to uniform axis on S^2 and angle density
+    p(θ)=(1-cos θ)/π on [0, π]. q and -q are the same rotation.
+    """
+    q = torch.empty(n, 4, device=device)
+    q.normal_(generator=generator)
+    q = q / q.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    w, x, y, z = q.unbind(-1)
+    r = q.new_empty(n, 3, 3)
+    r[:, 0, 0] = 1 - 2 * (y * y + z * z)
+    r[:, 0, 1] = 2 * (x * y - z * w)
+    r[:, 0, 2] = 2 * (x * z + y * w)
+    r[:, 1, 0] = 2 * (x * y + z * w)
+    r[:, 1, 1] = 1 - 2 * (x * x + z * z)
+    r[:, 1, 2] = 2 * (y * z - x * w)
+    r[:, 2, 0] = 2 * (x * z - y * w)
+    r[:, 2, 1] = 2 * (y * z + x * w)
+    r[:, 2, 2] = 1 - 2 * (x * x + y * y)
+    return r
+
+
 def sample_random_offsets(
     n: int,
     offset_range_deg: float,
@@ -137,11 +179,18 @@ def sample_random_offsets(
     device: torch.device | None = None,
     lo_deg: float | None = None,
     hi_deg: float | None = None,
+    mode: str | None = None,
 ) -> torch.Tensor:
-    """XYZ Euler, each axis Uniform[lo_deg, hi_deg] degrees → [n, 3, 3].
+    """Sample R_BS as [n, 3, 3].
 
-    Default interval is ``[0, offset_range_deg]`` (not ±range).
+    Default ``mode=haar``: uniform SO(3). ``mode=euler`` keeps the old
+    XYZ Uniform[lo, hi] box (lo/hi default ``[0, offset_range_deg]``).
     """
+    mode_s = (mode or "haar").strip().lower()
+    if mode_s == "haar":
+        return sample_haar_so3(n, generator=generator, device=device)
+    if mode_s != "euler":
+        raise ValueError(f"unknown offset mode: {mode}")
     if lo_deg is None:
         lo_deg = 0.0
     if hi_deg is None:
@@ -255,12 +304,13 @@ def inject_device_pair(
     generator: torch.Generator,
     lo_deg: float | None = None,
     hi_deg: float | None = None,
+    mode: str | None = None,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     r_w = sample_random_offsets(
-        1, offset_range_deg, generator=generator, lo_deg=lo_deg, hi_deg=hi_deg
+        1, offset_range_deg, generator=generator, lo_deg=lo_deg, hi_deg=hi_deg, mode=mode
     )[0]
     r_p = sample_random_offsets(
-        1, offset_range_deg, generator=generator, lo_deg=lo_deg, hi_deg=hi_deg
+        1, offset_range_deg, generator=generator, lo_deg=lo_deg, hi_deg=hi_deg, mode=mode
     )[0]
     acc_w, ori_w = apply_mount_offset(acc[:, watch_idx], ori[:, watch_idx], r_w)
     acc_p, ori_p = apply_mount_offset(acc[:, phone_idx], ori[:, phone_idx], r_p)

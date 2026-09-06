@@ -38,6 +38,7 @@ from dataset import (  # noqa: E402  week2
     combo_to_indices,
     load_config,
     make_device_features,
+    offset_mode_from_cfg,
     r6d_to_rotation_matrix,
     resolve_path,
     rotation_matrix_to_r6d,
@@ -260,6 +261,7 @@ def eval_source(
     stride: int,
     acc_scale: float,
     offset_range: float,
+    offset_mode: str,
     combos: List[Tuple[str, int, int]],
     w2_mean: torch.Tensor,
     w2_std: torch.Tensor,
@@ -284,8 +286,8 @@ def eval_source(
         seq_ok = False
 
         for cname, w_idx, p_idx in combos:
-            r_w = sample_random_offsets(1, offset_range, generator=gen)[0]
-            r_p = sample_random_offsets(1, offset_range, generator=gen)[0]
+            r_w = sample_random_offsets(1, offset_range, generator=gen, mode=offset_mode)[0]
+            r_p = sample_random_offsets(1, offset_range, generator=gen, mode=offset_mode)[0]
             acc_obs, ori_obs = apply_slot_offset(acc_all, ori_all, w_idx, r_w)
             acc_obs, ori_obs = apply_slot_offset(acc_obs, ori_obs, p_idx, r_p)
             slots = [w_idx, p_idx, HEAD]
@@ -490,6 +492,7 @@ def main():
     stride = int(cfg["data"]["test_stride"])
     acc_scale = float(cfg["data"]["acc_scale"])
     offset_range = float(cfg["data"]["offset_range_deg"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
     combos = _pose_combos(cfg)
     max_seqs = int(args.max_seqs or cfg["eval"].get("pose_max_seqs", 12))
     gen = torch.Generator().manual_seed(cfg["experiment"]["seed"] + 21)
@@ -526,6 +529,7 @@ def main():
             stride=stride,
             acc_scale=acc_scale,
             offset_range=offset_range,
+            offset_mode=offset_mode,
             combos=combos,
             w2_mean=w2_mean,
             w2_std=w2_std,
@@ -547,6 +551,7 @@ def main():
             stride=stride,
             acc_scale=acc_scale,
             offset_range=offset_range,
+            offset_mode=offset_mode,
             combos=combos,
             w2_mean=w2_mean,
             w2_std=w2_std,

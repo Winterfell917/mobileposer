@@ -25,6 +25,8 @@ from dataset import (  # noqa: E402
     feat_dim_for_mode,
     load_config,
     offset_euler_bounds,
+    offset_mode_from_cfg,
+    offset_protocol_text,
     resolve_path,
     set_seed,
 )
@@ -94,6 +96,8 @@ def main():
         f"feat_mode={args.feat_mode} yaw_align={args.yaw_align})..."
     )
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
+    proto = offset_protocol_text(cfg["data"])
     stats = compute_norm_stats(
         sequences,
         train_index,
@@ -105,6 +109,7 @@ def main():
         hi_deg=hi_deg,
         feat_mode=args.feat_mode,
         yaw_align=args.yaw_align,
+        offset_mode=offset_mode,
     )
     if not args.skip_index:
         torch.save(
@@ -114,12 +119,13 @@ def main():
                 "train_index": train_index,
                 "val_index": val_index,
                 "val_ids": sorted(val_ids),
+                "offset_mode": offset_mode,
                 "offset_euler_lo_deg": lo_deg,
                 "offset_euler_hi_deg": hi_deg,
                 "protocol": (
                     "R_MS=R_MB@R_BS, a_M unchanged, R_BS unknown, "
                     "window-constant (independent across windows), "
-                    f"XYZ Euler per axis Uniform[{lo_deg}, {hi_deg}] deg"
+                    + proto
                 ),
             },
             out_dir / "amass_index.pt",
@@ -135,12 +141,12 @@ def main():
             **stats,
             "protocol": (
                 f"feat_mode={args.feat_mode} dim={dim}, unknown window-level R_BS, "
-                f"XYZ Euler per axis Uniform[{lo_deg}, {hi_deg}] deg, "
-                f"yaw_align={args.yaw_align}"
+                f"{proto}, yaw_align={args.yaw_align}"
             ),
             "input_dim": dim,
             "feat_mode": args.feat_mode,
             "yaw_align": bool(args.yaw_align),
+            "offset_mode": offset_mode,
             "offset_euler_lo_deg": lo_deg,
             "offset_euler_hi_deg": hi_deg,
         },

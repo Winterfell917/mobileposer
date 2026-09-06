@@ -40,6 +40,7 @@ from dataset import (  # noqa: E402
     combo_to_indices,
     load_config,
     load_norm_stats,
+    offset_protocol_text,
     resolve_path,
     set_seed,
 )
@@ -557,7 +558,8 @@ def main():
 
     protocol = (
         "Input a_M+R_MS; R_MS=R_MB@R_BS independent per device; "
-        "a_M unchanged; R_BS unknown / window-constant"
+        "a_M unchanged; R_BS unknown / window-constant; "
+        + offset_protocol_text(cfg["data"])
     )
     all_metrics: Dict[str, Any] = {"protocol": protocol}
     table_rows: List[Dict[str, Any]] = []
