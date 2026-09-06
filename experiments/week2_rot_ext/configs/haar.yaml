@@ -1,0 +1,82 @@
+# Haar-uniform SO(3) R_SB. Isolated from Euler [0,180] live dual weights.
+experiment:
+  name: week2_rot_ext_haar
+  seed: 42
+
+imu_slots:
+  left_wrist: 0
+  right_wrist: 1
+  left_pocket: 2
+  right_pocket: 3
+
+data:
+  processed_amass_dir: data/processed
+  processed_imuposer_file: data/processed/eval/imuposer_full.pt
+  out_dir: experiments/week2_rot_ext/outputs/data/haar
+  # Disk is full (~2.8G free); Haar dual injects online from Week3 window index
+  # instead of writing another 3.5G amass_dual_*.pt. Acc stats copied from Euler
+  # dual dump (a_M is not rotated, so they match).
+  online: true
+  index_path: experiments/week3_pos_rsb/outputs/data/haar/amass_index.pt
+  fps: 30
+  window_len: 90
+  train_stride: 15
+  test_stride: 15
+  acc_scale: 30.0
+  feat_dim: 12
+  n_slots: 4
+  offset_mode: haar
+  offset_range_deg: 180.0
+  offset_euler_lo_deg: 0.0
+  offset_euler_hi_deg: 180.0
+  offset_per: window
+  apply_drift: false
+  amass_subsets:
+    - CMU
+    - ACCAD
+    - BioMotionLab_NTroje
+  val_ratio: 0.2
+  train_slots: [0, 1, 2, 3]
+
+model:
+  n_hidden: 128
+  n_lstm_layers: 2
+  bidirectional: true
+  dropout: 0.3
+  use_slot_onehot: true
+
+train:
+  batch_size: 256
+  num_workers: 4
+  lr: 5.0e-4
+  weight_decay: 1.0e-4
+  epochs: 40
+  device: cuda:4
+  log_every: 20
+  ckpt_dir: experiments/week2_rot_ext/outputs/checkpoints/haar
+  log_dir: experiments/week2_rot_ext/outputs/logs/haar
+  r6d_loss_weight: 0.1
+  grad_clip_norm: 1.0
+  aux_align_weight: 0.0
+
+eval:
+  checkpoint: experiments/week2_rot_ext/outputs/checkpoints/haar/best_rot_err_dual.pt
+  batch_size: 256
+  imuposer_max_seqs: 40
+  imuposer_slots: [0, 1, 2, 3]
+  week1_config: experiments/week1_pos_cls/configs/default.yaml
+  week1_checkpoint: experiments/week1_pos_cls/outputs/checkpoints/best_joint_acc.pt
+  week1_norm_stats: experiments/week1_pos_cls/outputs/data/norm_stats.pt
+  downstream_max_seqs: 30
+  downstream_combos:
+    - [0, 0]
+    - [0, 1]
+    - [1, 0]
+    - [1, 1]
+  mobileposer_checkpoint: checkpoints/weights.pth
+  pose_combos:
+    - [0, 0]
+    - [0, 1]
+    - [1, 0]
+    - [1, 1]
+  pose_max_seqs: 12

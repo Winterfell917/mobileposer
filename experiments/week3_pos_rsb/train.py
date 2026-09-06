@@ -60,6 +60,7 @@ def main():
         action="store_true",
         help="suggestion 1: sequence-level yaw-only left-multiply before inject",
     )
+    parser.add_argument("--device", type=str, default=None)
     args = parser.parse_args()
     cfg = load_config(resolve_path(args.config))
     set_seed(cfg["experiment"]["seed"])
@@ -78,9 +79,10 @@ def main():
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
 
-    device = torch.device(
+    device_name = args.device or (
         cfg["train"]["device"] if torch.cuda.is_available() else "cpu"
     )
+    device = torch.device(device_name)
     stats = load_norm_stats(stats_pt)
     pack = load_amass_rms_pack(cfg)
     train_loader, val_loader = make_amass_rms_loaders(

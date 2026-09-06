@@ -34,6 +34,8 @@ from dataset import (  # noqa: E402
     load_config,
     make_device_features,
     offset_euler_bounds,
+    offset_mode_from_cfg,
+    offset_protocol_text,
     resolve_path,
     rotation_matrix_to_r6d,
     sample_random_offsets,
@@ -72,6 +74,7 @@ def process_file(
     gen: torch.Generator,
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
+    offset_mode: str = "haar",
 ) -> Dict[str, Dict[str, list]]:
     data = torch.load(path, map_location="cpu")
     accs, oris = data["acc"], data["ori"]
@@ -111,10 +114,12 @@ def process_file(
 
                 if offset_per == "sequence":
                     r_w = sample_random_offsets(
-                        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+                        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg,
+                        mode=offset_mode,
                     )[0]
                     r_p = sample_random_offsets(
-                        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+                        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg,
+                        mode=offset_mode,
                     )[0]
                     aw_o, ow_o = apply_mount_offset(aw_full, ow_full, r_w)
                     ap_o, op_o = apply_mount_offset(ap_full, op_full, r_p)
@@ -145,10 +150,12 @@ def process_file(
                 else:
                     for start in range(0, t_len - window_len + 1, stride):
                         r_w = sample_random_offsets(
-                        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+                        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg,
+                        mode=offset_mode,
                     )[0]
                         r_p = sample_random_offsets(
-                        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg
+                        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg,
+                        mode=offset_mode,
                     )[0]
                         aw = aw_full[start : start + window_len]
                         ow = ow_full[start : start + window_len]
@@ -231,10 +238,12 @@ def main():
         total_seq, cfg["data"]["val_ratio"], cfg["experiment"]["seed"]
     )
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
+    offset_mode = offset_mode_from_cfg(cfg["data"])
     print(
         f"[dual] AMASS files={len(files)}, sequences={total_seq}, "
         f"val_seqs={len(val_ids_global)}, "
-        f"euler=[{lo_deg},{hi_deg}] offset_per={cfg['data']['offset_per']}"
+        f"offset_mode={offset_mode} euler=[{lo_deg},{hi_deg}] "
+        f"offset_per={cfg['data']['offset_per']}\n  {offset_protocol_text(cfg['data'])}"
     )
 
     keys = (
@@ -266,6 +275,7 @@ def main():
             gen=gen,
             lo_deg=lo_deg,
             hi_deg=hi_deg,
+            offset_mode=offset_mode,
         )
         for k in keys:
             train_b[k].extend(part["train"][k])
@@ -296,9 +306,11 @@ def main():
             "acc_channels": [0, 1, 2, 12, 13, 14],
             "feat_dim": 24,
             "mode": "dual",
+            "offset_mode": offset_mode,
             "offset_range_deg": cfg["data"]["offset_range_deg"],
             "offset_euler_lo_deg": lo_deg,
             "offset_euler_hi_deg": hi_deg,
+            "protocol": offset_protocol_text(cfg["data"]),
             "convention": "R_obs = R_bone @ R_SB; a_obs = a_bone",
         },
         out_dir / "norm_stats_dual.pt",

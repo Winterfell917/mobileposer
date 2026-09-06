@@ -223,6 +223,7 @@ def main():
     parser.add_argument("--skip-imuposer", action="store_true")
     parser.add_argument("--max-seqs", type=int, default=None)
     parser.add_argument("--device", type=str, default=None)
+    parser.add_argument("--log-dir", type=str, default=None)
     args = parser.parse_args()
 
     cfg = load_config(resolve_path(args.config))
@@ -408,7 +409,7 @@ def main():
         )
         _print_block("IMUPoser", out["datasets"]["imuposer"])
 
-    log_dir = resolve_path(cfg["eval"]["log_dir"])
+    log_dir = resolve_path(args.log_dir or cfg["eval"]["log_dir"])
     log_dir.mkdir(parents=True, exist_ok=True)
     out_path = log_dir / "metrics_step3.json"
     with open(out_path, "w", encoding="utf-8") as f:

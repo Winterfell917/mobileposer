@@ -65,6 +65,8 @@ train:
   epochs: 40
   device: cuda:0
   log_every: 20
+  ckpt_dir: experiments/week2_rot_ext/outputs/checkpoints
+  log_dir: experiments/week2_rot_ext/outputs/logs
   # SO(3) train loss is chordal (1-cos); acos only used as val metric
   r6d_loss_weight: 0.1
   grad_clip_norm: 1.0

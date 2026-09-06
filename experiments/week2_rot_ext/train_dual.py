@@ -96,17 +96,28 @@ def main():
     set_seed(cfg["experiment"]["seed"])
 
     data_dir = resolve_path(cfg["data"]["out_dir"])
+    online = bool(cfg["data"].get("online", False))
     train_pt = data_dir / "amass_dual_train.pt"
     val_pt = data_dir / "amass_dual_val.pt"
     stats_pt = data_dir / "norm_stats_dual.pt"
-    for p in (train_pt, val_pt, stats_pt):
-        if not p.exists():
+    if online:
+        if not stats_pt.exists():
             raise FileNotFoundError(
-                f"Missing {p}. Run dataset/build_amass_rot_ext_dual.py first."
+                f"Missing {stats_pt}. Acc-only dual stats (independent of R_BS)."
             )
+    else:
+        for p in (train_pt, val_pt, stats_pt):
+            if not p.exists():
+                raise FileNotFoundError(
+                    f"Missing {p}. Run dataset/build_amass_rot_ext_dual.py first."
+                )
 
-    ckpt_dir = resolve_path("experiments/week2_rot_ext/outputs/checkpoints")
-    log_dir = resolve_path("experiments/week2_rot_ext/outputs/logs")
+    ckpt_dir = resolve_path(
+        cfg["train"].get("ckpt_dir", "experiments/week2_rot_ext/outputs/checkpoints")
+    )
+    log_dir = resolve_path(
+        cfg["train"].get("log_dir", "experiments/week2_rot_ext/outputs/logs")
+    )
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -114,20 +125,25 @@ def main():
         cfg["train"]["device"] if torch.cuda.is_available() else "cpu"
     )
     device = torch.device(device_name)
-    train_loader = make_dual_loader(
-        train_pt,
-        stats_pt,
-        batch_size=cfg["train"]["batch_size"],
-        shuffle=True,
-        num_workers=cfg["train"]["num_workers"],
-    )
-    val_loader = make_dual_loader(
-        val_pt,
-        stats_pt,
-        batch_size=cfg["train"]["batch_size"],
-        shuffle=False,
-        num_workers=cfg["train"]["num_workers"],
-    )
+    if online:
+        from dataset.rot_dataset import make_dual_online_loaders  # noqa: WPS433
+
+        train_loader, val_loader = make_dual_online_loaders(cfg)
+    else:
+        train_loader = make_dual_loader(
+            train_pt,
+            stats_pt,
+            batch_size=cfg["train"]["batch_size"],
+            shuffle=True,
+            num_workers=cfg["train"]["num_workers"],
+        )
+        val_loader = make_dual_loader(
+            val_pt,
+            stats_pt,
+            batch_size=cfg["train"]["batch_size"],
+            shuffle=False,
+            num_workers=cfg["train"]["num_workers"],
+        )
 
     model = RotExtrinsicDualNet(
         feat_dim=24,

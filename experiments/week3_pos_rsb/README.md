@@ -6,12 +6,11 @@
 > **Week3**：输入只有 \(a_M, R_{MS}\)，\(R_{SB}\) **未知**；先位置，再外参，再姿态
 >
 > **对外口径（代码，2026-09-06 起）：** \(R_{BS}\) **窗内恒定、序列内可变**；默认 **Haar 均匀 SO(3)**（单位四元数），不是欧拉各轴 \([0,180]\)，也不是轴角 \(\theta\sim U[0,180^\circ]\)。None 列测地线均值应约 **127°**。复现旧表把 yaml `offset_mode` 设回 `euler`。  
-> **本 README 第 1–3 步数字表仍是欧拉各轴 \([0,180]\)**（零样本 `euler180/`、重训 `euler180_retrain/`）。Haar 必须从零重训第 1/2 步，JSON 另开目录（例如 `outputs/logs/haar/`），**不要覆盖** `euler180_retrain/`。  
-> 下方第 1–3 步结果表若未另行标明，是 **\(\pm 45^\circ\)** 旧采样。  
-> **\([0^\circ, 180^\circ]\) 零样本（±45° 权重、未重训）**见「零样本评测」；**\([0^\circ, 180^\circ]\) 重训**见「重训评测」。  
+> **数字表分层：** 未标明采样的第 1–3 步主表 = **欧拉 ±45°**；「零样本评测」= ±45° 权 + 欧拉 \([0,180]\)；「重训评测」= **欧拉 \([0,180]\) 重训**；「Haar 重训评测」= **Haar 均匀 SO(3) 从零重训**。  
 > **Q4 槽位消融**见「Q4：错槽外参」；JSON 在 `outputs/logs/ablation_q4/`（只评、不重训）。  
-> 四套 JSON **不要混用**：`outputs/logs/metrics_*.json` = ±45°；`euler180/` = 零样本；`euler180_retrain/` = 欧拉重训；`ablation_q4/` = 槽位消融。Haar 评测未写入本表。  
-> 不要与 08-14/08-15「整段序列一个 \(R_{BS}\)」旧表混用。旧 ±45° 权重备份：`outputs/checkpoints/euler45/`、`week2_rot_ext/outputs/checkpoints/euler45/`。旧整段协议备份：`outputs/checkpoints/seq_constant/`。
+> JSON **不要混用**：`outputs/logs/metrics_*.json` = ±45°；`euler180/` = 零样本；`euler180_retrain/` = 欧拉重训；`haar/` = Haar 重训；`ablation_q4/` = 槽位消融。  
+> 权重备份：**±45°** `outputs/checkpoints/euler45/`；**欧拉 [0,180]** `outputs/checkpoints/euler180/`（live `best_joint_acc.pt` 仍是这套，epoch 23）；**Haar** `outputs/checkpoints/haar/`。Week2 dual 同样三套：`week2_rot_ext/outputs/checkpoints/{euler45,euler180,haar}/`。旧整段协议：`outputs/checkpoints/seq_constant/`。  
+> 不要与 08-14/08-15「整段序列一个 \(R_{BS}\)」旧表混用。
 
 ## 第 1 步：未知朝向推测设备位置
 
@@ -124,6 +123,31 @@ python experiments/week3_pos_rsb/eval_step2.py \
 python experiments/week3_pos_rsb/eval_step3.py \
   --device cuda:3 --log-dir experiments/week3_pos_rsb/outputs/logs/euler180_retrain
 ```
+
+### 3b. Haar 从零重训（与欧拉权隔离）
+
+磁盘不够再写一份 3.5G 的 `amass_dual_*.pt`，Haar 第 2 步改为**在线注入**（窗内恒定、与第 1 步同一套 AMASS 窗索引）。加速度不被 \(R_{BS}\) 拧，dual 的 acc 归一化直接拷贝欧拉 dual dump。
+
+```bash
+# 欧拉 [0,180] 权已备份到 checkpoints/euler180/，勿覆盖 live best_*.pt
+python experiments/week3_pos_rsb/dataset/build_amass.py \
+  --config experiments/week3_pos_rsb/configs/haar.yaml --skip-index
+
+python experiments/week3_pos_rsb/train.py \
+  --config experiments/week3_pos_rsb/configs/haar.yaml --device cuda:3
+python experiments/week2_rot_ext/train_dual.py \
+  --config experiments/week2_rot_ext/configs/haar.yaml --device cuda:4
+
+python experiments/week3_pos_rsb/eval.py --no-ablation \
+  --config experiments/week3_pos_rsb/configs/haar.yaml --device cuda:3
+python experiments/week3_pos_rsb/eval_step2.py \
+  --config experiments/week3_pos_rsb/configs/haar.yaml --device cuda:3
+python experiments/week3_pos_rsb/eval_step3.py \
+  --config experiments/week3_pos_rsb/configs/haar.yaml --device cuda:3
+```
+
+一键：`bash experiments/week3_pos_rsb/scripts/run_haar_retrain.sh`  
+产物只进 `outputs/{checkpoints,logs,data}/haar/` 与 `week2_rot_ext/outputs/{checkpoints,logs,data}/haar/`。第 3 步姿态仍用官方 `checkpoints/weights.pth`、Pred-pack。验收：None 列测地线均值约 **127°**（不是欧拉盒的 137°）。
 
 ### 4. 可视化（序列时间线 + SMPL mesh 标注）
 ```bash
@@ -813,8 +837,103 @@ GT-slot / Pred-seq 与重训第 2 步表对齐（20.70° / 21.03°）。Random �
 - 顾问担心的「错槽外参过拟合到无用」不成立：AMASS Random **49.8°** vs GT **20.7°**，Swap **79.0°**。
 - 不要把本表写进 ±45° 第 2 步，也不要覆盖 `euler180_retrain/metrics_step2.json`。
 
+## Haar 重训评测（均匀 SO(3)，第 1/2 步从零重训）
+
+设定：\(R_{BS}\) 窗内恒定；**Haar 单位四元数**（不是欧拉 \([0,180]\)）。None 列测地线均值 **126.6°**（验收约 127°）。Pred-pack，12 序列 × 四组合。姿态仍是官方 `checkpoints/weights.pth`，不重训。评测日期：2026-09-06。
+
+**做法（已执行，无需再确认）：**
+- 欧拉 [0,180] 权备份到 `checkpoints/euler180/`（第 1 步 epoch 23 / Joint 0.840；第 2 步 dual epoch 40 / 20.72°）。**没有覆盖** live `best_joint_acc.pt` / `best_rot_err_dual.pt`。
+- 独立配置 `configs/haar.yaml`（Week3 + Week2）：ckpt / log / data 全在 `*/haar/`。
+- 第 1 步：拷贝 `amass_index.pt`（窗索引与 \(R_{BS}\) 无关），按 Haar 重算 `outputs/data/haar/norm_stats.pt`，从零训 40 epoch，`best_joint_acc.pt` **epoch 38**，AMASS val Joint **0.742**。
+- 第 2 步：磁盘只剩约 2.8G，不能再写 3.5G 的 `amass_dual_*.pt`。改为 **在线注入**（同一套 AMASS 窗索引）；acc 不被拧，dual 的 acc 归一化拷贝欧拉 dual dump。从零训 40 epoch，`best_rot_err_dual.pt` **epoch 40**，AMASS val **25.51°**。
+- 第 3 步：官方姿态权 + Pred-pack。JSON 只写 `outputs/logs/haar/`。
+
+权重路径：
+- 第 1 步 `experiments/week3_pos_rsb/outputs/checkpoints/haar/best_joint_acc.pt`
+- 第 2 步 `experiments/week2_rot_ext/outputs/checkpoints/haar/best_rot_err_dual.pt`
+
+复现：`bash experiments/week3_pos_rsb/scripts/run_haar_retrain.sh`（训练）或 `run_haar_eval.sh`（只评）。
+
+### 第 1 步 Joint Acc
+
+| Split | Combo | Watch Acc | Phone Acc | Joint Acc | Seq Joint Acc |
+|-------|-------|----------:|----------:|----------:|--------------:|
+| AMASS Val | 4 组合混合 | 0.843 | 0.846 | **0.742** | **0.881** |
+| IMUPoser | LW+LP | 0.524 | 0.517 | **0.292** | 0.317 |
+| IMUPoser | LW+RP | 0.505 | 0.498 | **0.290** | 0.240 |
+| IMUPoser | RW+LP | 0.706 | 0.519 | **0.369** | 0.359 |
+| IMUPoser | RW+RP | 0.716 | 0.469 | **0.363** | 0.329 |
+
+四套 Joint Acc 对照：
+
+| Split | ±45° | 欧拉 0–180 零样本 | 欧拉 0–180 重训 | **Haar 重训** |
+|-------|-----:|------------------:|----------------:|--------------:|
+| AMASS Val | 0.903 | 0.331 | 0.840 | **0.742** |
+| LW+LP | 0.727 | 0.308 | 0.517 | **0.292** |
+| LW+RP | 0.642 | 0.275 | 0.445 | **0.290** |
+| RW+LP | 0.769 | 0.311 | 0.569 | **0.369** |
+| RW+RP | 0.563 | 0.186 | 0.503 | **0.363** |
+
+Haar 比欧拉盒更难：合成 Joint 0.840→0.742，真机从 0.45–0.57 掉到 **0.29–0.37**。Watch 在 RW 组合仍约 0.71，Phone 四组合都在 0.47–0.52。
+
+### 第 2 步 \(R_{SB}\) 平均测地线角误差 °
+
+| Split | None | Pred-win | Pred-seq | GT-slot |
+|-------|-----:|---------:|---------:|--------:|
+| AMASS Val | 126.57 | 34.85 | **29.31** | 25.52 |
+| IMUPoser LW+LP | 125.89 | 82.07 | **75.41** | 54.46 |
+| IMUPoser LW+RP | 126.18 | 83.90 | **82.12** | 55.24 |
+| IMUPoser RW+LP | 126.80 | 75.12 | **68.28** | 59.92 |
+| IMUPoser RW+RP | 126.21 | 74.19 | **68.43** | 58.16 |
+
+Watch / Phone 拆开（Pred-seq / GT-slot）：
+
+| Split | Pred-seq W / P | GT-slot W / P |
+|-------|----------------|---------------|
+| AMASS Val | 35.93 / 22.69 | 30.24 / 20.81 |
+| LW+LP | 90.88 / 59.95 | 59.73 / 49.20 |
+| LW+RP | 96.65 / 67.60 | 60.90 / 49.57 |
+| RW+LP | 75.12 / 61.44 | 63.59 / 56.24 |
+| RW+RP | 77.08 / 59.77 | 62.42 / 53.91 |
+
+对照（Pred-seq / GT-slot °）：
+
+| Split | 欧拉重训 Pred / GT | **Haar Pred / GT** |
+|-------|-------------------:|-------------------:|
+| AMASS | 21.03 / 20.70 | **29.31 / 25.52** |
+| 真机四组合 | 39–40 / 38 | **68–82 / 54–60** |
+
+None≈127° 说明 Haar 采样对了。合成上 Pred 距 GT-slot 约 +4°（欧拉重训只有 +0.3°），真机差得更大：位置 Joint 更差，错槽把外参从 55° 拉到 68–82°。GT-slot 本身也从欧拉的 38° 涨到 **54–60°**（Haar 外参更难）。
+
+### 第 3 步姿态（Pred-pack，positional cm）
+
+| Split | None | Pred-seq | GT-slot | Oracle |
+|-------|-----:|---------:|--------:|-------:|
+| AMASS 12 序列 | 24.13 | **15.31** | 15.13 | 13.12 |
+| IMUPoser 12 序列 | 21.72 | **9.07** | 8.39 | 5.46 |
+
+官方组合 `lw_rp_h`：AMASS Pred **15.44** / GT 15.27 / Oracle 13.25；真机 Pred **8.83** / GT 8.18 / Oracle 5.33。
+
+真机四组合 Pred-seq cm：lw_lp 9.04、lw_rp **8.83**、rw_lp 9.06、rw_rp 9.34。None 20.6–23.5。
+
+对照（Pred-seq cm）：
+
+| Split | ±45° | 欧拉零样本 | 欧拉重训 | **Haar 重训** | Oracle |
+|-------|-----:|-----------:|---------:|--------------:|-------:|
+| AMASS | 13.92 | 20.79 | 14.81 | **15.31** | 13.12 |
+| IMUPoser | 7.47 | 18.37 | 8.56 | **9.07** | 5.46 |
+
+Pred|OK / BAD：AMASS 14.78 / 19.02 cm（n=42/6）；真机 8.65 / 9.39 cm（n=21/27）。
+
+### Haar 解读
+
+1. **采样验收通过。** None 126.6°，不是欧拉盒的 137°。
+2. **Haar 比欧拉 [0,180] 更难训。** 同一套网络、同样 40 epoch：位置 Joint 合成 0.84→0.74、真机约 −0.15；外参合成 20.7°→25.5°、真机 GT-slot 38°→55°。
+3. **级联仍明显好于不校准。** 真机姿态 21.7→**9.07 cm**（欧拉重训是 24.0→8.56；±45° 是 24→7.47）。Oracle 仍是 5.46 cm，剩下的主要是官方姿态权没见过大安装角，加上真机外参上界已是 55°。
+4. **不要把 Haar 数字写进欧拉表。** 权重与 JSON 都在 `haar/`。
+
 ## 已知注意点
-- **口径：** 代码默认是 Haar 均匀 SO(3)。本文件数字仍是 \(R_{BS}\) 窗内恒定 + XYZ 欧拉各轴 \([0^\circ,180^\circ]\)。旧 \(\pm 45^\circ\) 表在 `outputs/logs/metrics_*.json`；零样本 `euler180/`；欧拉重训 `euler180_retrain/`（真机 Pred **8.56 cm**）；Q4 `ablation_q4/`。Haar 评测不要覆盖这些目录。旧整段协议数字不要写进本周汇报。
+- **口径：** 代码默认是 Haar 均匀 SO(3)。欧拉数字：旧 \(\pm 45^\circ\) 在 `outputs/logs/metrics_*.json`；零样本 `euler180/`；欧拉重训 `euler180_retrain/`（真机 Pred **8.56 cm**）；Haar 重训 `haar/`；Q4 `ablation_q4/`。这些目录不要互相覆盖。旧整段协议数字不要写进本周汇报。
 - IMUPoser 官方数据是 5 路全开；测试时把录制 ori 当作 \(R_{MB}\) 再乘随机 \(R_{BS}\)。
 - 与 Week1 对照时，输入模态也不相同（gyro vs \(R_{MS}\)），AMASS Val 是更干净的「只改朝向协议」对照。
 - 第 2 步外参网与位置网 **各自归一化**：勿把 Week3 `norm_stats.pt` 喂给 Week2 dual。

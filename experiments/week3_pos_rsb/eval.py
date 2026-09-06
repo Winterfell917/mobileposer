@@ -329,6 +329,7 @@ def eval_amass_windows(
     num_workers: int,
     window_len: int,
     k_frames: int,
+    yaw_align: bool = False,
 ) -> Dict[str, Any]:
     ds = AmassRmsPosDataset(
         sequences,
@@ -339,6 +340,7 @@ def eval_amass_windows(
         seed=cfg["experiment"]["seed"],
         mean=stats["mean"],
         std=stats["std"],
+        yaw_align=yaw_align,
     )
     pred = run_loader(model, make_loader(ds, batch_size, num_workers), device)
     metrics = metrics_from_pred(pred)
@@ -360,6 +362,7 @@ def eval_imuposer_windows(
     k_frames: int,
     y_watch: int,
     y_phone: int,
+    yaw_align: bool = False,
 ) -> Dict[str, Any]:
     ds = ImuposerRmsPosDataset(
         sequences,
@@ -372,6 +375,7 @@ def eval_imuposer_windows(
         y_phone=y_phone,
         mean=stats["mean"],
         std=stats["std"],
+        yaw_align=yaw_align,
     )
     pred = run_loader(model, make_loader(ds, batch_size, num_workers), device)
     metrics = metrics_from_pred(pred)
@@ -505,6 +509,8 @@ def main():
         default="experiments/week3_pos_rsb/configs/default.yaml",
     )
     parser.add_argument("--checkpoint", type=str, default=None)
+    parser.add_argument("--device", type=str, default=None)
+    parser.add_argument("--log-dir", type=str, default=None)
     parser.add_argument("--split", choices=["val", "test", "both"], default="both")
     parser.add_argument("--combos", type=str, default="lw_lp,lw_rp,rw_lp,rw_rp")
     parser.add_argument("--k-frames", type=int, default=30)
@@ -523,9 +529,10 @@ def main():
 
     cfg = load_config(resolve_path(args.config))
     set_seed(cfg["experiment"]["seed"])
-    device = torch.device(
+    device_name = args.device or (
         cfg["train"]["device"] if torch.cuda.is_available() else "cpu"
     )
+    device = torch.device(device_name)
     stats_pt = resolve_path(cfg["data"]["out_dir"]) / "norm_stats.pt"
     idx_pt = resolve_path(cfg["data"]["out_dir"]) / "amass_index.pt"
     ckpt_path = resolve_path(args.checkpoint or cfg["eval"]["checkpoint"])
@@ -549,7 +556,7 @@ def main():
         f"train_joint={((ckpt.get('metrics') or {}).get('joint_acc'))}"
     )
 
-    log_dir = resolve_path(cfg["eval"]["log_dir"])
+    log_dir = resolve_path(args.log_dir or cfg["eval"]["log_dir"])
     log_dir.mkdir(parents=True, exist_ok=True)
     batch_size = int(cfg["eval"]["batch_size"])
     num_workers = int(cfg["train"]["num_workers"])
