@@ -341,11 +341,12 @@ def cascade_calibrated(
 ) -> Optional[Dict[str, Any]]:
     """Return acc/ori for none / pred_seq / gt_slot / oracle.
 
-    R_BS is piecewise-constant on window_len segments. Pred-seq / GT-slot
-    aggregate only *inside* a segment (majority slot + mean R_SB).
-    Inject and calib stay on anatomical ``w_idx``/``p_idx``. Per-segment
-    predicted slots are stored in ``dst_watch``/``dst_phone`` so Pred-seq
-    can be packed into MobilePoser predicted channels.
+    R_BS is piecewise-constant on window_len segments. Pred-seq uses each
+    sliding window's own step-1 slot to regress that window's R_SB (no
+    sequence/segment vote). Overlapping windows: later windows overwrite.
+    GT-slot uses the sequence-constant true slot, still per-window R_SB.
+    Inject/calib stay on anatomical ``w_idx``/``p_idx``. Predicted slots are
+    written to ``dst_watch``/``dst_phone`` per window for Pred-pack.
     """
     acc_obs, ori_obs, r_w_t, r_p_t = inject_piecewise(
         acc_all, ori_all, w_idx, p_idx, offset_range, seed, window_len,
@@ -360,48 +361,53 @@ def cascade_calibrated(
     t_len = acc_obs.shape[0]
     dst_watch = torch.full((t_len,), int(w_idx), dtype=torch.long)
     dst_phone = torch.full((t_len,), int(p_idx), dtype=torch.long)
+    sw_gt = torch.tensor([int(y_watch)], dtype=torch.long)
+    sp_gt = torch.tensor([int(y_phone) + 2], dtype=torch.long)
     all_pw, all_pp = [], []
-    n_seg_ok = 0
+    n_win_ok = 0
+    n_win = 0
     for start, end in segs:
-        x = window_features_span(
-            acc_obs[:, w_idx],
-            ori_obs[:, w_idx],
-            acc_obs[:, p_idx],
-            ori_obs[:, p_idx],
-            start,
-            end,
-            window_len,
-            stride,
-            acc_scale,
-        )
-        if x is None:
-            continue
-        pw, pp = predict_sides(pos_model, x, pos_mean, pos_std, device)
-        yw_hat, yp_hat = majority_side(pw), majority_side(pp)
-        dw_hat, dp_hat = sides_to_abs_slots(int(yw_hat), int(yp_hat))
-        dst_watch[start:end] = int(dw_hat)
-        dst_phone[start:end] = int(dp_hat)
-        all_pw.extend(int(v) for v in pw.tolist())
-        all_pp.extend(int(v) for v in pp.tolist())
-        n_seg_ok += int(yw_hat == y_watch and yp_hat == y_phone)
-        r_w_pred, r_p_pred = estimate_rsb_pair(
-            rot_model, x, yw_hat, yp_hat, rot_mean, rot_std, device
-        )
-        r_w_gs, r_p_gs = estimate_rsb_pair(
-            rot_model, x, y_watch, y_phone, rot_mean, rot_std, device
-        )
         r_w_true = r_w_t[start]
         r_p_true = r_p_t[start]
-        _calib_range(acc_pred, ori_pred, w_idx, r_w_pred, start, end)
-        _calib_range(acc_pred, ori_pred, p_idx, r_p_pred, start, end)
-        _calib_range(acc_gt, ori_gt, w_idx, r_w_gs, start, end)
-        _calib_range(acc_gt, ori_gt, p_idx, r_p_gs, start, end)
         _calib_range(acc_or, ori_or, w_idx, r_w_true, start, end)
         _calib_range(acc_or, ori_or, p_idx, r_p_true, start, end)
+        last = end - window_len
+        if last < start:
+            continue
+        for s in range(int(start), int(last) + 1, stride):
+            e = s + window_len
+            sl = slice(s, e)
+            feat = make_rms_features(
+                acc_obs[sl, w_idx],
+                ori_obs[sl, w_idx],
+                acc_obs[sl, p_idx],
+                ori_obs[sl, p_idx],
+                acc_scale,
+            ).unsqueeze(0)
+            pw, pp = predict_sides(pos_model, feat, pos_mean, pos_std, device)
+            yw_hat, yp_hat = int(pw[0].item()), int(pp[0].item())
+            dw_hat, dp_hat = sides_to_abs_slots(yw_hat, yp_hat)
+            dst_watch[s:e] = int(dw_hat)
+            dst_phone[s:e] = int(dp_hat)
+            all_pw.append(yw_hat)
+            all_pp.append(yp_hat)
+            n_win += 1
+            n_win_ok += int(yw_hat == y_watch and yp_hat == y_phone)
+            sw_pr = torch.tensor([int(dw_hat)], dtype=torch.long)
+            sp_pr = torch.tensor([int(dp_hat)], dtype=torch.long)
+            rw_hat, rp_hat = predict_rsb_windows(
+                rot_model, feat, sw_pr, sp_pr, rot_mean, rot_std, device
+            )
+            rw_gs, rp_gs = predict_rsb_windows(
+                rot_model, feat, sw_gt, sp_gt, rot_mean, rot_std, device
+            )
+            _calib_range(acc_pred, ori_pred, w_idx, rw_hat[0], s, e)
+            _calib_range(acc_pred, ori_pred, p_idx, rp_hat[0], s, e)
+            _calib_range(acc_gt, ori_gt, w_idx, rw_gs[0], s, e)
+            _calib_range(acc_gt, ori_gt, p_idx, rp_gs[0], s, e)
     if not all_pw:
         return None
-    yw_hat = majority_side(torch.tensor(all_pw, dtype=torch.long))
-    yp_hat = majority_side(torch.tensor(all_pp, dtype=torch.long))
+    win_rate = n_win_ok / max(n_win, 1)
     return {
         "none": (acc_obs, ori_obs),
         "pred_seq": (acc_pred, ori_pred),
@@ -412,10 +418,11 @@ def cascade_calibrated(
         "meta": {
             "y_watch": y_watch,
             "y_phone": y_phone,
-            "pred_watch": yw_hat,
-            "pred_phone": yp_hat,
-            "joint_ok": int(yw_hat == y_watch and yp_hat == y_phone),
-            "seg_joint_ok_rate": n_seg_ok / max(len(segs), 1),
+            "pred_watch": int(all_pw[-1]),
+            "pred_phone": int(all_pp[-1]),
+            "joint_ok": int(win_rate >= 0.5),
+            "seg_joint_ok_rate": win_rate,
+            "n_windows": n_win,
             "seq_i": seq_i,
         },
     }
@@ -511,6 +518,31 @@ def collect_imuposer_pose(
             continue
         seqs.append((acc, ori, pose, tran))
     return seqs
+
+
+def collect_imuposer_by_ids(
+    path: Path, seq_ids: Sequence[int], window_len: int
+) -> Tuple[List[int], List[Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]]]:
+    """Load selected IMUPoser sequences; returned ids keep file indices for seeding."""
+    data = torch.load(path, map_location="cpu")
+    n = len(data["acc"])
+    ids: List[int] = []
+    seqs: List[Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]] = []
+    for seq_i in seq_ids:
+        i = int(seq_i)
+        if i < 0 or i >= n:
+            continue
+        acc, ori, pose, tran = (
+            data["acc"][i],
+            data["ori"][i],
+            data["pose"][i],
+            data["tran"][i],
+        )
+        if acc.shape[0] < window_len or acc.shape[1] < 5:
+            continue
+        ids.append(i)
+        seqs.append((acc, ori, pose, tran))
+    return ids, seqs
 
 
 def load_imuposer_pose_one(

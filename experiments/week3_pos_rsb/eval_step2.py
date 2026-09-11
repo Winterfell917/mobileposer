@@ -3,9 +3,9 @@
 Week3 step 2: cascade position (step 1) → R_SB (Week2 dual).
 
 Reuse trained Week2 RotExtrinsicDualNet. Slots come from:
-  - Pred window: step-1 classifier per window
-  - Pred seq:    majority vote of step-1 over the sequence
-  - GT slot:     oracle position (Week2 upper bound under this protocol)
+  - Pred window / Pred-seq: step-1 classifier per window (no sequence vote);
+    that window's slot is the one-hot for that window's R_SB
+  - GT slot:     oracle position (constant within a sequence; Week2 upper bound)
   - None:        identity R_SB
 
 Protocol matches step 1: R_MS = R_MB @ R_BS (window-constant), a_M unchanged.
@@ -268,13 +268,7 @@ def run_dataset(
     pack = collect_split(
         loader, pos_model, rot_model, pos_mean, pos_std, rot_mean, rot_std, device
     )
-    mw, mp = majority_slots(pack["seq"], pack["yw"], pack["yp"], pack["pw"], pack["pp"])
-    sw = torch.from_numpy(mw.astype(np.int64))
-    sp = torch.from_numpy(mp.astype(np.int64)) + 2
-    seq_w, seq_p = rot_with_slots(
-        rot_model, pack["x_rot"], sw, sp, pack["rw"], pack["rp"], device, batch_size
-    )
-    metrics = summarize_pack(pack, seq_w, seq_p)
+    metrics = summarize_pack(pack, pack["pred_w"], pack["pred_p"])
     # drop bulky tensors from return
     return metrics
 
@@ -391,7 +385,7 @@ def main():
             "Cascade: step1 Pred slot → Week2 dual R_SB. "
             "R_MS=R_MB@R_BS window-constant, a_M unchanged. "
             + offset_protocol_text(cfg["data"])
-            + " None=I; pred_window=step1 per window; pred_seq=majority slot; "
+            + " None=I; pred_window=pred_seq=step1 slot per window (no seq vote); "
             "gt_slot=oracle position into Week2; oracle R_SB=0°."
         ),
         "pos_checkpoint": str(pos_ckpt),

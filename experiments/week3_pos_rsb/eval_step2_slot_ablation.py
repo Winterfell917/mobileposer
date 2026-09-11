@@ -5,7 +5,7 @@ Does not retrain. Same windows / injection as eval_step2.
 Conditions (R_SB geodesic deg, lower better):
   none     — identity
   gt_slot  — oracle position one-hot (4.0)
-  pred_seq — step-1 majority slot (already in eval_step2)
+  pred_seq — step-1 slot per window (no sequence vote)
   random   — 4.2 per-window random watch{0,1} phone{2,3}
   swap     — 4.3 LW↔RW and LP↔RP
   zero     — 4.4 all-zero one-hot (unseen code)
@@ -54,7 +54,6 @@ from eval_step2 import (  # noqa: E402
     combo_label,
     combo_tag,
     make_loader,
-    majority_slots,
     rot_with_slots,
 )
 from models import PosClassifier, RotExtrinsicDualNet  # noqa: E402
@@ -123,11 +122,8 @@ def ablate_pack(
 
     cond_zero = torch.zeros(n, 8, dtype=torch.float32)
 
-    mw, mp = majority_slots(
-        pack["seq"], pack["yw"], pack["yp"], pack["pw"], pack["pp"]
-    )
-    sw_pred = torch.from_numpy(mw.astype(np.int64))
-    sp_pred = torch.from_numpy(mp.astype(np.int64)) + 2
+    sw_pred = torch.from_numpy(pack["pw"].astype(np.int64))
+    sp_pred = torch.from_numpy(pack["pp"].astype(np.int64)) + 2
 
     modes = {
         "gt_slot": (sw_gt, sp_gt),
@@ -266,7 +262,8 @@ def main():
         "protocol": (
             "Frozen dual; IMU features unchanged; only slot one-hot changes. "
             + offset_protocol_text(cfg["data"])
-            + " random=4.2; swap=4.3; zero=4.4."
+            + " Frozen dual; IMU unchanged; pred_seq=per-window step-1 slot (no seq vote);"
+            " random=4.2; swap=4.3; zero=4.4."
         ),
         "pos_checkpoint": str(pos_ckpt),
         "rot_checkpoint": str(rot_ckpt),

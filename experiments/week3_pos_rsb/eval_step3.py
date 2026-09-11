@@ -6,9 +6,9 @@ Week3 step 3: cascade R_SB → R_MB → MobilePoser pose.
 
 Conditions (lower is better):
   none      — feed uncalibrated R_MS (R_MS → pose baseline); GT slots
-  pred_seq  — per-segment majority slot → Week2 dual R_SB → calib on
+  pred_seq  — per-window step-1 slot → Week2 dual R_SB → calib on
               true watch/phone, then pack those streams into predicted
-              MobilePoser slots (90-frame segments)
+              MobilePoser slots (no sequence/segment vote)
   gt_slot   — oracle position into Week2; GT slots
   oracle    — perfect R_SB; GT slots
 
@@ -34,8 +34,10 @@ if str(_EXP_DIR) not in sys.path:
     sys.path.insert(0, str(_EXP_DIR))
 
 from cascade_pose import (  # noqa: E402
+    METRIC_NAMES,
     cascade_calibrated,
     collect_amass_pose,
+    collect_imuposer_by_ids,
     collect_imuposer_pose,
     combo_name,
     pack_condition_imu,
@@ -83,6 +85,7 @@ def eval_source(
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
     offset_mode: str = "haar",
+    seq_ids: List[int] | None = None,
 ) -> Dict[str, Any]:
     keys = ("none", "pred_seq", "gt_slot", "oracle")
     pooled = {k: [] for k in keys}
@@ -94,8 +97,10 @@ def eval_source(
     n_combo_runs = 0
     pred_ok: List[torch.Tensor] = []
     pred_bad: List[torch.Tensor] = []
+    per_seq: List[Dict[str, Any]] = []
 
-    for seq_i, (acc_all, ori_all, pose_gt, tran_gt) in enumerate(tqdm(seqs, desc=desc)):
+    for i, (acc_all, ori_all, pose_gt, tran_gt) in enumerate(tqdm(seqs, desc=desc)):
+        seq_i = int(seq_ids[i]) if seq_ids is not None else i
         if acc_all.shape[0] < window_len or acc_all.shape[1] < 5:
             continue
         acc_all = acc_all[:, :5].float()
@@ -103,6 +108,9 @@ def eval_source(
         pose_gt = pose_gt.float()
         tran_gt = tran_gt.float()
         seq_ok = False
+        seq_pool = {k: [] for k in keys}
+        seq_joint = 0
+        seq_combos = 0
         for cname, yw, yp in combos:
             w_idx = 0 if yw == 0 else 1
             p_idx = 2 if yp == 0 else 3
@@ -150,11 +158,28 @@ def eval_source(
                 err = run_pose(pose_net, imu, pose_gt, tran_gt, evaluator).cpu()
                 per_combo[cname][name].append(err)
                 pooled[name].append(err)
+                seq_pool[name].append(err)
                 if name == "pred_seq":
                     (pred_ok if joint_ok else pred_bad).append(err)
             seq_ok = True
+            seq_combos += 1
+            seq_joint += joint_ok
         if seq_ok:
             n_used += 1
+            row: Dict[str, Any] = {
+                "seq_i": seq_i,
+                "n_combos": seq_combos,
+                "joint_ok_rate": seq_joint / max(seq_combos, 1),
+            }
+            pos_i = METRIC_NAMES.index("positional_cm")
+            ang_i = METRIC_NAMES.index("angular_deg")
+            for name in keys:
+                stacked = torch.stack(seq_pool[name], dim=0)
+                row[name] = {
+                    "positional_cm": float(stacked[:, pos_i, 0].mean()),
+                    "angular_deg": float(stacked[:, ang_i, 0].mean()),
+                }
+            per_seq.append(row)
 
     def _summarize(parts: Dict[str, List[torch.Tensor]]) -> Dict[str, Any]:
         return {
@@ -173,6 +198,8 @@ def eval_source(
         "pred_seq_joint_ok": _err_dict(torch.stack(pred_ok, dim=0)) if pred_ok else None,
         "pred_seq_joint_bad": _err_dict(torch.stack(pred_bad, dim=0)) if pred_bad else None,
         "per_combo": {name: _summarize(parts) for name, parts in per_combo.items()},
+        "per_seq": per_seq,
+        "seq_ids": seq_ids,
     }
 
 
@@ -222,6 +249,12 @@ def main():
     parser.add_argument("--skip-amass", action="store_true")
     parser.add_argument("--skip-imuposer", action="store_true")
     parser.add_argument("--max-seqs", type=int, default=None)
+    parser.add_argument(
+        "--seq-ids",
+        type=str,
+        default=None,
+        help="IMUPoser file indices, e.g. 5,7,10. Uses true ids for R_BS seeds. Implies skip-amass.",
+    )
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--log-dir", type=str, default=None)
     args = parser.parse_args()
@@ -308,17 +341,23 @@ def main():
     combos = _pose_combos(cfg)
     max_seqs = int(args.max_seqs or step3.get("pose_max_seqs", 12))
     seed = int(cfg["experiment"]["seed"])
+    seq_ids = None
+    if args.seq_ids:
+        seq_ids = [int(x) for x in args.seq_ids.split(",") if x.strip() != ""]
+        args.skip_amass = True
 
     print(
         f"pos_ckpt={pos_ckpt} epoch={pos_payload.get('epoch')} | "
         f"rot_ckpt={rot_ckpt} epoch={rot_payload.get('epoch')} | "
-        f"mp={mp_ckpt} device={device} max_seqs={max_seqs}"
+        f"mp={mp_ckpt} device={device} max_seqs={max_seqs} "
+        f"seq_ids={seq_ids if seq_ids is not None else 'first-N'}"
     )
 
     out: Dict[str, Any] = {
         "protocol": (
-            "Cascade step1 per-segment Pred slot → Week2 dual R_SB → "
+            "Cascade step1 per-window Pred slot → Week2 dual R_SB → "
             "R_MB=R_MS@R_SB^T (calib on true watch/phone channels). "
+            "No sequence/segment slot vote. "
             "Pred-seq packs those streams into predicted MobilePoser slots; "
             "None/GT-slot/Oracle pack anatomical GT slots. "
             "R_BS window-constant (piecewise). "
@@ -333,6 +372,7 @@ def main():
         "offset_euler_hi_deg": hi_deg,
         "window_len": window_len,
         "max_seqs": max_seqs,
+        "imuposer_seq_ids": seq_ids,
         "combos": [c[0] for c in combos],
         "note": (
             "Pred-seq uses predicted pose-net channels (true IMU remapped). "
@@ -378,12 +418,17 @@ def main():
         _print_block("AMASS", out["datasets"]["amass"])
 
     if not args.skip_imuposer:
-        seqs = collect_imuposer_pose(
-            resolve_path(cfg["data"]["processed_imuposer_file"]),
-            max_seqs,
-            window_len,
+        imu_path = resolve_path(cfg["data"]["processed_imuposer_file"])
+        imu_seq_ids = None
+        if seq_ids is not None:
+            imu_seq_ids, seqs = collect_imuposer_by_ids(imu_path, seq_ids, window_len)
+        else:
+            seqs = collect_imuposer_pose(imu_path, max_seqs, window_len)
+        print(
+            f"[imuposer] sequences={len(seqs)} "
+            f"ids={imu_seq_ids if imu_seq_ids is not None else f'0..{len(seqs)-1}'} "
+            f"combos={[c[0] for c in combos]}"
         )
-        print(f"[imuposer] sequences={len(seqs)} combos={[c[0] for c in combos]}")
         out["datasets"]["imuposer"] = eval_source(
             seqs,
             pos_model=pos_model,
@@ -406,12 +451,14 @@ def main():
             lo_deg=lo_deg,
             hi_deg=hi_deg,
             offset_mode=offset_mode,
+            seq_ids=imu_seq_ids,
         )
         _print_block("IMUPoser", out["datasets"]["imuposer"])
 
     log_dir = resolve_path(args.log_dir or cfg["eval"]["log_dir"])
     log_dir.mkdir(parents=True, exist_ok=True)
-    out_path = log_dir / "metrics_step3.json"
+    out_name = "metrics_step3_subset.json" if seq_ids is not None else "metrics_step3.json"
+    out_path = log_dir / out_name
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
     print(f"\nsaved {out_path}")
