@@ -18,6 +18,12 @@ uncovered tail stays R_MS (no extra calib). Pred-pack fills that tail
 with the last window's predicted slots (not GT). No sequence/segment
 slot vote.
 
+Per-frame slot strata (always on): dst_watch/dst_phone vs GT w_idx/p_idx
+→ both_ok / watch_ok_phone_bad (表对机错) / watch_bad_phone_ok (表错机对)
+/ both_bad, with pelvis-aligned body MPJPE and SMPL L/R wrist (20/21) cm.
+Frame-pooled; not the same averaging as the combo-run 2x3 table.
+Use --no-slot-strata to skip.
+
 Usage (repo root; needs MobilePoser checkpoints/weights.pth):
   python experiments/week3_pos_rsb/eval_step3.py \
       --config experiments/week3_pos_rsb/configs/haar.yaml
@@ -44,13 +50,19 @@ from cascade_pose import (  # noqa: E402
     POSE_CONDITION_KEYS,
     POSE_CONDITION_LABELS,
     POSE_CONDITIONS,
+    SLOT_STRATA_KEYS,
+    accumulate_slot_match,
+    accumulate_slot_strata_cond,
     cascade_calibrated,
     collect_amass_pose,
     collect_imuposer_by_ids,
     collect_imuposer_pose,
     combo_name,
+    new_slot_strata_state,
     pack_condition_imu,
     run_pose,
+    slot_correctness,
+    summarize_slot_strata,
     _err_dict,
 )
 from dataset import load_config, load_norm_stats, offset_euler_bounds, offset_mode_from_cfg, offset_protocol_text, resolve_path, set_seed  # noqa: E402
@@ -95,6 +107,7 @@ def eval_source(
     hi_deg: float | None = None,
     offset_mode: str = "haar",
     seq_ids: List[int] | None = None,
+    slot_strata: bool = True,
 ) -> Dict[str, Any]:
     keys = POSE_CONDITION_KEYS
     pooled = {k: [] for k in keys}
@@ -107,6 +120,7 @@ def eval_source(
     pred_ok: List[torch.Tensor] = []
     pred_bad: List[torch.Tensor] = []
     per_seq: List[Dict[str, Any]] = []
+    strata_state = new_slot_strata_state() if slot_strata else None
 
     for i, (acc_all, ori_all, pose_gt, tran_gt) in enumerate(tqdm(seqs, desc=desc)):
         seq_i = int(seq_ids[i]) if seq_ids is not None else i
@@ -152,6 +166,16 @@ def eval_source(
             n_combo_runs += 1
             joint_ok = int(pack["meta"]["joint_ok"])
             n_joint_ok += joint_ok
+            valid = watch_ok = phone_ok = None
+            if strata_state is not None:
+                t_pose = int(pose_gt.shape[0])
+                valid, watch_ok, phone_ok = slot_correctness(
+                    pack["dst_watch"][:t_pose],
+                    pack["dst_phone"][:t_pose],
+                    w_idx,
+                    p_idx,
+                )
+                accumulate_slot_match(strata_state, valid, watch_ok, phone_ok)
             for cond, stream, pack_mode in POSE_CONDITIONS:
                 acc_c, ori_c = pack[stream]
                 imu = pack_condition_imu(
@@ -165,7 +189,23 @@ def eval_source(
                     dst_phone=pack["dst_phone"],
                     pack=pack_mode,
                 )
-                err = run_pose(pose_net, imu, pose_gt, tran_gt, evaluator).cpu()
+                if strata_state is not None:
+                    err, frames = run_pose(
+                        pose_net, imu, pose_gt, tran_gt, evaluator, return_frames=True
+                    )
+                    err = err.cpu()
+                    accumulate_slot_strata_cond(
+                        strata_state,
+                        cond,
+                        valid,
+                        watch_ok,
+                        phone_ok,
+                        frames["positional_cm"],
+                        frames["left_wrist_cm"],
+                        frames["right_wrist_cm"],
+                    )
+                else:
+                    err = run_pose(pose_net, imu, pose_gt, tran_gt, evaluator).cpu()
                 per_combo[cname][cond].append(err)
                 pooled[cond].append(err)
                 seq_pool[cond].append(err)
@@ -210,6 +250,7 @@ def eval_source(
         "per_combo": {name: _summarize(parts) for name, parts in per_combo.items()},
         "per_seq": per_seq,
         "seq_ids": seq_ids,
+        "slot_strata": summarize_slot_strata(strata_state) if strata_state is not None else None,
     }
 
 
@@ -256,6 +297,52 @@ def _print_block(title: str, block: Dict[str, Any]) -> None:
             f"{bad_row['positional_cm']['mean']:8.2f} "
             f"{bad_row['angular_deg']['mean']:8.2f}"
         )
+    _print_slot_strata(block.get("slot_strata"))
+
+
+def _fmt_cm(val: float | None) -> str:
+    if val is None:
+        return "   n/a"
+    return f"{val:6.2f}"
+
+
+def _print_slot_strata(strata: Dict[str, Any] | None) -> None:
+    if not strata:
+        return
+    print("  slot strata (pred pack vs GT; frame-pooled cm):")
+    wr = strata.get("watch_ok_rate")
+    pr = strata.get("phone_ok_rate")
+    jr = strata.get("joint_ok_rate")
+    print(
+        f"  n_frames={strata.get('n_frames', 0)}  "
+        f"watch_ok={wr if wr is None else f'{wr:.3f}'}  "
+        f"phone_ok={pr if pr is None else f'{pr:.3f}'}  "
+        f"joint_ok={jr if jr is None else f'{jr:.3f}'}"
+    )
+    labs = ("both_ok", "表对机错", "表错机对", "both_bad")
+    print(f"  {'':<18} {labs[0]:>10} {labs[1]:>10} {labs[2]:>10} {labs[3]:>10}")
+    frac = strata.get("frac") or {}
+    print(
+        f"  {'frac':<18} "
+        + " ".join(f"{frac.get(k, 0.0):10.3f}" for k in SLOT_STRATA_KEYS)
+    )
+    by_c = strata.get("by_condition") or {}
+    for cond in ("pred_true", "pred_hat2", "gt_true"):
+        row = by_c.get(cond)
+        if not row:
+            continue
+        print(
+            f"  {cond+' body':<18} "
+            + " ".join(_fmt_cm(row[k]["positional_cm"]).rjust(10) for k in SLOT_STRATA_KEYS)
+        )
+        print(
+            f"  {cond+' Lwr':<18} "
+            + " ".join(_fmt_cm(row[k]["left_wrist_cm"]).rjust(10) for k in SLOT_STRATA_KEYS)
+        )
+        print(
+            f"  {cond+' Rwr':<18} "
+            + " ".join(_fmt_cm(row[k]["right_wrist_cm"]).rjust(10) for k in SLOT_STRATA_KEYS)
+        )
 
 
 def main():
@@ -279,6 +366,11 @@ def main():
     )
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--log-dir", type=str, default=None)
+    parser.add_argument(
+        "--no-slot-strata",
+        action="store_true",
+        help="Skip per-frame pack-slot vs GT strata (body / L-R wrist cm).",
+    )
     args = parser.parse_args()
 
     cfg = load_config(resolve_path(args.config))
@@ -386,6 +478,10 @@ def main():
             "R_BS piecewise-constant at inject; all calibs use sliding-window "
             "overwrite (uncovered tail stays R_MS; Pred-pack tail uses last "
             "window predicted slots, not GT). "
+            "Per-frame slot strata: predicted dst_watch/dst_phone vs GT "
+            "w_idx/p_idx → both_ok / watch_ok_phone_bad / "
+            "watch_bad_phone_ok / both_bad, with body MPJPE and SMPL "
+            "L/R wrist (20/21) cm, frame-pooled. "
             + offset_protocol_text(cfg["data"])
         ),
         "pos_checkpoint": str(pos_ckpt),
@@ -450,6 +546,7 @@ def main():
             lo_deg=lo_deg,
             hi_deg=hi_deg,
             offset_mode=offset_mode,
+            slot_strata=not args.no_slot_strata,
         )
         _print_block("AMASS", out["datasets"]["amass"])
 
@@ -488,6 +585,7 @@ def main():
             hi_deg=hi_deg,
             offset_mode=offset_mode,
             seq_ids=imu_seq_ids,
+            slot_strata=not args.no_slot_strata,
         )
         _print_block("IMUPoser", out["datasets"]["imuposer"])
 

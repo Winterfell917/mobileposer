@@ -58,6 +58,22 @@ METRIC_NAMES = [
     "jitter",
     "distance_cm",
 ]
+# SMPL joint indices (pelvis-aligned position error).
+SMPL_LEFT_WRIST = 20
+SMPL_RIGHT_WRIST = 21
+# Predicted pack slot vs anatomical GT, per frame.
+SLOT_STRATA_KEYS = (
+    "both_ok",
+    "watch_ok_phone_bad",  # 表对机错
+    "watch_bad_phone_ok",  # 表错机对
+    "both_bad",
+)
+SLOT_STRATA_LABELS = {
+    "both_ok": "both_ok",
+    "watch_ok_phone_bad": "watch_ok_phone_bad (watch ok, phone bad)",
+    "watch_bad_phone_ok": "watch_bad_phone_ok (watch bad, phone ok)",
+    "both_bad": "both_bad",
+}
 
 
 def _norm(x: torch.Tensor, mean: torch.Tensor, std: torch.Tensor) -> torch.Tensor:
@@ -474,6 +490,174 @@ def cascade_calibrated(
     }
 
 
+def slot_correctness(
+    dst_watch: torch.Tensor,
+    dst_phone: torch.Tensor,
+    w_idx: int,
+    p_idx: int,
+) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Per-frame predicted pack slots vs anatomical GT.
+
+    Returns ``(valid, watch_ok, phone_ok)`` bool tensors [T].
+    ``dst_* < 0`` (unset) is invalid and is excluded from strata.
+    """
+    dw = dst_watch.detach().cpu().long().view(-1)
+    dp = dst_phone.detach().cpu().long().view(-1)
+    valid = (dw >= 0) & (dp >= 0)
+    watch_ok = valid & (dw == int(w_idx))
+    phone_ok = valid & (dp == int(p_idx))
+    return valid, watch_ok, phone_ok
+
+
+def slot_strata_masks(
+    valid: torch.Tensor,
+    watch_ok: torch.Tensor,
+    phone_ok: torch.Tensor,
+) -> Dict[str, torch.Tensor]:
+    return {
+        "both_ok": valid & watch_ok & phone_ok,
+        "watch_ok_phone_bad": valid & watch_ok & ~phone_ok,
+        "watch_bad_phone_ok": valid & ~watch_ok & phone_ok,
+        "both_bad": valid & ~watch_ok & ~phone_ok,
+    }
+
+
+def new_slot_strata_state(
+    cond_keys: Sequence[str] = POSE_CONDITION_KEYS,
+) -> Dict[str, Any]:
+    empty = {k: {"n": 0, "sum_body": 0.0, "sum_lw": 0.0, "sum_rw": 0.0} for k in SLOT_STRATA_KEYS}
+    return {
+        "n_valid": 0,
+        "n_watch_ok": 0,
+        "n_phone_ok": 0,
+        "n_joint_ok": 0,
+        "by_condition": {str(c): {k: dict(v) for k, v in empty.items()} for c in cond_keys},
+    }
+
+
+def accumulate_slot_match(
+    state: Dict[str, Any],
+    valid: torch.Tensor,
+    watch_ok: torch.Tensor,
+    phone_ok: torch.Tensor,
+) -> None:
+    state["n_valid"] += int(valid.sum().item())
+    state["n_watch_ok"] += int(watch_ok.sum().item())
+    state["n_phone_ok"] += int(phone_ok.sum().item())
+    state["n_joint_ok"] += int((watch_ok & phone_ok).sum().item())
+
+
+def accumulate_slot_strata_cond(
+    state: Dict[str, Any],
+    cond: str,
+    valid: torch.Tensor,
+    watch_ok: torch.Tensor,
+    phone_ok: torch.Tensor,
+    body_cm: torch.Tensor,
+    lw_cm: torch.Tensor,
+    rw_cm: torch.Tensor,
+) -> None:
+    body = body_cm.detach().cpu().float().view(-1)
+    lw = lw_cm.detach().cpu().float().view(-1)
+    rw = rw_cm.detach().cpu().float().view(-1)
+    valid = valid.view(-1)
+    watch_ok = watch_ok.view(-1)
+    phone_ok = phone_ok.view(-1)
+    t = min(
+        int(valid.numel()),
+        int(watch_ok.numel()),
+        int(phone_ok.numel()),
+        int(body.numel()),
+        int(lw.numel()),
+        int(rw.numel()),
+    )
+    valid = valid[:t]
+    watch_ok = watch_ok[:t]
+    phone_ok = phone_ok[:t]
+    body = body[:t]
+    lw = lw[:t]
+    rw = rw[:t]
+    buckets = state["by_condition"][cond]
+    for key, mask in slot_strata_masks(valid, watch_ok, phone_ok).items():
+        n = int(mask.sum().item())
+        if n == 0:
+            continue
+        buckets[key]["n"] += n
+        buckets[key]["sum_body"] += float(body[mask].sum().item())
+        buckets[key]["sum_lw"] += float(lw[mask].sum().item())
+        buckets[key]["sum_rw"] += float(rw[mask].sum().item())
+
+
+def _mean_or_none(total: float, n: int) -> float | None:
+    if n <= 0:
+        return None
+    return float(total / n)
+
+
+def summarize_slot_strata(state: Dict[str, Any]) -> Dict[str, Any]:
+    n_valid = int(state["n_valid"])
+    n_w = int(state["n_watch_ok"])
+    n_p = int(state["n_phone_ok"])
+    n_j = int(state["n_joint_ok"])
+    by_condition: Dict[str, Any] = {}
+    for cond, buckets in state["by_condition"].items():
+        n_cond = sum(int(v["n"]) for v in buckets.values())
+        row = {}
+        for key in SLOT_STRATA_KEYS:
+            n = int(buckets[key]["n"])
+            row[key] = {
+                "n_frames": n,
+                "frac": (n / n_cond) if n_cond else 0.0,
+                "positional_cm": _mean_or_none(buckets[key]["sum_body"], n),
+                "left_wrist_cm": _mean_or_none(buckets[key]["sum_lw"], n),
+                "right_wrist_cm": _mean_or_none(buckets[key]["sum_rw"], n),
+            }
+        by_condition[cond] = row
+    frac = {
+        k: (n_j / n_valid) if n_valid and k == "both_ok" else 0.0
+        for k in SLOT_STRATA_KEYS
+    }
+    if n_valid:
+        n_watch_only = n_w - n_j
+        n_phone_only = n_p - n_j
+        n_both_bad = n_valid - n_w - n_p + n_j
+        frac = {
+            "both_ok": n_j / n_valid,
+            "watch_ok_phone_bad": n_watch_only / n_valid,
+            "watch_bad_phone_ok": n_phone_only / n_valid,
+            "both_bad": n_both_bad / n_valid,
+        }
+    return {
+        "protocol": (
+            "Per-frame predicted pack slots (dst_watch/dst_phone) vs anatomical "
+            "GT (w_idx/p_idx). Errors are pelvis-aligned joint position (cm): "
+            "body = mean of 24 SMPL joints; wrists = SMPL 20/21. "
+            "Strata pool frames (not combo-run means). "
+            "gt_* still packs GT slots; labels follow the predicted dst_* so "
+            "gt_* vs pred_* isolates packing. "
+            "watch_ok_phone_bad = 表对机错; watch_bad_phone_ok = 表错机对."
+        ),
+        "smpl_left_wrist": SMPL_LEFT_WRIST,
+        "smpl_right_wrist": SMPL_RIGHT_WRIST,
+        "n_frames": n_valid,
+        "watch_ok_rate": (n_w / n_valid) if n_valid else None,
+        "phone_ok_rate": (n_p / n_valid) if n_valid else None,
+        "joint_ok_rate": (n_j / n_valid) if n_valid else None,
+        "frac": frac,
+        "by_condition": by_condition,
+    }
+
+
+def frame_pos_cm_from_je(je: torch.Tensor) -> Dict[str, torch.Tensor]:
+    """``je`` is [T, 24] metres from FullMotionEvaluator."""
+    j = je.detach().cpu().float()
+    return {
+        "positional_cm": j.mean(dim=1) * 100.0,
+        "left_wrist_cm": j[:, SMPL_LEFT_WRIST] * 100.0,
+        "right_wrist_cm": j[:, SMPL_RIGHT_WRIST] * 100.0,
+    }
+
+
 @torch.no_grad()
 def run_pose(
     pose_net,
@@ -482,7 +666,8 @@ def run_pose(
     tran_gt: torch.Tensor,
     evaluator,
     future: int = 5,
-) -> torch.Tensor:
+    return_frames: bool = False,
+) -> torch.Tensor | Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
     pose_net.reset()
     device = next(pose_net.parameters()).device
     x = imu_60.to(device)
@@ -491,6 +676,9 @@ def run_pose(
     padded = torch.cat([x, x[-1:].repeat(future, 1)], dim=0)
     outs = [pose_net.forward_online(f) for f in padded]
     pose_p, _, tran_p, _ = [torch.stack(v)[future:] for v in zip(*outs)]
+    if return_frames:
+        err, je = evaluator.eval(pose_p, pose_t, tran_p=tran_p, tran_t=tran_t, return_je=True)
+        return err.cpu(), frame_pos_cm_from_je(je)
     return evaluator.eval(pose_p, pose_t, tran_p=tran_p, tran_t=tran_t)
 
 

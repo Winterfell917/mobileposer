@@ -52,7 +52,7 @@ class PoseEvaluator:
             fps=datasets.fps,
         )
 
-    def eval(self, pose_p, pose_t, tran_p=None, tran_t=None):
+    def eval(self, pose_p, pose_t, tran_p=None, tran_t=None, return_je=False):
         pose_p = pose_p.clone().view(-1, 24, 3, 3)
         pose_t = pose_t.clone().view(-1, 24, 3, 3)
         tran_p = tran_p.clone().view(-1, 3)
@@ -61,9 +61,15 @@ class PoseEvaluator:
         pose_p[:, joint_set.ignored] = torch.eye(3, device=pose_p.device)
         pose_t[:, joint_set.ignored] = torch.eye(3, device=pose_t.device)
 
-        errs = self._eval_fn(pose_p, pose_t, tran_p=tran_p, tran_t=tran_t)
+        if return_je:
+            errs, je = self._eval_fn(
+                pose_p, pose_t, tran_p=tran_p, tran_t=tran_t, return_je=True
+            )
+        else:
+            errs = self._eval_fn(pose_p, pose_t, tran_p=tran_p, tran_t=tran_t)
+            je = None
 
-        return torch.stack([
+        stacked = torch.stack([
             errs[9],           # SIP
             errs[3],           # Angular
             errs[9],           # Masked Angular
@@ -73,6 +79,9 @@ class PoseEvaluator:
             errs[4] / 100,     # Jitter
             errs[6],           # Distance
         ])
+        if return_je:
+            return stacked, je.detach().cpu()
+        return stacked
 
     @staticmethod
     def print(errors):

@@ -347,7 +347,7 @@ class FullMotionEvaluator(BasePoseEvaluator):
         self.metrics_dict = {'Joint global rotation err':3, 'Joint position err':0, 'SIP':10, 'Mesh err':1, 'Trans err':6, 'Joint local rotation err':2,
                              'Jitter pred':4, 'Jitter gt':5}
 
-    def __call__(self, pose_p, pose_t, shape_p=None, shape_t=None, tran_p=None, tran_t=None, return_step_result=False, trans_windows_sec=1):
+    def __call__(self, pose_p, pose_t, shape_p=None, shape_t=None, tran_p=None, tran_t=None, return_step_result=False, trans_windows_sec=1, return_je=False):
         r"""
         Get the measured errors. The returned tensor in shape [10, 2] contains mean and std of:
           0.  Joint position error (align_joint position aligned).
@@ -413,6 +413,8 @@ class FullMotionEvaluator(BasePoseEvaluator):
                                  mgae.mean(dim=1),
                                  sip.mean(dim=1)]
             result = tuple(result)
+        if return_je:
+            return result, je
         return result
 
 
