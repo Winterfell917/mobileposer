@@ -10,7 +10,8 @@ Conditions (lower is better):
               true watch/phone, then pack those streams into predicted
               MobilePoser slots (no sequence/segment vote)
   gt_slot   — oracle position into Week2; GT slots
-  oracle    — perfect R_SB; GT slots
+  oracle    — injected true R_SB on the same sliding windows as Pred
+              (later window overwrites; uncovered tail stays R_MS); GT slots
 
 Usage (repo root; needs MobilePoser checkpoints/weights.pth):
   python experiments/week3_pos_rsb/eval_step3.py \
@@ -360,7 +361,8 @@ def main():
             "No sequence/segment slot vote. "
             "Pred-seq packs those streams into predicted MobilePoser slots; "
             "None/GT-slot/Oracle pack anatomical GT slots. "
-            "R_BS window-constant (piecewise). "
+            "R_BS piecewise-constant at inject; Pred/GT-slot/Oracle "
+            "calibrate with sliding-window overwrite (same coverage). "
             + offset_protocol_text(cfg["data"])
         ),
         "pos_checkpoint": str(pos_ckpt),

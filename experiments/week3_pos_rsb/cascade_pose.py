@@ -341,12 +341,16 @@ def cascade_calibrated(
 ) -> Optional[Dict[str, Any]]:
     """Return acc/ori for none / pred_seq / gt_slot / oracle.
 
-    R_BS is piecewise-constant on window_len segments. Pred-seq uses each
-    sliding window's own step-1 slot to regress that window's R_SB (no
-    sequence/segment vote). Overlapping windows: later windows overwrite.
-    GT-slot uses the sequence-constant true slot, still per-window R_SB.
-    Inject/calib stay on anatomical ``w_idx``/``p_idx``. Predicted slots are
-    written to ``dst_watch``/``dst_phone`` per window for Pred-pack.
+    R_BS is piecewise-constant on window_len segments (inject only).
+    Pred-seq / GT-slot / Oracle all calibrate on sliding windows inside
+    each segment (no sequence/segment vote). Each window writes
+    ``[s, s+window_len)``; later windows overwrite. Frames never covered
+    by a window stay uncalibrated (R_MS). Oracle uses that window's
+    injected true R_SB (``r_w_t[s]`` / ``r_p_t[s]``), not a whole-segment
+    multiply. GT-slot uses the sequence-constant true slot, still
+    per-window dual R_SB. Inject/calib stay on anatomical ``w_idx``/``p_idx``.
+    Predicted slots are written to ``dst_watch``/``dst_phone`` per window
+    for Pred-pack.
     """
     acc_obs, ori_obs, r_w_t, r_p_t = inject_piecewise(
         acc_all, ori_all, w_idx, p_idx, offset_range, seed, window_len,
@@ -367,10 +371,6 @@ def cascade_calibrated(
     n_win_ok = 0
     n_win = 0
     for start, end in segs:
-        r_w_true = r_w_t[start]
-        r_p_true = r_p_t[start]
-        _calib_range(acc_or, ori_or, w_idx, r_w_true, start, end)
-        _calib_range(acc_or, ori_or, p_idx, r_p_true, start, end)
         last = end - window_len
         if last < start:
             continue
@@ -405,6 +405,8 @@ def cascade_calibrated(
             _calib_range(acc_pred, ori_pred, p_idx, rp_hat[0], s, e)
             _calib_range(acc_gt, ori_gt, w_idx, rw_gs[0], s, e)
             _calib_range(acc_gt, ori_gt, p_idx, rp_gs[0], s, e)
+            _calib_range(acc_or, ori_or, w_idx, r_w_t[s], s, e)
+            _calib_range(acc_or, ori_or, p_idx, r_p_t[s], s, e)
     if not all_pw:
         return None
     win_rate = n_win_ok / max(n_win, 1)
