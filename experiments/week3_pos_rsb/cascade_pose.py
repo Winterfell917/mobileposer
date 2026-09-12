@@ -380,8 +380,10 @@ def cascade_calibrated(
       oracle   — injected true R_SB for that window
 
     R_BS is piecewise-constant at inject. Calib writes ``[s, s+window_len)``;
-    later windows overwrite; uncovered frames stay R_MS. Predicted slots go
-    to ``dst_watch``/``dst_phone``. Pose-net packing is applied later.
+    later windows overwrite; uncovered frames stay R_MS (no extra calib).
+    Pred-pack ``dst_watch``/``dst_phone`` use per-window predicted slots;
+    the uncovered tail of a segment is filled with that segment's last
+    window prediction (not GT slots). GT-pack ignores ``dst_*``.
     """
     acc_obs, ori_obs, r_w_t, r_p_t = inject_piecewise(
         acc_all, ori_all, w_idx, p_idx, offset_range, seed, window_len,
@@ -394,17 +396,20 @@ def cascade_calibrated(
     acc_gt, ori_gt = acc_obs.clone(), ori_obs.clone()
     acc_or, ori_or = acc_obs.clone(), ori_obs.clone()
     t_len = acc_obs.shape[0]
-    dst_watch = torch.full((t_len,), int(w_idx), dtype=torch.long)
-    dst_phone = torch.full((t_len,), int(p_idx), dtype=torch.long)
+    # Pred-pack destinations; -1 until a window (or segment-tail fill) writes.
+    dst_watch = torch.full((t_len,), -1, dtype=torch.long)
+    dst_phone = torch.full((t_len,), -1, dtype=torch.long)
     sw_gt = torch.tensor([int(y_watch)], dtype=torch.long)
     sp_gt = torch.tensor([int(y_phone) + 2], dtype=torch.long)
     all_pw, all_pp = [], []
     n_win_ok = 0
     n_win = 0
+    last_dw = last_dp = None
     for start, end in segs:
         last = end - window_len
         if last < start:
             continue
+        last_e = None
         for s in range(int(start), int(last) + 1, stride):
             e = s + window_len
             sl = slice(s, e)
@@ -420,6 +425,7 @@ def cascade_calibrated(
             dw_hat, dp_hat = sides_to_abs_slots(yw_hat, yp_hat)
             dst_watch[s:e] = int(dw_hat)
             dst_phone[s:e] = int(dp_hat)
+            last_dw, last_dp, last_e = int(dw_hat), int(dp_hat), int(e)
             all_pw.append(yw_hat)
             all_pp.append(yp_hat)
             n_win += 1
@@ -438,8 +444,15 @@ def cascade_calibrated(
             _calib_range(acc_gt, ori_gt, p_idx, rp_gs[0], s, e)
             _calib_range(acc_or, ori_or, w_idx, r_w_t[s], s, e)
             _calib_range(acc_or, ori_or, p_idx, r_p_t[s], s, e)
+        if last_e is not None and last_e < int(end):
+            dst_watch[last_e:end] = last_dw
+            dst_phone[last_e:end] = last_dp
     if not all_pw:
         return None
+    unset = dst_watch < 0
+    if bool(unset.any()) and last_dw is not None:
+        dst_watch[unset] = last_dw
+        dst_phone[unset] = last_dp
     win_rate = n_win_ok / max(n_win, 1)
     return {
         "none": (acc_obs, ori_obs),

@@ -14,7 +14,9 @@ Six pose conditions (2 packing × 3 calib), lower positional_cm better:
   6 pred_none — predicted slots, no calib (R_MS)
 
 Inject/calib stay on anatomical watch/phone. Sliding-window overwrite;
-uncovered tail stays R_MS. No sequence/segment slot vote.
+uncovered tail stays R_MS (no extra calib). Pred-pack fills that tail
+with the last window's predicted slots (not GT). No sequence/segment
+slot vote.
 
 Usage (repo root; needs MobilePoser checkpoints/weights.pth):
   python experiments/week3_pos_rsb/eval_step3.py \
@@ -382,7 +384,8 @@ def main():
             "Calib on anatomical watch/phone: R_MB=R_MS@R_SB^T, a_M unchanged. "
             "No sequence/segment slot vote. "
             "R_BS piecewise-constant at inject; all calibs use sliding-window "
-            "overwrite (uncovered tail stays R_MS). "
+            "overwrite (uncovered tail stays R_MS; Pred-pack tail uses last "
+            "window predicted slots, not GT). "
             + offset_protocol_text(cfg["data"])
         ),
         "pos_checkpoint": str(pos_ckpt),
