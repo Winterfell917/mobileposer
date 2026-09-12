@@ -4,18 +4,21 @@ Week3 step 3: cascade R_SB → R_MB → MobilePoser pose.
 
     R_MB = R_MS @ R̂_SB^T ,  a_M unchanged
 
-Conditions (lower is better):
-  none      — feed uncalibrated R_MS (R_MS → pose baseline); GT slots
-  pred_seq  — per-window step-1 slot → Week2 dual R_SB → calib on
-              true watch/phone, then pack those streams into predicted
-              MobilePoser slots (no sequence/segment vote)
-  gt_slot   — oracle position into Week2; GT slots
-  oracle    — injected true R_SB on the same sliding windows as Pred
-              (later window overwrites; uncovered tail stays R_MS); GT slots
+Six pose conditions (2 packing × 3 calib), lower positional_cm better:
+
+  1 gt_true   — GT slots, true R_SB
+  2 gt_hat1   — GT slots, dual(GT-slot) hat R_SB^1
+  3 gt_none   — GT slots, no calib (R_MS)
+  4 pred_true — predicted slots, true R_SB
+  5 pred_hat2 — predicted slots, dual(pred-slot) hat R_SB^2  (the cascade)
+  6 pred_none — predicted slots, no calib (R_MS)
+
+Inject/calib stay on anatomical watch/phone. Sliding-window overwrite;
+uncovered tail stays R_MS. No sequence/segment slot vote.
 
 Usage (repo root; needs MobilePoser checkpoints/weights.pth):
   python experiments/week3_pos_rsb/eval_step3.py \
-      --config experiments/week3_pos_rsb/configs/default.yaml
+      --config experiments/week3_pos_rsb/configs/haar.yaml
 """
 from __future__ import annotations
 
@@ -36,6 +39,9 @@ if str(_EXP_DIR) not in sys.path:
 
 from cascade_pose import (  # noqa: E402
     METRIC_NAMES,
+    POSE_CONDITION_KEYS,
+    POSE_CONDITION_LABELS,
+    POSE_CONDITIONS,
     cascade_calibrated,
     collect_amass_pose,
     collect_imuposer_by_ids,
@@ -88,7 +94,7 @@ def eval_source(
     offset_mode: str = "haar",
     seq_ids: List[int] | None = None,
 ) -> Dict[str, Any]:
-    keys = ("none", "pred_seq", "gt_slot", "oracle")
+    keys = POSE_CONDITION_KEYS
     pooled = {k: [] for k in keys}
     per_combo: Dict[str, Dict[str, List[torch.Tensor]]] = {
         name: {k: [] for k in keys} for name, _, _ in combos
@@ -144,23 +150,24 @@ def eval_source(
             n_combo_runs += 1
             joint_ok = int(pack["meta"]["joint_ok"])
             n_joint_ok += joint_ok
-            for name in keys:
-                acc_c, ori_c = pack[name]
+            for cond, stream, pack_mode in POSE_CONDITIONS:
+                acc_c, ori_c = pack[stream]
                 imu = pack_condition_imu(
                     acc_c,
                     ori_c,
-                    name=name,
+                    name=cond,
                     w_idx=w_idx,
                     p_idx=p_idx,
                     acc_scale=acc_scale,
                     dst_watch=pack["dst_watch"],
                     dst_phone=pack["dst_phone"],
+                    pack=pack_mode,
                 )
                 err = run_pose(pose_net, imu, pose_gt, tran_gt, evaluator).cpu()
-                per_combo[cname][name].append(err)
-                pooled[name].append(err)
-                seq_pool[name].append(err)
-                if name == "pred_seq":
+                per_combo[cname][cond].append(err)
+                pooled[cond].append(err)
+                seq_pool[cond].append(err)
+                if cond == "pred_hat2":
                     (pred_ok if joint_ok else pred_bad).append(err)
             seq_ok = True
             seq_combos += 1
@@ -196,8 +203,8 @@ def eval_source(
         "n_pred_joint_bad": len(pred_bad),
         "combos": [c[0] for c in combos],
         "results": _summarize(pooled),
-        "pred_seq_joint_ok": _err_dict(torch.stack(pred_ok, dim=0)) if pred_ok else None,
-        "pred_seq_joint_bad": _err_dict(torch.stack(pred_bad, dim=0)) if pred_bad else None,
+        "pred_hat2_joint_ok": _err_dict(torch.stack(pred_ok, dim=0)) if pred_ok else None,
+        "pred_hat2_joint_bad": _err_dict(torch.stack(pred_bad, dim=0)) if pred_bad else None,
         "per_combo": {name: _summarize(parts) for name, parts in per_combo.items()},
         "per_seq": per_seq,
         "seq_ids": seq_ids,
@@ -210,28 +217,40 @@ def _print_block(title: str, block: Dict[str, Any]) -> None:
         f"  combo_runs={block['n_combo_runs']}  "
         f"seq-joint-ok={block['seq_joint_ok_rate']:.3f}"
     )
-    print(f"  {'cond':<10} {'pos_cm':>8} {'ang_deg':>8} {'sip_deg':>8} {'mesh_cm':>8}")
-    for name in ("none", "pred_seq", "gt_slot", "oracle"):
+    print(f"  {'cond':<12} {'pos_cm':>8} {'ang_deg':>8} {'sip_deg':>8} {'mesh_cm':>8}")
+    for name in POSE_CONDITION_KEYS:
         row = block["results"].get(name)
         if not row:
             continue
         print(
-            f"  {name:<10} {row['positional_cm']['mean']:8.2f} "
+            f"  {name:<12} {row['positional_cm']['mean']:8.2f} "
             f"{row['angular_deg']['mean']:8.2f} "
             f"{row['sip_deg']['mean']:8.2f} "
             f"{row['mesh_cm']['mean']:8.2f}"
         )
-    ok_row = block.get("pred_seq_joint_ok")
-    bad_row = block.get("pred_seq_joint_bad")
+    r = block["results"]
+
+    def _pos(name: str) -> str:
+        row = r.get(name)
+        if not row:
+            return "   n/a"
+        return f"{row['positional_cm']['mean']:6.2f}"
+
+    print("  positional_cm 2x3 (pack \\ calib):")
+    print(f"  {'':<10} {'true R_SB':>10} {'hat R_SB':>10} {'no calib':>10}")
+    print(f"  {'GT pack':<10} {_pos('gt_true'):>10} {_pos('gt_hat1'):>10} {_pos('gt_none'):>10}")
+    print(f"  {'Pred pack':<10} {_pos('pred_true'):>10} {_pos('pred_hat2'):>10} {_pos('pred_none'):>10}")
+    ok_row = block.get("pred_hat2_joint_ok")
+    bad_row = block.get("pred_hat2_joint_bad")
     if ok_row:
         print(
-            f"  pred|OK n={block.get('n_pred_joint_ok', 0):<3} "
+            f"  pred_hat2|OK n={block.get('n_pred_joint_ok', 0):<3} "
             f"{ok_row['positional_cm']['mean']:8.2f} "
             f"{ok_row['angular_deg']['mean']:8.2f}"
         )
     if bad_row:
         print(
-            f"  pred|BAD n={block.get('n_pred_joint_bad', 0):<2} "
+            f"  pred_hat2|BAD n={block.get('n_pred_joint_bad', 0):<2} "
             f"{bad_row['positional_cm']['mean']:8.2f} "
             f"{bad_row['angular_deg']['mean']:8.2f}"
         )
@@ -356,13 +375,14 @@ def main():
 
     out: Dict[str, Any] = {
         "protocol": (
-            "Cascade step1 per-window Pred slot → Week2 dual R_SB → "
-            "R_MB=R_MS@R_SB^T (calib on true watch/phone channels). "
+            "Six pose conditions: pack {GT, Pred-slot} × calib "
+            "{true R_SB, dual hat, none}. "
+            "hat R_SB^1 = Week2 dual with GT-slot one-hot; "
+            "hat R_SB^2 = Week2 dual with per-window predicted slot. "
+            "Calib on anatomical watch/phone: R_MB=R_MS@R_SB^T, a_M unchanged. "
             "No sequence/segment slot vote. "
-            "Pred-seq packs those streams into predicted MobilePoser slots; "
-            "None/GT-slot/Oracle pack anatomical GT slots. "
-            "R_BS piecewise-constant at inject; Pred/GT-slot/Oracle "
-            "calibrate with sliding-window overwrite (same coverage). "
+            "R_BS piecewise-constant at inject; all calibs use sliding-window "
+            "overwrite (uncovered tail stays R_MS). "
             + offset_protocol_text(cfg["data"])
         ),
         "pos_checkpoint": str(pos_ckpt),
@@ -376,12 +396,23 @@ def main():
         "max_seqs": max_seqs,
         "imuposer_seq_ids": seq_ids,
         "combos": [c[0] for c in combos],
+        "conditions": {
+            key: {
+                "label": POSE_CONDITION_LABELS[key],
+                "stream": stream,
+                "pack": pack_mode,
+            }
+            for key, stream, pack_mode in POSE_CONDITIONS
+        },
         "note": (
-            "Pred-seq uses predicted pose-net channels (true IMU remapped). "
+            "gt_true / gt_hat1 / gt_none pack anatomical GT slots + Head. "
+            "pred_true / pred_hat2 / pred_none scatter the same anatomical "
+            "streams into per-window predicted MobilePoser slots. "
             "Official MobilePoser weights were trained with combo mask lw_rp_h; "
-            "other combos are a domain shift. Sequence count matches Week2 pose "
-            "downstream (default 12) so GT-slot is comparable to Week2 dual Learned. "
-            "Old IMUPoser Pred-seq 7.21 cm used GT-slot packing and must not be mixed."
+            "other combos are a domain shift. Default 12 sequences match Week2 pose. "
+            "Old 4-column None/Pred-seq/GT-slot/Oracle tables must not be mixed "
+            "with this 2x3 (pred_hat2 is the cascade; gt_none is old None; "
+            "gt_hat1 is old GT-slot; gt_true is old Oracle with sliding calib)."
         ),
         "datasets": {},
     }
@@ -465,8 +496,11 @@ def main():
         json.dump(out, f, indent=2)
     print(f"\nsaved {out_path}")
 
-    print("\n=== Step3 Main (positional_cm / angular_deg) ===")
-    header = f"{'Split':<10} {'None':>16} {'Pred-seq':>16} {'GT-slot':>16} {'Oracle':>16}"
+    print("\n=== Step3 positional_cm (pack × calib) ===")
+    header = (
+        f"{'Split':<10} {'GT+true':>9} {'GT+hat1':>9} {'GT+none':>9} "
+        f"{'Pred+true':>9} {'Pred+hat2':>9} {'Pred+none':>9}"
+    )
     print(header)
     print("-" * len(header))
     for tag, lab in (("amass", "AMASS"), ("imuposer", "IMUPoser")):
@@ -474,13 +508,12 @@ def main():
             continue
         r = out["datasets"][tag]["results"]
 
-        def _cell(name: str) -> str:
-            row = r[name]
-            return f"{row['positional_cm']['mean']:.2f}/{row['angular_deg']['mean']:.2f}"
+        def _pos(name: str) -> str:
+            return f"{r[name]['positional_cm']['mean']:.2f}"
 
         print(
-            f"{lab:<10} {_cell('none'):>16} {_cell('pred_seq'):>16} "
-            f"{_cell('gt_slot'):>16} {_cell('oracle'):>16}"
+            f"{lab:<10} {_pos('gt_true'):>9} {_pos('gt_hat1'):>9} {_pos('gt_none'):>9} "
+            f"{_pos('pred_true'):>9} {_pos('pred_hat2'):>9} {_pos('pred_none'):>9}"
         )
 
 

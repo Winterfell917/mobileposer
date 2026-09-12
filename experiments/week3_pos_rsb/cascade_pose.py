@@ -26,6 +26,28 @@ from dataset import (
 )
 
 HEAD = 4
+
+# json_key, cascade stream (none / pred_seq / gt_slot / oracle), pose-net packing
+POSE_CONDITIONS: List[Tuple[str, str, str]] = [
+    ("gt_true", "oracle", "gt"),
+    ("gt_hat1", "gt_slot", "gt"),
+    ("gt_none", "none", "gt"),
+    ("pred_true", "oracle", "pred"),
+    ("pred_hat2", "pred_seq", "pred"),
+    ("pred_none", "none", "pred"),
+]
+POSE_CONDITION_KEYS = tuple(k for k, _, _ in POSE_CONDITIONS)
+POSE_CONDITION_LABELS = {
+    "gt_true": "GT pack + true R_SB",
+    "gt_hat1": "GT pack + dual(GT-slot) hat R_SB^1",
+    "gt_none": "GT pack + no calib",
+    "pred_true": "Pred pack + true R_SB",
+    "pred_hat2": "Pred pack + dual(pred-slot) hat R_SB^2",
+    "pred_none": "Pred pack + no calib",
+}
+PRED_PACK_NAMES = frozenset(
+    {k for k, _, pack in POSE_CONDITIONS if pack == "pred"} | {"pred_seq"}
+)
 METRIC_NAMES = [
     "sip_deg",
     "angular_deg",
@@ -119,6 +141,15 @@ def pack_mobileposer_pred_slots(
     return torch.cat([a.flatten(1), r.flatten(1)], dim=1)
 
 
+def _pack_mode_for_name(name: str, pack: Optional[str] = None) -> str:
+    if pack in ("gt", "pred"):
+        return pack
+    for key, _, mode in POSE_CONDITIONS:
+        if key == name:
+            return mode
+    return "pred" if name in PRED_PACK_NAMES else "gt"
+
+
 def pack_condition_imu(
     acc: torch.Tensor,
     ori: torch.Tensor,
@@ -129,11 +160,12 @@ def pack_condition_imu(
     acc_scale: float,
     dst_watch: Optional[torch.Tensor] = None,
     dst_phone: Optional[torch.Tensor] = None,
+    pack: Optional[str] = None,
 ) -> torch.Tensor:
-    """Pred-seq packs into predicted slots; None / GT-slot / Oracle use GT slots."""
-    if name == "pred_seq":
+    """Pack anatomical watch/phone (+Head) into GT or predicted MobilePoser slots."""
+    if _pack_mode_for_name(name, pack) == "pred":
         if dst_watch is None or dst_phone is None:
-            raise ValueError("pred_seq packing requires dst_watch/dst_phone")
+            raise ValueError("pred packing requires dst_watch/dst_phone")
         return pack_mobileposer_pred_slots(
             acc, ori, w_idx, p_idx, dst_watch, dst_phone, acc_scale
         )
@@ -339,18 +371,17 @@ def cascade_calibrated(
     hi_deg: float | None = None,
     offset_mode: str = "haar",
 ) -> Optional[Dict[str, Any]]:
-    """Return acc/ori for none / pred_seq / gt_slot / oracle.
+    """Return acc/ori streams for packing × calibration (six pose conditions).
 
-    R_BS is piecewise-constant on window_len segments (inject only).
-    Pred-seq / GT-slot / Oracle all calibrate on sliding windows inside
-    each segment (no sequence/segment vote). Each window writes
-    ``[s, s+window_len)``; later windows overwrite. Frames never covered
-    by a window stay uncalibrated (R_MS). Oracle uses that window's
-    injected true R_SB (``r_w_t[s]`` / ``r_p_t[s]``), not a whole-segment
-    multiply. GT-slot uses the sequence-constant true slot, still
-    per-window dual R_SB. Inject/calib stay on anatomical ``w_idx``/``p_idx``.
-    Predicted slots are written to ``dst_watch``/``dst_phone`` per window
-    for Pred-pack.
+    Streams (calib on anatomical watch/phone, sliding-window overwrite):
+      none     — R_MS, no calib
+      pred_seq — dual with predicted slot one-hot (hat R_SB^2)
+      gt_slot  — dual with GT slot one-hot (hat R_SB^1)
+      oracle   — injected true R_SB for that window
+
+    R_BS is piecewise-constant at inject. Calib writes ``[s, s+window_len)``;
+    later windows overwrite; uncovered frames stay R_MS. Predicted slots go
+    to ``dst_watch``/``dst_phone``. Pose-net packing is applied later.
     """
     acc_obs, ori_obs, r_w_t, r_p_t = inject_piecewise(
         acc_all, ori_all, w_idx, p_idx, offset_range, seed, window_len,

@@ -24,6 +24,7 @@ if str(_EXP_DIR) not in sys.path:
     sys.path.insert(0, str(_EXP_DIR))
 
 from cascade_pose import (  # noqa: E402
+    POSE_CONDITION_KEYS,
     cascade_calibrated,
     load_imuposer_pose_one,
     pack_condition_imu,
@@ -33,9 +34,16 @@ from dataset import load_config, load_norm_stats, offset_euler_bounds, offset_mo
 from dataset.pos_dataset import amass_seed_offset  # noqa: E402
 from models import PosClassifier, RotExtrinsicDualNet  # noqa: E402
 
-KEYS = ["none", "pred_seq", "gt_slot", "oracle"]
-LABELS = ["None\n(R_MS→pose)", "Pred-seq", "GT-slot", "Oracle"]
-COLORS = ["#9e9e9e", "#ff7f0e", "#2ca02c", "#1f77b4"]
+KEYS = list(POSE_CONDITION_KEYS)
+LABELS = [
+    "GT+true",
+    "GT+hat1",
+    "GT+none",
+    "Pred+true",
+    "Pred+hat2",
+    "Pred+none",
+]
+COLORS = ["#1f77b4", "#2ca02c", "#9e9e9e", "#17becf", "#ff7f0e", "#d62728"]
 SMPL_PARENTS = [
     -1, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 12, 13, 14, 16, 17, 18, 19, 20, 21
 ]
@@ -56,17 +64,18 @@ def plot_grouped(data: Dict[str, dict], metric: str, ylabel: str, title: str, ou
     labels = ["AMASS" if n == "amass" else "IMUPoser" for n in names]
     vals = np.array([[_metric(data[n], k, metric) for k in KEYS] for n in names])
     x = np.arange(len(names))
-    width = 0.18
-    fig, ax = plt.subplots(figsize=(9.2, 4.0))
+    width = 0.12
+    offset = (len(KEYS) - 1) / 2.0
+    fig, ax = plt.subplots(figsize=(11.5, 4.2))
     for i, (lab, col) in enumerate(zip(LABELS, COLORS)):
-        ax.bar(x + (i - 1.5) * width, vals[:, i], width, label=lab.replace("\n", " "), color=col)
-        for xi, v in zip(x + (i - 1.5) * width, vals[:, i]):
-            ax.text(xi, v + 0.15, f"{v:.1f}", ha="center", va="bottom", fontsize=8)
+        ax.bar(x + (i - offset) * width, vals[:, i], width, label=lab.replace("\n", " "), color=col)
+        for xi, v in zip(x + (i - offset) * width, vals[:, i]):
+            ax.text(xi, v + 0.15, f"{v:.1f}", ha="center", va="bottom", fontsize=7)
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylabel(ylabel)
     ax.set_title(title)
-    ax.legend(frameon=True, ncol=4, fontsize=8)
+    ax.legend(frameon=True, ncol=3, fontsize=8)
     ax.set_ylim(0, float(np.nanmax(vals)) * 1.22)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -84,17 +93,18 @@ def plot_per_combo(block: dict, metric: str, ylabel: str, title: str, out: Path)
         [[float(block["per_combo"][c][k][metric]["mean"]) for k in KEYS] for c in combos]
     )
     x = np.arange(len(combos))
-    width = 0.18
-    fig, ax = plt.subplots(figsize=(10.5, 4.0))
+    width = 0.12
+    offset = (len(KEYS) - 1) / 2.0
+    fig, ax = plt.subplots(figsize=(12.5, 4.2))
     for i, (lab, col) in enumerate(zip(LABELS, COLORS)):
-        ax.bar(x + (i - 1.5) * width, vals[:, i], width, label=lab.replace("\n", " "), color=col)
-        for xi, v in zip(x + (i - 1.5) * width, vals[:, i]):
-            ax.text(xi, v + 0.12, f"{v:.1f}", ha="center", va="bottom", fontsize=7)
+        ax.bar(x + (i - offset) * width, vals[:, i], width, label=lab.replace("\n", " "), color=col)
+        for xi, v in zip(x + (i - offset) * width, vals[:, i]):
+            ax.text(xi, v + 0.12, f"{v:.1f}", ha="center", va="bottom", fontsize=6)
     ax.set_xticks(x)
     ax.set_xticklabels(combos)
     ax.set_ylabel(ylabel)
     ax.set_title(title)
-    ax.legend(frameon=True, ncol=4, fontsize=8)
+    ax.legend(frameon=True, ncol=3, fontsize=8)
     ax.set_ylim(0, float(np.nanmax(vals)) * 1.22)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -131,7 +141,34 @@ def draw_pose_mesh(ax, verts, faces, joints, color, title: str, face_stride: int
     _set_axes_equal(ax, verts)
 
 
-def fk_mesh(body_model, pose: torch.Tensor, tran: torch.Tensor):
+SMPL_ROOT = 0
+
+
+def align_root_to_ref(
+    verts: np.ndarray,
+    joints: np.ndarray,
+    ref_joints: np.ndarray,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Per-frame pelvis alignment (same as pose positional metric).
+
+    Predicted root translation from IMU odometry drifts in height; without
+    this, Pred/None meshes sit systematically below GT in renders.
+    """
+    t = min(int(joints.shape[0]), int(ref_joints.shape[0]), int(verts.shape[0]))
+    delta = (
+        ref_joints[:t, SMPL_ROOT : SMPL_ROOT + 1]
+        - joints[:t, SMPL_ROOT : SMPL_ROOT + 1]
+    )
+    return verts[:t] + delta, joints[:t] + delta
+
+
+def fk_mesh(
+    body_model,
+    pose: torch.Tensor,
+    tran: torch.Tensor,
+    *,
+    align_to_joints: np.ndarray | None = None,
+):
     pose_c = pose.float().view(-1, 24, 3, 3)
     tran_c = tran.float().view(-1, 3)
     tran_c = tran_c - tran_c[:1]
@@ -146,7 +183,11 @@ def fk_mesh(body_model, pose: torch.Tensor, tran: torch.Tensor):
             )
             verts.append(vert.cpu().numpy())
             joints.append(joint.cpu().numpy())
-    return np.concatenate(verts, axis=0), np.concatenate(joints, axis=0)
+    verts_np = np.concatenate(verts, axis=0)
+    joints_np = np.concatenate(joints, axis=0)
+    if align_to_joints is not None:
+        verts_np, joints_np = align_root_to_ref(verts_np, joints_np, align_to_joints)
+    return verts_np, joints_np
 
 
 def render_compare(
@@ -336,6 +377,7 @@ def main():
             continue
         meshes = {}
         meshes["gt"] = fk_mesh(body_model, pose_gt.float(), tran_gt.float())
+        gt_joints = meshes["gt"][1]
         for key in ("none", "pred_seq"):
             acc_c, ori_c = pack[key]
             imu = pack_condition_imu(
@@ -349,7 +391,9 @@ def main():
                 dst_phone=pack["dst_phone"],
             )
             pose_p, tran_p = predict_pose_sequence(pose_net, imu)
-            meshes[key] = fk_mesh(body_model, pose_p, tran_p)
+            meshes[key] = fk_mesh(
+                body_model, pose_p, tran_p, align_to_joints=gt_joints
+            )
         meta = pack["meta"]
         title = (
             f"IMUPoser seq{sid:03d} {args.combo}  "
