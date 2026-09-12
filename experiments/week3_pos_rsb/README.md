@@ -5,8 +5,9 @@
 > **Week2**：位置 **已知**，估 \(R_{SB}\)  
 > **Week3**：输入只有 \(a_M, R_{MS}\)，\(R_{SB}\) **未知**；先位置，再外参，再姿态
 >
-> **对外口径（代码，2026-09-06 起）：** \(R_{BS}\) **窗内恒定、序列内可变**；默认 **Haar 均匀 SO(3)**（单位四元数），不是欧拉各轴 \([0,180]\)，也不是轴角 \(\theta\sim U[0,180^\circ]\)。None 列测地线均值应约 **127°**。复现旧表把 yaml `offset_mode` 设回 `euler`。  
-> **数字表分层：** 未标明采样的第 1–3 步主表 = **欧拉 ±45°**；「零样本评测」= ±45° 权 + 欧拉 \([0,180]\)；「重训评测」= **欧拉 \([0,180]\) 重训**；「Haar 重训评测」= **Haar 均匀 SO(3) 从零重训**。  
+> **对外口径（代码，2026-09-12 起）：** \(R_{BS}\) **窗内恒定、序列内可变**；默认 **Haar 均匀 SO(3)**（单位四元数），不是欧拉各轴 \([0,180]\)，也不是轴角 \(\theta\sim U[0,180^\circ]\)。None 列测地线均值应约 **127°**。复现旧表把 yaml `offset_mode` 设回 `euler`。  
+> **级联填槽（2026-09-12）：** 第 2/3 步 **取消序列/段投票**。每个滑窗用自己的第 1 步槽 → 该窗 dual \(\hat{R}_{SB}\)；重叠帧后窗覆盖。第 3 步姿态为 **2×3**：真槽/预测槽 × 真 \(R_{SB}\) / dual hat / 不校准。旧「Pred-seq = 整段多数投票」表（Haar 外参 AMASS 29.31°、真机姿态 9.07 cm 等）**作废**。  
+> **数字表分层：** 未标明采样的第 1–3 步主表 = **欧拉 ±45°（当时仍有序列投票）**；「零样本评测」= ±45° 权 + 欧拉 \([0,180]\)；「重训评测」= **欧拉 \([0,180]\) 重训**；「Haar 重训评测」= **Haar 均匀 SO(3) 从零重训**，其中第 2/3 步以 **2026-09-12 无投票 / 2×3** 为准。  
 > **Q4 槽位消融**见「Q4：错槽外参」；JSON 在 `outputs/logs/ablation_q4/`（只评、不重训）。  
 > JSON **不要混用**：`outputs/logs/metrics_*.json` = ±45°；`euler180/` = 零样本；`euler180_retrain/` = 欧拉重训；`haar/` = Haar 重训；`ablation_q4/` = 槽位消融。  
 > 权重备份：**±45°** `outputs/checkpoints/euler45/`；**欧拉 [0,180]** `outputs/checkpoints/euler180/`（live `best_joint_acc.pt` 仍是这套，epoch 23）；**Haar** `outputs/checkpoints/haar/`。Week2 dual 同样三套：`week2_rot_ext/outputs/checkpoints/{euler45,euler180,haar}/`。旧整段协议：`outputs/checkpoints/seq_constant/`。  
@@ -147,7 +148,7 @@ python experiments/week3_pos_rsb/eval_step3.py \
 ```
 
 一键：`bash experiments/week3_pos_rsb/scripts/run_haar_retrain.sh`  
-产物只进 `outputs/{checkpoints,logs,data}/haar/` 与 `week2_rot_ext/outputs/{checkpoints,logs,data}/haar/`。第 3 步姿态仍用官方 `checkpoints/weights.pth`、Pred-pack。验收：None 列测地线均值约 **127°**（不是欧拉盒的 137°）。
+产物只进 `outputs/{checkpoints,logs,data}/haar/` 与 `week2_rot_ext/outputs/{checkpoints,logs,data}/haar/`。第 3 步姿态仍用官方 `checkpoints/weights.pth`。验收：第 2 步 None 列测地线均值约 **127°**（不是欧拉盒的 137°）。第 3 步会跑 **六次** MobilePoser（2×3）。
 
 ### 4. 可视化（序列时间线 + SMPL mesh 标注）
 ```bash
@@ -179,7 +180,8 @@ python experiments/week3_pos_rsb/eval_step2.py \
 python experiments/week3_pos_rsb/visualize_step2.py
 ```
 产物：`outputs/logs/metrics_step2.json`；图 `outputs/figures/step2_*.png`。  
-**不重训**外参网络：加载 `week2_rot_ext/.../best_rot_err_dual.pt`（live 为 epoch 40）与 `norm_stats_dual.pt`。位置网仍用本目录 `norm_stats.pt`。
+**不重训**外参网络：加载 `week2_rot_ext/.../best_rot_err_dual.pt`（live 为 epoch 40）与 `norm_stats_dual.pt`。位置网仍用本目录 `norm_stats.pt`。  
+现行脚本里 **Pred-win = Pred-seq**（都是每窗第 1 步槽，无序列投票）。Haar 请加 `--config experiments/week3_pos_rsb/configs/haar.yaml`。
 
 Q4 槽位消融（冻结 dual，只改 one-hot；**换目录**，勿覆盖 `metrics_step2.json`）：
 
@@ -197,7 +199,7 @@ python experiments/week3_pos_rsb/eval_step3.py \
 python experiments/week3_pos_rsb/visualize_step3.py --combo lw_rp --seq-ids 13,8
 ```
 产物：`outputs/logs/metrics_step3.json`；图 `outputs/figures/step3_*.png`。  
-需官方 `checkpoints/weights.pth`。默认 12 序列 × 四组合（与 Week2 姿态下游相同），打包 `[watch, phone, Head]`，Head 不注入。
+需官方 `checkpoints/weights.pth`。默认 12 序列 × 四组合。校准在解剖表/机通道；**六种条件**各跑一遍姿态网（真槽/预测槽 × 真 \(R_{SB}\) / 真槽 dual \(\hat{R}_{SB}^{1}\) / 不校准，以及预测槽下的 pred-slot dual \(\hat{R}_{SB}^{2}\)）。Head 不注入。Haar 用 `configs/haar.yaml`，结果写入 `outputs/logs/haar/`（覆盖旧四列表）。
 
 ## 结果记录（第 1 步，欧拉 ±45°）
 
@@ -361,6 +363,8 @@ Seq Joint 对照：Week1 四组合 0.467 / 0.749 / 0.461 / 0.778；Week3 为 0.7
 
 协议与第 1 步相同：\(R_{MS}=R_{MB}R_{BS}\)，\(a_M\) 不拧，\(R_{BS}\) 窗内恒定、序列内可变。
 
+> **历史表：** 下面 ±45° 数字里的 **Pred-seq 仍是序列多数投票**（2026-08-16）。现行代码已取消投票，Pred-seq 与 Pred-win 同义。现行 Haar 数字见文末「Haar 重训评测」。
+
 对照（单位 °，越低越好）：
 
 | 条件 | 含义 |
@@ -444,9 +448,11 @@ AMASS 上 GT-slot 与 Week2 **对齐到 0.00°**（同一 79636 窗、同一冻�
 R_{MB} = R_{MS}\,\hat{R}_{SB}^{\top},\quad a_M = a_{\mathrm{obs}}
 \]
 
-冻结第 1 步位置网 + 第 2 步 Week2 dual，把校准后的 \(R_{MB},a_M\) 送入官方 MobilePoser（`checkpoints/weights.pth`）。注入/校准仍在解剖真值通道；**Pred-seq 按 90 帧段把真实表/机流散射进预测槽**（Head=4 不注入）。None / GT-slot / Oracle **仍走解剖 GT 通道**。默认 **12 序列 × 四组合**（与 Week2 姿态下游同一批序列，便于对照）。
+冻结第 1 步位置网 + 第 2 步 Week2 dual，把校准后的 \(R_{MB},a_M\) 送入官方 MobilePoser（`checkpoints/weights.pth`）。注入/校准仍在解剖真值通道。默认 **12 序列 × 四组合**。
 
-对照（越低越好）：
+> **历史表：** 下面 ±45° 四列（None / Pred-seq / GT-slot / Oracle）是 **2026-09-02、序列/段投票、Oracle 整段拧回**。现行代码见 Haar 节：无投票、滑窗覆盖校准、**2×3 六条件**。不要把 7.47 / 9.07 cm 写进新 2×3。
+
+对照（越低越好；**当时口径**）：
 
 | 条件 | 含义 | 进姿态网的槽 |
 |------|------|-------------|
@@ -839,20 +845,37 @@ GT-slot / Pred-seq 与重训第 2 步表对齐（20.70° / 21.03°）。Random �
 
 ## Haar 重训评测（均匀 SO(3)，第 1/2 步从零重训）
 
-设定：\(R_{BS}\) 窗内恒定；**Haar 单位四元数**（不是欧拉 \([0,180]\)）。None 列测地线均值 **126.6°**（验收约 127°）。Pred-pack，12 序列 × 四组合。姿态仍是官方 `checkpoints/weights.pth`，不重训。评测日期：2026-09-06。
+设定：\(R_{BS}\) 窗内恒定；**Haar 单位四元数**（不是欧拉 \([0,180]\)）。第 2 步 None 列测地线均值 **126.6°**（验收约 127°）。姿态仍是官方 `checkpoints/weights.pth`，不重训。第 1 步 Joint 评测日期 2026-09-06；**第 2/3 步按下述 2026-09-12 口径重评**（覆盖 `outputs/logs/haar/metrics_step2.json`、`metrics_step3.json`）。
 
-**做法（已执行，无需再确认）：**
-- 欧拉 [0,180] 权备份到 `checkpoints/euler180/`（第 1 步 epoch 23 / Joint 0.840；第 2 步 dual epoch 40 / 20.72°）。**没有覆盖** live `best_joint_acc.pt` / `best_rot_err_dual.pt`。
-- 独立配置 `configs/haar.yaml`（Week3 + Week2）：ckpt / log / data 全在 `*/haar/`。
-- 第 1 步：拷贝 `amass_index.pt`（窗索引与 \(R_{BS}\) 无关），按 Haar 重算 `outputs/data/haar/norm_stats.pt`，从零训 40 epoch，`best_joint_acc.pt` **epoch 38**，AMASS val Joint **0.742**。
-- 第 2 步：磁盘只剩约 2.8G，不能再写 3.5G 的 `amass_dual_*.pt`。改为 **在线注入**（同一套 AMASS 窗索引）；acc 不被拧，dual 的 acc 归一化拷贝欧拉 dual dump。从零训 40 epoch，`best_rot_err_dual.pt` **epoch 40**，AMASS val **25.51°**。
-- 第 3 步：官方姿态权 + Pred-pack。JSON 只写 `outputs/logs/haar/`。
+**做法：**
+- 欧拉 [0,180] 权备份到 `checkpoints/euler180/`。**没有覆盖** live `best_joint_acc.pt` / `best_rot_err_dual.pt`。
+- 独立配置 `configs/haar.yaml`：ckpt / log / data 全在 `*/haar/`。
+- 第 1 步：`best_joint_acc.pt` **epoch 38**，AMASS val Joint **0.742**。
+- 第 2 步：在线注入 dual；`best_rot_err_dual.pt` **epoch 40**，AMASS val GT-slot **25.52°**。
+- 第 3 步：官方姿态权；**2×3 六条件**。
+
+**2026-09-12 级联协议（与代码一致）：**
+- 第 1/2 步训练与窗评测：每个 90 帧滑窗独立一对 \(R_{BS}\)。
+- 第 3 步整段注入：不重叠段（前段恰好 90 帧，末段吃余数）内 \(R_{BS}\) 恒定；滑窗不跨段。
+- **无序列/段投票。** 每窗第 1 步槽 → 该窗 dual；重叠后窗覆盖。
+- 校准（Pred / GT-slot dual / 真 \(R_{SB}\)）都按滑窗写 90 帧；未覆盖尾巴保持 \(R_{MS}\)。
+- 预测槽打包：覆盖帧用该窗预测槽；**末段未覆盖帧沿用最后一窗预测槽**（不再默认真槽）。真槽三路仍按解剖 GT 打包。
+- 六个姿态条件：
+
+| JSON key | 进姿态网的槽 | 朝向 |
+|----------|--------------|------|
+| `gt_true` | 真槽 | 真 \(R_{SB}\) |
+| `gt_hat1` | 真槽 | dual（真槽 one-hot）\(\hat{R}_{SB}^{1}\) |
+| `gt_none` | 真槽 | 不校准 \(R_{MS}\) |
+| `pred_true` | 预测槽 | 真 \(R_{SB}\) |
+| `pred_hat2` | 预测槽 | dual（预测槽 one-hot）\(\hat{R}_{SB}^{2}\)（级联） |
+| `pred_none` | 预测槽 | 不校准 \(R_{MS}\) |
 
 权重路径：
 - 第 1 步 `experiments/week3_pos_rsb/outputs/checkpoints/haar/best_joint_acc.pt`
 - 第 2 步 `experiments/week2_rot_ext/outputs/checkpoints/haar/best_rot_err_dual.pt`
 
-复现：`bash experiments/week3_pos_rsb/scripts/run_haar_retrain.sh`（训练）或 `run_haar_eval.sh`（只评）。
+复现：`bash experiments/week3_pos_rsb/scripts/run_haar_retrain.sh`（训练）或 `python experiments/week3_pos_rsb/eval_step2.py --config experiments/week3_pos_rsb/configs/haar.yaml` / `eval_step3.py`（只评）。**禁止** `default.yaml`（Haar 采样）去加载 live 欧拉 `best_*.pt`。
 
 ### 第 1 步 Joint Acc
 
@@ -876,69 +899,88 @@ GT-slot / Pred-seq 与重训第 2 步表对齐（20.70° / 21.03°）。Random �
 
 Haar 比欧拉盒更难：合成 Joint 0.840→0.742，真机从 0.45–0.57 掉到 **0.29–0.37**。Watch 在 RW 组合仍约 0.71，Phone 四组合都在 0.47–0.52。
 
-### 第 2 步 \(R_{SB}\) 平均测地线角误差 °
+### 第 2 步 \(R_{SB}\) 平均测地线角误差 °（2026-09-12，无序列投票）
 
-| Split | None | Pred-win | Pred-seq | GT-slot |
-|-------|-----:|---------:|---------:|--------:|
-| AMASS Val | 126.57 | 34.85 | **29.31** | 25.52 |
-| IMUPoser LW+LP | 125.89 | 82.07 | **75.41** | 54.46 |
-| IMUPoser LW+RP | 126.18 | 83.90 | **82.12** | 55.24 |
-| IMUPoser RW+LP | 126.80 | 75.12 | **68.28** | 59.92 |
-| IMUPoser RW+RP | 126.21 | 74.19 | **68.43** | 58.16 |
+Pred-win 与 Pred-seq **同数**（每窗第 1 步槽）。旧投票口径 AMASS Pred-seq 29.31° **作废**。
 
-Watch / Phone 拆开（Pred-seq / GT-slot）：
+| Split | None | Pred（窗=序列） | GT-slot |
+|-------|-----:|----------------:|--------:|
+| AMASS Val | 126.57 | **34.85** | 25.52 |
+| IMUPoser LW+LP | 125.89 | **82.07** | 54.46 |
+| IMUPoser LW+RP | 126.18 | **83.90** | 55.24 |
+| IMUPoser RW+LP | 126.80 | **75.12** | 59.92 |
+| IMUPoser RW+RP | 126.21 | **74.19** | 58.16 |
 
-| Split | Pred-seq W / P | GT-slot W / P |
-|-------|----------------|---------------|
-| AMASS Val | 35.93 / 22.69 | 30.24 / 20.81 |
-| LW+LP | 90.88 / 59.95 | 59.73 / 49.20 |
-| LW+RP | 96.65 / 67.60 | 60.90 / 49.57 |
-| RW+LP | 75.12 / 61.44 | 63.59 / 56.24 |
-| RW+RP | 77.08 / 59.77 | 62.42 / 53.91 |
+Watch / Phone 拆开（Pred / GT-slot）：
 
-对照（Pred-seq / GT-slot °）：
+| Split | Pred W / P | GT-slot W / P |
+|-------|------------|---------------|
+| AMASS Val | 45.01 / 24.70 | 30.24 / 20.81 |
+| LW+LP | 98.94 / 65.19 | 59.73 / 49.20 |
+| LW+RP | 98.14 / 69.66 | 60.90 / 49.57 |
+| RW+LP | 85.21 / 65.03 | 63.59 / 56.24 |
+| RW+RP | 84.56 / 63.83 | 62.42 / 53.91 |
 
-| Split | 欧拉重训 Pred / GT | **Haar Pred / GT** |
-|-------|-------------------:|-------------------:|
-| AMASS | 21.03 / 20.70 | **29.31 / 25.52** |
-| 真机四组合 | 39–40 / 38 | **68–82 / 54–60** |
+分层：Joint 对时 Pred=GT-slot；错时才有级联罚。
 
-None≈127° 说明 Haar 采样对了。合成上 Pred 距 GT-slot 约 +4°（欧拉重训只有 +0.3°），真机差得更大：位置 Joint 更差，错槽把外参从 55° 拉到 68–82°。GT-slot 本身也从欧拉的 38° 涨到 **54–60°**（Haar 外参更难）。
+| Split | Joint OK n | Pred = GT-slot | Joint BAD n | Pred | GT-slot |
+|-------|-----------:|---------------:|------------:|-----:|--------:|
+| AMASS Val | 59099 | **20.63** | 20537 | 75.77 | 39.59 |
+| LW+LP | 1753 | **49.28** | 4250 | 95.59 | 56.60 |
+| LW+RP | 1742 | **47.99** | 4261 | 98.58 | 58.20 |
+| RW+LP | 2218 | **54.54** | 3785 | 87.18 | 63.07 |
+| RW+RP | 2180 | **48.27** | 3823 | 88.97 | 63.80 |
 
-### 第 3 步姿态（Pred-pack，positional cm）
+对照（Pred / GT-slot °）：
 
-| Split | None | Pred-seq | GT-slot | Oracle |
-|-------|-----:|---------:|--------:|-------:|
-| AMASS 12 序列 | 24.13 | **15.31** | 15.13 | 13.12 |
-| IMUPoser 12 序列 | 21.72 | **9.07** | 8.39 | 5.46 |
+| Split | 欧拉重训 Pred / GT | **Haar Pred / GT（无投票）** |
+|-------|-------------------:|----------------------------:|
+| AMASS | 21.03 / 20.70 | **34.85 / 25.52** |
+| 真机四组合 | 39–40 / 38 | **74–84 / 54–60** |
 
-官方组合 `lw_rp_h`：AMASS Pred **15.44** / GT 15.27 / Oracle 13.25；真机 Pred **8.83** / GT 8.18 / Oracle 5.33。
+None≈127° 说明 Haar 采样对了。取消投票后 Pred 相对 GT-slot：合成 **+9.3°**（旧投票只有 +4°）；真机大约再差 **15–29°**。GT-slot 本身仍是 **25.5° / 54–60°**。
 
-真机四组合 Pred-seq cm：lw_lp 9.04、lw_rp **8.83**、rw_lp 9.06、rw_rp 9.34。None 20.6–23.5。
+### 第 3 步姿态（2×3，positional cm，2026-09-12）
 
-对照（Pred-seq cm）：
+12 序列 × 四组合。JSON：`outputs/logs/haar/metrics_step3.json`。旧四列 Haar 真机 Pred-seq **9.07 cm / Oracle 5.46 cm 作废**（当时有投票、Oracle 整段拧回）。`gt_none` 仍为 21.72，与旧 None 一致。
 
-| Split | ±45° | 欧拉零样本 | 欧拉重训 | **Haar 重训** | Oracle |
-|-------|-----:|-----------:|---------:|--------------:|-------:|
-| AMASS | 13.92 | 20.79 | 14.81 | **15.31** | 13.12 |
-| IMUPoser | 7.47 | 18.37 | 8.56 | **9.07** | 5.46 |
+**平均位置误差 cm：**
 
-Pred|OK / BAD：AMASS 14.78 / 19.02 cm（n=42/6）；真机 8.65 / 9.39 cm（n=21/27）。
+| | 真 \(R_{SB}\) | dual \(\hat{R}_{SB}\) | 不校准 |
+|--|--:|--:|--:|
+| **AMASS 真槽** | 14.15 | 16.08（hat1） | 24.13 |
+| **AMASS 预测槽** | 14.72 | **16.18（hat2）** | 24.11 |
+| **IMUPoser 真槽** | 7.81 | 10.45（hat1） | 21.72 |
+| **IMUPoser 预测槽** | 10.99 | **10.88（hat2，级联）** | 21.39 |
+
+同表角度 °：AMASS 28.09 / 32.73 / 50.04 与 29.64 / 33.00 / 50.06；真机 16.51 / 22.79 / 45.48 与 24.73 / 24.34 / 45.13。
+
+combo-run 上窗 Joint 正确率 ≥0.5：AMASS **0.812**（hat2 OK/BAD 15.38 / 19.67 cm，n=39/9）；真机 **0.354**（10.72 / 10.97 cm，n=17/31）。这不是帧级「手表填反」。
+
+对照（级联 cm；旧列不可与 2×3 混平均）：
+
+| Split | ±45° Pred-seq（旧投票） | 欧拉重训 | Haar 旧四列 Pred-seq | **Haar pred_hat2** | Haar gt_true |
+|-------|------------------------:|---------:|---------------------:|-------------------:|-------------:|
+| AMASS | 13.92 | 14.81 | 15.31 | **16.18** | 14.15 |
+| IMUPoser | 7.47 | 8.56 | 9.07 | **10.88** | 7.81 |
+
+全身 MPJPE 是骨盆对齐后 24 关节平均，真槽 vs 预测槽在真 \(R_{SB}\) 下真机差 **+3.2 cm**（7.81→10.99），不是「左臂接到右臂」的几十厘米。hat1 vs hat2 只差 0.4 cm，因为 dual 误差已经很大，且两列 \(\hat{R}_{SB}\) 的 one-hot 不同。
 
 ### Haar 解读
 
-1. **采样验收通过。** None 126.6°，不是欧拉盒的 137°。
-2. **Haar 比欧拉 [0,180] 更难训。** 同一套网络、同样 40 epoch：位置 Joint 合成 0.84→0.74、真机约 −0.15；外参合成 20.7°→25.5°、真机 GT-slot 38°→55°。
-3. **级联仍明显好于不校准。** 真机姿态 21.7→**9.07 cm**（欧拉重训是 24.0→8.56；±45° 是 24→7.47）。Oracle 仍是 5.46 cm，剩下的主要是官方姿态权没见过大安装角，加上真机外参上界已是 55°。
-4. **不要把 Haar 数字写进欧拉表。** 权重与 JSON 都在 `haar/`。
+1. **采样验收通过。** 第 2 步 None 126.6°，不是欧拉盒的 137°。
+2. **Haar 比欧拉 [0,180] 更难训。** 位置 Joint 合成 0.84→0.74、真机约 0.29–0.37；外参 GT-slot 合成 20.7°→25.5°、真机 38°→55°。
+3. **取消投票后第 1 步填槽对外参不再「几乎免费」。** 合成 Pred 34.85 vs GT 25.52；真机 Pred 74–84 vs GT 54–60。
+4. **第 3 步级联仍明显好于不校准。** 真机 21.4→**10.9 cm**（pred_hat2）。真槽+真 \(R_{SB}\) 上界 7.81 cm（滑窗 Oracle，不是旧整段 5.46）。
+5. **不要把 Haar 数字写进欧拉表，也不要把 9.07 cm 当现行级联。** 权重与 JSON 都在 `haar/`。
 
 ## 已知注意点
-- **口径：** 代码默认是 Haar 均匀 SO(3)。欧拉数字：旧 \(\pm 45^\circ\) 在 `outputs/logs/metrics_*.json`；零样本 `euler180/`；欧拉重训 `euler180_retrain/`（真机 Pred **8.56 cm**）；Haar 重训 `haar/`；Q4 `ablation_q4/`。这些目录不要互相覆盖。旧整段协议数字不要写进本周汇报。
+- **口径：** 代码默认是 Haar 均匀 SO(3)。欧拉数字：旧 \(\pm 45^\circ\) 在 `outputs/logs/metrics_*.json`；零样本 `euler180/`；欧拉重训 `euler180_retrain/`（真机 Pred **8.56 cm**，旧四列）；Haar 重训 `haar/`（现行真机级联 **pred_hat2 10.88 cm**）；Q4 `ablation_q4/`。这些目录不要互相覆盖。旧整段协议数字不要写进本周汇报。
 - IMUPoser 官方数据是 5 路全开；测试时把录制 ori 当作 \(R_{MB}\) 再乘随机 \(R_{BS}\)。
 - 与 Week1 对照时，输入模态也不相同（gyro vs \(R_{MS}\)），AMASS Val 是更干净的「只改朝向协议」对照。
 - 第 2 步外参网与位置网 **各自归一化**：勿把 Week3 `norm_stats.pt` 喂给 Week2 dual。
 - Week2 D5 外参 26.03° 是 40 序列子集；第 1/2 步 IMUPoser 为 167 序列；**第 3 步姿态默认 12 序列**（与 Week2 姿态下游对齐）。
-- 第 2 步 Pred-seq 按 (序列, 组合) 投票；第 3 步 Pred-seq 按非重叠 90 帧段投票并段内平均 \(\hat{R}_{SB}\)，因为 \(R_{BS}\) 只在窗/段内恒定。
-- **Pred-seq 进姿态网用预测槽位**（真值 IMU 按 90 帧段散射到 Pred 通道）。旧表（真机 7.21 cm 等）是按解剖 GT 通道打包的，不能与新 Pred-seq 混用；None / GT-slot / Oracle 仍走 GT 通道。
+- **现行级联无序列/段投票。** 每窗自己的槽与 \(\hat{R}_{SB}\)；第 3 步重叠后窗覆盖。README 前半 ±45° 表里的 Pred-seq 投票是历史口径。
+- 第 3 步现行是 **2×3 六条件**（`gt_true` / `gt_hat1` / `gt_none` / `pred_true` / `pred_hat2` / `pred_none`）。级联主列是 **pred_hat2**。旧四列 None/Pred-seq/GT-slot/Oracle 与 7.21 / 7.47 / 9.07 cm **不要和新 2×3 混用**。
 - 第 3 步需要官方 `checkpoints/weights.pth`。官方权只训过 `lw_rp_h`，主结论用该组合。
 - `outputs/` 下 checkpoint / metrics JSON / 图视为可复现产物，默认不提交；以本 README 结果表为对外记录。
