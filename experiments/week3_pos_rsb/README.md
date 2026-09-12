@@ -9,7 +9,7 @@
 > **级联填槽（2026-09-12）：** 第 2/3 步 **取消序列/段投票**。每个滑窗用自己的第 1 步槽 → 该窗 dual \(\hat{R}_{SB}\)；重叠帧后窗覆盖。第 3 步姿态为 **2×3**：真槽/预测槽 × 真 \(R_{SB}\) / dual hat / 不校准。旧「Pred-seq = 整段多数投票」表（Haar 外参 AMASS 29.31°、真机姿态 9.07 cm 等）**作废**。  
 > **数字表分层：** 未标明采样的第 1–3 步主表 = **欧拉 ±45°（当时仍有序列投票）**；「零样本评测」= ±45° 权 + 欧拉 \([0,180]\)；「重训评测」= **欧拉 \([0,180]\) 重训**；「Haar 重训评测」= **Haar 均匀 SO(3) 从零重训**，其中第 2/3 步以 **2026-09-12 无投票 / 2×3** 为准。  
 > **Q4 槽位消融**见「Q4：错槽外参」；JSON 在 `outputs/logs/ablation_q4/`（只评、不重训）。  
-> JSON **不要混用**：`outputs/logs/metrics_*.json` = ±45°；`euler180/` = 零样本；`euler180_retrain/` = 欧拉重训；`haar/` = Haar 重训；`ablation_q4/` = 槽位消融。  
+> JSON **不要混用**：`outputs/logs/metrics_*.json` = ±45°；`euler180/` = 零样本；`euler180_retrain/` = 欧拉重训；`haar/` = Haar 重训（其中 `metrics_step3.json` = 默认 12 条，`n60/` = 60 条子集）；`ablation_q4/` = 槽位消融。  
 > 权重备份：**±45°** `outputs/checkpoints/euler45/`；**欧拉 [0,180]** `outputs/checkpoints/euler180/`（live `best_joint_acc.pt` 仍是这套，epoch 23）；**Haar** `outputs/checkpoints/haar/`。Week2 dual 同样三套：`week2_rot_ext/outputs/checkpoints/{euler45,euler180,haar}/`。旧整段协议：`outputs/checkpoints/seq_constant/`。  
 > 不要与 08-14/08-15「整段序列一个 \(R_{BS}\)」旧表混用。
 
@@ -940,9 +940,9 @@ Watch / Phone 拆开（Pred / GT-slot）：
 
 None≈127° 说明 Haar 采样对了。取消投票后 Pred 相对 GT-slot：合成 **+9.3°**（旧投票只有 +4°）；真机大约再差 **15–29°**。GT-slot 本身仍是 **25.5° / 54–60°**。
 
-### 第 3 步姿态（2×3，positional cm，2026-09-12）
+### 第 3 步姿态（2×3，positional cm，2026-09-12）— 默认 12 条
 
-12 序列 × 四组合。JSON：`outputs/logs/haar/metrics_step3.json`。旧四列 Haar 真机 Pred-seq **9.07 cm / Oracle 5.46 cm 作废**（当时有投票、Oracle 整段拧回）。`gt_none` 仍为 21.72，与旧 None 一致。
+**这是默认主表，不是下面 60 条子集。** IMUPoser 为文件前 12 条（`0–11`，以 P1 为主）× 四组合，并含 AMASS 12 条。JSON：`outputs/logs/haar/metrics_step3.json`。旧四列 Haar 真机 Pred-seq **9.07 cm / Oracle 5.46 cm 作废**（当时有投票、Oracle 整段拧回）。`gt_none` 仍为 21.72，与旧 None 一致。**不要**用 `haar/n60/` 的数字改这张表。
 
 **平均位置误差 cm：**
 
@@ -966,20 +966,54 @@ combo-run 上窗 Joint 正确率 ≥0.5：AMASS **0.812**（hat2 OK/BAD 15.38 / 
 
 全身 MPJPE 是骨盆对齐后 24 关节平均，真槽 vs 预测槽在真 \(R_{SB}\) 下真机差 **+3.2 cm**（7.81→10.99），不是「左臂接到右臂」的几十厘米。hat1 vs hat2 只差 0.4 cm，因为 dual 误差已经很大，且两列 \(\hat{R}_{SB}\) 的 one-hot 不同。
 
+### 第 3 步姿态（2×3，2026-09-12）— IMUPoser 60 条分层子集
+
+**与上一节默认 12 条主表分开记，不要混平均、不要覆盖 `metrics_step3.json`。** 只评 IMUPoser（`--seq-ids` 跳过 AMASS）。P1–P10 各 6 条、动作铺开、`n_frames≥90`；与默认 12 条只重叠 `0,3,4,6,8,10`。JSON：`outputs/logs/haar/n60/metrics_step3_subset.json`。协议与上一节相同（无投票、滑窗校准、2×3），并多记帧级槽分层。
+
+`--seq-ids`：
+
+`0,3,4,6,8,10,16,20,21,25,27,30,41,45,46,47,48,50,52,55,56,62,63,64,67,71,72,76,77,78,87,91,92,95,96,97,100,101,107,109,110,114,120,121,122,126,128,132,133,134,137,139,140,149,155,156,157,158,164,165`
+
+复现：`python experiments/week3_pos_rsb/eval_step3.py --config experiments/week3_pos_rsb/configs/haar.yaml --log-dir experiments/week3_pos_rsb/outputs/logs/haar/n60 --seq-ids …`（权重仍是 Haar `haar/` ckpt + 官方姿态权）。
+
+**60 条 × 四组合，平均位置误差 cm（combo-run 再平均，与 12 条主表同口径）：**
+
+| | 真 \(R_{SB}\) | dual \(\hat{R}_{SB}\) | 不校准 |
+|--|--:|--:|--:|
+| **IMUPoser 真槽** | 9.28 | 11.52（hat1） | 21.95 |
+| **IMUPoser 预测槽** | 12.09 | **12.07（hat2，级联）** | 21.72 |
+
+同表角度 °：真槽 20.27 / 26.13 / 46.74；预测槽 27.95 / 27.90 / 46.37。combo-run 窗 Joint≥0.5：**0.250**（hat2 OK/BAD 12.01 / 12.09 cm，n=60/180）。相对默认 12 条真机 pred_hat2 **10.88**、gt_true **7.81**：本子集更难、P1 占比更低，**不是**把 12 条重算一遍。
+
+**帧级槽分层**（预测打包槽 vs 解剖真槽；骨盆对齐 cm；**帧池化**，不要和上面 combo-run 表直接相减）：
+
+`n_frames=150836`；手表对 0.608、手机对 0.504、都对 0.330。
+
+| 条件 | 指标 | 都对 | 表对机错 | 表错机对 | 都错 |
+|------|------|-----:|--------:|--------:|-----:|
+| 占比 | 帧比例 | 0.330 | 0.277 | 0.173 | 0.219 |
+| `pred_true` | 全身 | 7.57 | 9.54 | 14.65 | 15.48 |
+| `pred_true` | 左腕 / 右腕 | 12.75 / 13.89 | 17.10 / 18.13 | **37.42 / 43.89** | **40.74 / 43.36** |
+| `pred_hat2` | 全身 | 9.44 | 11.51 | 10.94 | 11.76 |
+| `pred_hat2` | 左腕 / 右腕 | 17.71 / 18.44 | 22.96 / 23.78 | 22.13 / 21.57 | 25.14 / 23.95 |
+| `gt_true` | 全身 | 7.45 | 8.64 | 7.64 | 8.02 |
+
+隔离打包看 `pred_true`：表填错时左右腕到 **37–44 cm**；全身仍是 24 关节平均所以只有 +7–8 cm。`gt_true` 四层都在 7.5–8.6 cm，说明分层标签跟「难动作」几乎无关，差来自预测槽打包。`pred_hat2` 全身四层被 dual 误差抹平（9.4–11.8 cm），不要用它代替 `pred_true` 谈填槽。
+
 ### Haar 解读
 
 1. **采样验收通过。** 第 2 步 None 126.6°，不是欧拉盒的 137°。
 2. **Haar 比欧拉 [0,180] 更难训。** 位置 Joint 合成 0.84→0.74、真机约 0.29–0.37；外参 GT-slot 合成 20.7°→25.5°、真机 38°→55°。
 3. **取消投票后第 1 步填槽对外参不再「几乎免费」。** 合成 Pred 34.85 vs GT 25.52；真机 Pred 74–84 vs GT 54–60。
-4. **第 3 步级联仍明显好于不校准。** 真机 21.4→**10.9 cm**（pred_hat2）。真槽+真 \(R_{SB}\) 上界 7.81 cm（滑窗 Oracle，不是旧整段 5.46）。
-5. **不要把 Haar 数字写进欧拉表，也不要把 9.07 cm 当现行级联。** 权重与 JSON 都在 `haar/`。
+4. **第 3 步级联仍明显好于不校准。** 默认 12 条真机 21.4→**10.9 cm**（pred_hat2），上界 gt_true 7.81 cm。60 条分层子集真机 21.7→**12.07 cm**，上界 9.28 cm（`haar/n60/`，不要写进 12 条主表）。
+5. **不要把 Haar 数字写进欧拉表，也不要把 9.07 cm 当现行级联。** 权重与 JSON 都在 `haar/`；12 条主表 `haar/metrics_step3.json`，60 条 `haar/n60/metrics_step3_subset.json`。
 
 ## 已知注意点
-- **口径：** 代码默认是 Haar 均匀 SO(3)。欧拉数字：旧 \(\pm 45^\circ\) 在 `outputs/logs/metrics_*.json`；零样本 `euler180/`；欧拉重训 `euler180_retrain/`（真机 Pred **8.56 cm**，旧四列）；Haar 重训 `haar/`（现行真机级联 **pred_hat2 10.88 cm**）；Q4 `ablation_q4/`。这些目录不要互相覆盖。旧整段协议数字不要写进本周汇报。
+- **口径：** 代码默认是 Haar 均匀 SO(3)。欧拉数字：旧 \(\pm 45^\circ\) 在 `outputs/logs/metrics_*.json`；零样本 `euler180/`；欧拉重训 `euler180_retrain/`（真机 Pred **8.56 cm**，旧四列）；Haar 重训默认 12 条 `haar/metrics_step3.json`（真机级联 **pred_hat2 10.88 cm**）；Haar 60 条子集 `haar/n60/`（**12.07 cm**，不要写进 12 条主表）；Q4 `ablation_q4/`。这些目录不要互相覆盖。旧整段协议数字不要写进本周汇报。
 - IMUPoser 官方数据是 5 路全开；测试时把录制 ori 当作 \(R_{MB}\) 再乘随机 \(R_{BS}\)。
 - 与 Week1 对照时，输入模态也不相同（gyro vs \(R_{MS}\)），AMASS Val 是更干净的「只改朝向协议」对照。
 - 第 2 步外参网与位置网 **各自归一化**：勿把 Week3 `norm_stats.pt` 喂给 Week2 dual。
-- Week2 D5 外参 26.03° 是 40 序列子集；第 1/2 步 IMUPoser 为 167 序列；**第 3 步姿态默认 12 序列**（与 Week2 姿态下游对齐）。
+- Week2 D5 外参 26.03° 是 40 序列子集；第 1/2 步 IMUPoser 为 167 序列；**第 3 步姿态默认 12 序列**（`haar/metrics_step3.json`，与 Week2 姿态下游对齐）。另有 **60 条分层子集**（`haar/n60/metrics_step3_subset.json`），只评 IMUPoser、与默认 12 条不是同一批样本。
 - **现行级联无序列/段投票。** 每窗自己的槽与 \(\hat{R}_{SB}\)；第 3 步重叠后窗覆盖。README 前半 ±45° 表里的 Pred-seq 投票是历史口径。
 - 第 3 步现行是 **2×3 六条件**（`gt_true` / `gt_hat1` / `gt_none` / `pred_true` / `pred_hat2` / `pred_none`）。级联主列是 **pred_hat2**。旧四列 None/Pred-seq/GT-slot/Oracle 与 7.21 / 7.47 / 9.07 cm **不要和新 2×3 混用**。
 - 第 3 步需要官方 `checkpoints/weights.pth`。官方权只训过 `lw_rp_h`，主结论用该组合。
