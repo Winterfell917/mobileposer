@@ -20,7 +20,7 @@ from dataset import (
     make_rms_features,
     r6d_to_rotation_matrix,
     rotation_matrix_to_r6d,
-    sample_random_offsets,
+    sample_rbs_pair,
     sides_to_abs_slots,
     slide_windows,
 )
@@ -269,14 +269,22 @@ def inject_combo(
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
     offset_mode: str = "haar",
+    offset_phone_mode: str | None = None,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     gen = torch.Generator().manual_seed(int(seed))
-    r_w = sample_random_offsets(
-        1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg, mode=offset_mode
-    )[0]
-    r_p = sample_random_offsets(
-        1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg, mode=offset_mode
-    )[0]
+    r_w, r_p = sample_rbs_pair(
+        offset_range, gen, lo_deg, hi_deg, offset_mode, offset_phone_mode,
+        watch_spin_axis=watch_spin_axis,
+        watch_spin_lo_deg=watch_spin_lo_deg,
+        watch_spin_hi_deg=watch_spin_hi_deg,
+        watch_tilt_deg=watch_tilt_deg,
+        phone_tilt_deg=phone_tilt_deg,
+    )
     acc_obs, ori_obs = apply_slot_offset(acc_all, ori_all, w_idx, r_w)
     acc_obs, ori_obs = apply_slot_offset(acc_obs, ori_obs, p_idx, r_p)
     return acc_obs, ori_obs, r_w, r_p
@@ -303,6 +311,12 @@ def inject_piecewise(
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
     offset_mode: str = "haar",
+    offset_phone_mode: str | None = None,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """R_BS constant inside each window_len segment, independent across segments."""
     t_len = acc_all.shape[0]
@@ -315,12 +329,14 @@ def inject_piecewise(
     r_p_t[:] = eye
     for start, end in iter_segments(t_len, window_len):
         gen = torch.Generator().manual_seed(int(seed) + 100003 * int(start))
-        r_w = sample_random_offsets(
-            1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg, mode=offset_mode
-        )[0]
-        r_p = sample_random_offsets(
-            1, offset_range, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg, mode=offset_mode
-        )[0]
+        r_w, r_p = sample_rbs_pair(
+            offset_range, gen, lo_deg, hi_deg, offset_mode, offset_phone_mode,
+            watch_spin_axis=watch_spin_axis,
+            watch_spin_lo_deg=watch_spin_lo_deg,
+            watch_spin_hi_deg=watch_spin_hi_deg,
+            watch_tilt_deg=watch_tilt_deg,
+            phone_tilt_deg=phone_tilt_deg,
+        )
         sl = slice(start, end)
         acc_obs[sl, w_idx], ori_obs[sl, w_idx] = apply_mount_offset(
             acc_all[sl, w_idx], ori_all[sl, w_idx], r_w
@@ -386,6 +402,12 @@ def cascade_calibrated(
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
     offset_mode: str = "haar",
+    offset_phone_mode: str | None = None,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
 ) -> Optional[Dict[str, Any]]:
     """Return acc/ori streams for packing × calibration (six pose conditions).
 
@@ -404,6 +426,12 @@ def cascade_calibrated(
     acc_obs, ori_obs, r_w_t, r_p_t = inject_piecewise(
         acc_all, ori_all, w_idx, p_idx, offset_range, seed, window_len,
         lo_deg=lo_deg, hi_deg=hi_deg, offset_mode=offset_mode,
+        offset_phone_mode=offset_phone_mode,
+        watch_spin_axis=watch_spin_axis,
+        watch_spin_lo_deg=watch_spin_lo_deg,
+        watch_spin_hi_deg=watch_spin_hi_deg,
+        watch_tilt_deg=watch_tilt_deg,
+        phone_tilt_deg=phone_tilt_deg,
     )
     segs = iter_segments(acc_obs.shape[0], window_len)
     if not segs:

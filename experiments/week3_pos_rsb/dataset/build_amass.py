@@ -22,6 +22,7 @@ if str(_EXP_DIR) not in sys.path:
     sys.path.insert(0, str(_EXP_DIR))
 
 from dataset import (  # noqa: E402
+    device_offset_modes,
     feat_dim_for_mode,
     load_config,
     offset_euler_bounds,
@@ -29,6 +30,7 @@ from dataset import (  # noqa: E402
     offset_protocol_text,
     resolve_path,
     set_seed,
+    wrist_spin_kwargs_from_cfg,
 )
 from dataset.pos_dataset import (  # noqa: E402
     build_amass_index,
@@ -97,6 +99,7 @@ def main():
     )
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
     offset_mode = offset_mode_from_cfg(cfg["data"])
+    watch_mode, phone_mode = device_offset_modes(cfg["data"])
     proto = offset_protocol_text(cfg["data"])
     stats = compute_norm_stats(
         sequences,
@@ -109,7 +112,9 @@ def main():
         hi_deg=hi_deg,
         feat_mode=args.feat_mode,
         yaw_align=args.yaw_align,
-        offset_mode=offset_mode,
+        offset_mode=watch_mode,
+        offset_phone_mode=phone_mode,
+        **wrist_spin_kwargs_from_cfg(cfg["data"]),
     )
     if not args.skip_index:
         torch.save(

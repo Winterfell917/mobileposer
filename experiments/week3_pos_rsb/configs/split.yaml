@@ -1,0 +1,80 @@
+# Split R_BS: watch wrist_spin + phone pocket_flip.
+# Isolated from Haar-uniform live weights (configs/haar.yaml).
+# Do not overwrite outputs/checkpoints/haar/ or euler live best_joint_acc.pt.
+#
+# Watch: bone-local Euler, one axis Uniform[-180,180] (forearm/strap), other two
+#   Uniform[-tilt, tilt]. Default axis=0 (X): SMPL T-pose arm along +X.
+# Phone: 4 discrete 180° poses {I, Rxπ, Ryπ, Rzπ} = upright/upside-down ×
+#   screen-out/in, then XYZ Uniform[-phone_tilt, phone_tilt]. Not Haar.
+experiment:
+  name: week3_pos_rsb_split
+  seed: 42
+
+imu_slots:
+  left_wrist: 0
+  right_wrist: 1
+  left_pocket: 2
+  right_pocket: 3
+
+data:
+  processed_amass_dir: data/processed
+  processed_imuposer_file: data/processed/eval/imuposer_full.pt
+  out_dir: experiments/week3_pos_rsb/outputs/data/split
+  fps: 30
+  window_len: 90
+  train_stride: 15
+  test_stride: 15
+  acc_scale: 30.0
+  input_dim: 24
+  offset_mode: split
+  offset_watch_mode: wrist_spin
+  offset_phone_mode: pocket_flip
+  watch_spin_axis: 0
+  watch_spin_lo_deg: -180.0
+  watch_spin_hi_deg: 180.0
+  watch_tilt_deg: 15.0
+  phone_tilt_deg: 15.0
+  offset_range_deg: 180.0
+  offset_euler_lo_deg: 0.0
+  offset_euler_hi_deg: 180.0
+  offset_per: window
+  amass_subsets:
+    - CMU
+    - ACCAD
+    - BioMotionLab_NTroje
+  val_ratio: 0.2
+
+model:
+  n_hidden: 128
+  n_lstm_layers: 2
+  bidirectional: true
+  dropout: 0.3
+
+train:
+  batch_size: 256
+  num_workers: 4
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  epochs: 40
+  device: cuda:3
+  log_every: 20
+  ckpt_dir: experiments/week3_pos_rsb/outputs/checkpoints/split
+  log_dir: experiments/week3_pos_rsb/outputs/logs/split
+
+eval:
+  checkpoint: experiments/week3_pos_rsb/outputs/checkpoints/split/best_joint_acc.pt
+  batch_size: 256
+  log_dir: experiments/week3_pos_rsb/outputs/logs/split
+
+step2:
+  week2_dual_checkpoint: experiments/week2_rot_ext/outputs/checkpoints/haar/best_rot_err_dual.pt
+  week2_dual_norm_stats: experiments/week2_rot_ext/outputs/data/haar/norm_stats_dual.pt
+
+step3:
+  mobileposer_checkpoint: checkpoints/weights.pth
+  pose_max_seqs: 12
+  pose_combos:
+    - [0, 0]
+    - [0, 1]
+    - [1, 0]
+    - [1, 1]

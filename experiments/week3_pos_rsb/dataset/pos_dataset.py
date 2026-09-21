@@ -18,14 +18,15 @@ from dataset import (
     apply_mount_offset,
     apply_yaw_left,
     combo_to_indices,
+    device_offset_modes,
     feat_dim_for_mode,
     make_rms_features,
     mask_ori_channels,
     offset_euler_bounds,
-    offset_mode_from_cfg,
     resolve_path,
-    sample_random_offsets,
+    sample_rbs_pair,
     select_rms_features,
+    wrist_spin_kwargs_from_cfg,
     yaw_rotation_y_up,
 )
 
@@ -47,6 +48,38 @@ def amass_seed_offset(
     )
 
 
+def _bind_rbs_fields(
+    obj,
+    *,
+    offset_mode: str = "haar",
+    offset_phone_mode: str | None = None,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
+) -> None:
+    obj.offset_mode = str(offset_mode or "haar")
+    obj.offset_phone_mode = offset_phone_mode
+    obj.watch_spin_axis = int(watch_spin_axis)
+    obj.watch_spin_lo_deg = float(watch_spin_lo_deg)
+    obj.watch_spin_hi_deg = float(watch_spin_hi_deg)
+    obj.watch_tilt_deg = float(watch_tilt_deg)
+    obj.phone_tilt_deg = float(phone_tilt_deg)
+
+
+def _rbs_call(obj) -> dict:
+    return dict(
+        offset_mode=obj.offset_mode,
+        offset_phone_mode=obj.offset_phone_mode,
+        watch_spin_axis=obj.watch_spin_axis,
+        watch_spin_lo_deg=obj.watch_spin_lo_deg,
+        watch_spin_hi_deg=obj.watch_spin_hi_deg,
+        watch_tilt_deg=obj.watch_tilt_deg,
+        phone_tilt_deg=obj.phone_tilt_deg,
+    )
+
+
 def _inject_pair(
     acc: torch.Tensor,
     ori: torch.Tensor,
@@ -62,6 +95,12 @@ def _inject_pair(
     yaw_align: bool = False,
     yaw_ref_slot: int = YAW_REF_SLOT,
     offset_mode: str = "haar",
+    offset_phone_mode: str | None = None,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Return (x[T,24], R_BS_watch[3,3], R_BS_phone[3,3]). Seed is window-level.
 
@@ -71,14 +110,14 @@ def _inject_pair(
     """
     w_idx, p_idx = combo_to_indices(int(y_watch), int(y_phone))
     gen = torch.Generator().manual_seed(int(seed))
-    r_w = sample_random_offsets(
-        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg,
-        mode=offset_mode,
-    )[0]
-    r_p = sample_random_offsets(
-        1, offset_range_deg, generator=gen, lo_deg=lo_deg, hi_deg=hi_deg,
-        mode=offset_mode,
-    )[0]
+    r_w, r_p = sample_rbs_pair(
+        offset_range_deg, gen, lo_deg, hi_deg, offset_mode, offset_phone_mode,
+        watch_spin_axis=watch_spin_axis,
+        watch_spin_lo_deg=watch_spin_lo_deg,
+        watch_spin_hi_deg=watch_spin_hi_deg,
+        watch_tilt_deg=watch_tilt_deg,
+        phone_tilt_deg=phone_tilt_deg,
+    )
     sl = slice(int(start), int(start) + int(window_len))
     acc_w = acc[sl, w_idx]
     ori_w = ori[sl, w_idx]
@@ -109,11 +148,19 @@ def _inject_window(
     yaw_align: bool = False,
     yaw_ref_slot: int = YAW_REF_SLOT,
     offset_mode: str = "haar",
+    offset_phone_mode: str | None = None,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
 ) -> torch.Tensor:
     x, _, _ = _inject_pair(
         acc, ori, start, window_len, y_watch, y_phone,
         offset_range_deg, acc_scale, seed, lo_deg, hi_deg,
         yaw_align, yaw_ref_slot, offset_mode,
+        offset_phone_mode, watch_spin_axis, watch_spin_lo_deg,
+        watch_spin_hi_deg, watch_tilt_deg, phone_tilt_deg,
     )
     return x
 
@@ -139,6 +186,12 @@ class AmassRmsPosDataset(Dataset):
         yaw_align: bool = False,
         yaw_ref_slot: int = YAW_REF_SLOT,
         offset_mode: str = "haar",
+        offset_phone_mode: str | None = None,
+        watch_spin_axis: int = 0,
+        watch_spin_lo_deg: float = -180.0,
+        watch_spin_hi_deg: float = 180.0,
+        watch_tilt_deg: float = 15.0,
+        phone_tilt_deg: float = 15.0,
     ):
         self.sequences = sequences
         self.index = index.long()
@@ -147,7 +200,16 @@ class AmassRmsPosDataset(Dataset):
         self.offset_range_deg = float(offset_range_deg)
         self.offset_lo_deg = float(lo_deg)
         self.offset_hi_deg = None if hi_deg is None else float(hi_deg)
-        self.offset_mode = str(offset_mode or "haar")
+        _bind_rbs_fields(
+            self,
+            offset_mode=offset_mode,
+            offset_phone_mode=offset_phone_mode,
+            watch_spin_axis=watch_spin_axis,
+            watch_spin_lo_deg=watch_spin_lo_deg,
+            watch_spin_hi_deg=watch_spin_hi_deg,
+            watch_tilt_deg=watch_tilt_deg,
+            phone_tilt_deg=phone_tilt_deg,
+        )
         self.seed = int(seed)
         self.feat_mode = feat_mode or "full"
         self.mask_ori = bool(mask_ori)
@@ -179,7 +241,7 @@ class AmassRmsPosDataset(Dataset):
             self.offset_hi_deg,
             self.yaw_align,
             self.yaw_ref_slot,
-            self.offset_mode,
+            **_rbs_call(self),
         )
         x = select_rms_features(x, self.feat_mode)
         if self.mean is not None:
@@ -212,6 +274,12 @@ class ImuposerRmsPosDataset(Dataset):
         yaw_align: bool = False,
         yaw_ref_slot: int = YAW_REF_SLOT,
         offset_mode: str = "haar",
+        offset_phone_mode: str | None = None,
+        watch_spin_axis: int = 0,
+        watch_spin_lo_deg: float = -180.0,
+        watch_spin_hi_deg: float = 180.0,
+        watch_tilt_deg: float = 15.0,
+        phone_tilt_deg: float = 15.0,
     ):
         self.sequences = sequences
         self.index = index.long()  # [N, 2] seq, start
@@ -220,7 +288,16 @@ class ImuposerRmsPosDataset(Dataset):
         self.offset_range_deg = float(offset_range_deg)
         self.offset_lo_deg = float(lo_deg)
         self.offset_hi_deg = None if hi_deg is None else float(hi_deg)
-        self.offset_mode = str(offset_mode or "haar")
+        _bind_rbs_fields(
+            self,
+            offset_mode=offset_mode,
+            offset_phone_mode=offset_phone_mode,
+            watch_spin_axis=watch_spin_axis,
+            watch_spin_lo_deg=watch_spin_lo_deg,
+            watch_spin_hi_deg=watch_spin_hi_deg,
+            watch_tilt_deg=watch_tilt_deg,
+            phone_tilt_deg=phone_tilt_deg,
+        )
         self.seed = int(seed)
         self.y_watch = int(y_watch)
         self.y_phone = int(y_phone)
@@ -254,7 +331,7 @@ class ImuposerRmsPosDataset(Dataset):
             self.offset_hi_deg,
             self.yaw_align,
             self.yaw_ref_slot,
-            self.offset_mode,
+            **_rbs_call(self),
         )
         x = select_rms_features(x, self.feat_mode)
         x = (x - self.mean) / self.std
@@ -285,6 +362,12 @@ class AmassRmsCascadeDataset(Dataset):
         lo_deg: float = 0.0,
         hi_deg: float | None = None,
         offset_mode: str = "haar",
+        offset_phone_mode: str | None = None,
+        watch_spin_axis: int = 0,
+        watch_spin_lo_deg: float = -180.0,
+        watch_spin_hi_deg: float = 180.0,
+        watch_tilt_deg: float = 15.0,
+        phone_tilt_deg: float = 15.0,
     ):
         self.sequences = sequences
         self.index = index.long()
@@ -293,7 +376,16 @@ class AmassRmsCascadeDataset(Dataset):
         self.offset_range_deg = float(offset_range_deg)
         self.offset_lo_deg = float(lo_deg)
         self.offset_hi_deg = None if hi_deg is None else float(hi_deg)
-        self.offset_mode = str(offset_mode or "haar")
+        _bind_rbs_fields(
+            self,
+            offset_mode=offset_mode,
+            offset_phone_mode=offset_phone_mode,
+            watch_spin_axis=watch_spin_axis,
+            watch_spin_lo_deg=watch_spin_lo_deg,
+            watch_spin_hi_deg=watch_spin_hi_deg,
+            watch_tilt_deg=watch_tilt_deg,
+            phone_tilt_deg=phone_tilt_deg,
+        )
         self.seed = int(seed)
 
     def __len__(self) -> int:
@@ -307,7 +399,7 @@ class AmassRmsCascadeDataset(Dataset):
             acc, ori, start, self.window_len, yw, yp,
             self.offset_range_deg, self.acc_scale, seed,
             self.offset_lo_deg, self.offset_hi_deg,
-            offset_mode=self.offset_mode,
+            **_rbs_call(self),
         )
         return (
             x,
@@ -337,6 +429,12 @@ class ImuposerRmsCascadeDataset(Dataset):
         lo_deg: float = 0.0,
         hi_deg: float | None = None,
         offset_mode: str = "haar",
+        offset_phone_mode: str | None = None,
+        watch_spin_axis: int = 0,
+        watch_spin_lo_deg: float = -180.0,
+        watch_spin_hi_deg: float = 180.0,
+        watch_tilt_deg: float = 15.0,
+        phone_tilt_deg: float = 15.0,
     ):
         self.sequences = sequences
         self.index = index.long()
@@ -345,7 +443,16 @@ class ImuposerRmsCascadeDataset(Dataset):
         self.offset_range_deg = float(offset_range_deg)
         self.offset_lo_deg = float(lo_deg)
         self.offset_hi_deg = None if hi_deg is None else float(hi_deg)
-        self.offset_mode = str(offset_mode or "haar")
+        _bind_rbs_fields(
+            self,
+            offset_mode=offset_mode,
+            offset_phone_mode=offset_phone_mode,
+            watch_spin_axis=watch_spin_axis,
+            watch_spin_lo_deg=watch_spin_lo_deg,
+            watch_spin_hi_deg=watch_spin_hi_deg,
+            watch_tilt_deg=watch_tilt_deg,
+            phone_tilt_deg=phone_tilt_deg,
+        )
         self.seed = int(seed)
         self.y_watch = int(y_watch)
         self.y_phone = int(y_phone)
@@ -361,7 +468,7 @@ class ImuposerRmsCascadeDataset(Dataset):
             acc, ori, start, self.window_len, self.y_watch, self.y_phone,
             self.offset_range_deg, self.acc_scale, seed,
             self.offset_lo_deg, self.offset_hi_deg,
-            offset_mode=self.offset_mode,
+            **_rbs_call(self),
         )
         return (
             x,
@@ -464,6 +571,12 @@ def compute_norm_stats(
     yaw_align: bool = False,
     yaw_ref_slot: int = YAW_REF_SLOT,
     offset_mode: str = "haar",
+    offset_phone_mode: str | None = None,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
 ) -> Dict[str, torch.Tensor]:
     """Streaming mean/std over train windows (optionally subsampled)."""
     dim = feat_dim_for_mode(feat_mode)
@@ -486,6 +599,8 @@ def compute_norm_stats(
         x = _inject_window(
             acc, ori, start, window_len, yw, yp, offset_range_deg, acc_scale, seed_i,
             lo_deg, hi_deg, yaw_align, yaw_ref_slot, offset_mode,
+            offset_phone_mode, watch_spin_axis, watch_spin_lo_deg,
+            watch_spin_hi_deg, watch_tilt_deg, phone_tilt_deg,
         )
         x = select_rms_features(x, feat_mode)
         sum_x += x.sum(dim=0)
@@ -500,11 +615,14 @@ def compute_norm_stats(
 
 def offset_kwargs_from_cfg(cfg: dict) -> dict:
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
+    watch_m, phone_m = device_offset_modes(cfg["data"])
     return {
         "offset_range_deg": cfg["data"]["offset_range_deg"],
         "lo_deg": lo_deg,
         "hi_deg": hi_deg,
-        "offset_mode": offset_mode_from_cfg(cfg["data"]),
+        "offset_mode": watch_m,
+        "offset_phone_mode": phone_m,
+        **wrist_spin_kwargs_from_cfg(cfg["data"]),
     }
 
 

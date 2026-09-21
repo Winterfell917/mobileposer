@@ -65,7 +65,7 @@ from cascade_pose import (  # noqa: E402
     summarize_slot_strata,
     _err_dict,
 )
-from dataset import load_config, load_norm_stats, offset_euler_bounds, offset_mode_from_cfg, offset_protocol_text, resolve_path, set_seed  # noqa: E402
+from dataset import load_config, load_norm_stats, offset_euler_bounds, offset_mode_from_cfg, offset_protocol_text, device_offset_modes, resolve_path, set_seed, wrist_spin_kwargs_from_cfg  # noqa: E402
 from dataset.pos_dataset import amass_seed_offset  # noqa: E402
 from models import PosClassifier, RotExtrinsicDualNet  # noqa: E402
 
@@ -106,8 +106,14 @@ def eval_source(
     lo_deg: float = 0.0,
     hi_deg: float | None = None,
     offset_mode: str = "haar",
+    offset_phone_mode: str | None = None,
     seq_ids: List[int] | None = None,
     slot_strata: bool = True,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
 ) -> Dict[str, Any]:
     keys = POSE_CONDITION_KEYS
     pooled = {k: [] for k in keys}
@@ -160,6 +166,12 @@ def eval_source(
                 lo_deg=lo_deg,
                 hi_deg=hi_deg,
                 offset_mode=offset_mode,
+                offset_phone_mode=offset_phone_mode,
+                watch_spin_axis=watch_spin_axis,
+                watch_spin_lo_deg=watch_spin_lo_deg,
+                watch_spin_hi_deg=watch_spin_hi_deg,
+                watch_tilt_deg=watch_tilt_deg,
+                phone_tilt_deg=phone_tilt_deg,
             )
             if pack is None:
                 continue
@@ -451,7 +463,9 @@ def main():
     acc_scale = float(cfg["data"]["acc_scale"])
     offset_range = float(cfg["data"]["offset_range_deg"])
     lo_deg, hi_deg = offset_euler_bounds(cfg["data"])
-    offset_mode = offset_mode_from_cfg(cfg["data"])
+    yaml_offset_mode = offset_mode_from_cfg(cfg["data"])
+    watch_mode, phone_mode = device_offset_modes(cfg["data"])
+    spin_kw = wrist_spin_kwargs_from_cfg(cfg["data"])
     combos = _pose_combos(cfg)
     max_seqs = int(args.max_seqs or step3.get("pose_max_seqs", 12))
     seed = int(cfg["experiment"]["seed"])
@@ -487,7 +501,9 @@ def main():
         "pos_checkpoint": str(pos_ckpt),
         "rot_checkpoint": str(rot_ckpt),
         "mobileposer_checkpoint": str(mp_ckpt),
-        "offset_mode": offset_mode,
+        "offset_mode": yaml_offset_mode,
+        "offset_watch_mode": watch_mode,
+        "offset_phone_mode": phone_mode,
         "offset_range_deg": offset_range,
         "offset_euler_lo_deg": lo_deg,
         "offset_euler_hi_deg": hi_deg,
@@ -545,8 +561,10 @@ def main():
             desc="pose AMASS",
             lo_deg=lo_deg,
             hi_deg=hi_deg,
-            offset_mode=offset_mode,
+            offset_mode=watch_mode,
+            offset_phone_mode=phone_mode,
             slot_strata=not args.no_slot_strata,
+            **spin_kw,
         )
         _print_block("AMASS", out["datasets"]["amass"])
 
@@ -583,9 +601,11 @@ def main():
             desc="pose IMUPoser",
             lo_deg=lo_deg,
             hi_deg=hi_deg,
-            offset_mode=offset_mode,
+            offset_mode=watch_mode,
+            offset_phone_mode=phone_mode,
             seq_ids=imu_seq_ids,
             slot_strata=not args.no_slot_strata,
+            **spin_kw,
         )
         _print_block("IMUPoser", out["datasets"]["imuposer"])
 

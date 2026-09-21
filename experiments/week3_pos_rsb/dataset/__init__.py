@@ -130,8 +130,38 @@ def offset_euler_bounds(data_cfg: Dict[str, Any]) -> Tuple[float, float]:
 
 
 def offset_mode_from_cfg(data_cfg: Dict[str, Any]) -> str:
-    """``haar`` (default) or ``euler``."""
+    """``haar``, ``euler``, or ``split`` (watch wrist_spin / phone pocket_flip)."""
     return str(data_cfg.get("offset_mode", "haar")).strip().lower()
+
+
+def wrist_spin_kwargs_from_cfg(data_cfg: Dict[str, Any]) -> Dict[str, Any]:
+    """Bone-local Euler: one full-spin axis, two small tilt axes."""
+    return {
+        "watch_spin_axis": int(data_cfg.get("watch_spin_axis", 0)),
+        "watch_spin_lo_deg": float(data_cfg.get("watch_spin_lo_deg", -180.0)),
+        "watch_spin_hi_deg": float(data_cfg.get("watch_spin_hi_deg", 180.0)),
+        "watch_tilt_deg": float(data_cfg.get("watch_tilt_deg", 15.0)),
+        "phone_tilt_deg": float(data_cfg.get("phone_tilt_deg", 15.0)),
+    }
+
+
+def device_offset_modes(data_cfg: Dict[str, Any]) -> Tuple[str, str]:
+    """Per-device R_BS modes. ``split``: watch strap spin, phone pocket 4-flip."""
+    mode = offset_mode_from_cfg(data_cfg)
+    if mode in ("split", "watch_spin"):
+        watch = str(data_cfg.get("offset_watch_mode", "wrist_spin")).strip().lower()
+        phone = str(data_cfg.get("offset_phone_mode", "pocket_flip")).strip().lower()
+        return watch, phone
+    return mode, mode
+
+
+def cascade_rbs_kwargs_from_cfg(data_cfg: Dict[str, Any]) -> Dict[str, Any]:
+    watch_m, phone_m = device_offset_modes(data_cfg)
+    return {
+        "offset_mode": watch_m,
+        "offset_phone_mode": phone_m,
+        **wrist_spin_kwargs_from_cfg(data_cfg),
+    }
 
 
 def offset_protocol_text(data_cfg: Dict[str, Any]) -> str:
@@ -139,10 +169,24 @@ def offset_protocol_text(data_cfg: Dict[str, Any]) -> str:
     if mode == "haar":
         return (
             "Haar-uniform SO(3) via unit quaternion (q~N(0,I) on R^4, L2-normalize). "
-            "Not Euler, not Uniform[0,180] axis-angle. Geodesic-to-I mean ~127°."
+            "Not Euler, not Uniform[0,180] axis-angle. Geodesic-to-I mean ~127°. "
+            "Watch and phone share this mode."
+        )
+    if mode in ("split", "watch_spin"):
+        watch, phone = device_offset_modes(data_cfg)
+        spin = wrist_spin_kwargs_from_cfg(data_cfg)
+        return (
+            f"split R_BS: watch={watch} (bone-local Euler axis {spin['watch_spin_axis']} "
+            f"Uniform[{spin['watch_spin_lo_deg']},{spin['watch_spin_hi_deg']}] deg, "
+            f"other axes Uniform[-{spin['watch_tilt_deg']},{spin['watch_tilt_deg']}] deg; "
+            f"SMPL T-pose arm along +X so axis 0 = strap spin around forearm), "
+            f"phone={phone} (4 discrete 180° flips upright/upside-down × "
+            f"screen-out/in = {{I, Rxπ, Ryπ, Rzπ}} in bone frame, then XYZ Euler "
+            f"Uniform[-{spin['phone_tilt_deg']},{spin['phone_tilt_deg']}] deg; "
+            f"SMPL T-pose pocket plane XY, normal Z)."
         )
     lo, hi = offset_euler_bounds(data_cfg)
-    return f"XYZ Euler per axis Uniform[{lo}, {hi}] deg (not Haar)"
+    return f"XYZ Euler per axis Uniform[{lo}, {hi}] deg (not Haar); watch and phone share this."
 
 
 def sample_haar_so3(
@@ -172,6 +216,73 @@ def sample_haar_so3(
     return r
 
 
+def sample_wrist_spin_so3(
+    n: int,
+    *,
+    axis: int = 0,
+    spin_lo_deg: float = -180.0,
+    spin_hi_deg: float = 180.0,
+    tilt_deg: float = 15.0,
+    generator: torch.Generator | None = None,
+    device: torch.device | None = None,
+) -> torch.Tensor:
+    """Watch worn on the wrist: full spin about one bone axis, small tilt on the other two.
+
+    Intrinsic XYZ Euler. Default axis=0 (local X): SMPL T-pose has R_MB≈I and the
+    arm along +X, so this is rotation around the forearm (watch face around the strap).
+    """
+    ax = int(axis) % 3
+    spin_lo = float(spin_lo_deg) * np.pi / 180.0
+    spin_hi = float(spin_hi_deg) * np.pi / 180.0
+    tilt = float(tilt_deg) * np.pi / 180.0
+    euler = torch.empty(n, 3, device=device)
+    for i in range(3):
+        if i == ax:
+            euler[:, i].uniform_(spin_lo, spin_hi, generator=generator)
+        else:
+            euler[:, i].uniform_(-tilt, tilt, generator=generator)
+    return _euler_xyz_to_matrix(euler)
+
+
+def sample_pocket_flip_so3(
+    n: int,
+    *,
+    tilt_deg: float = 15.0,
+    generator: torch.Generator | None = None,
+    device: torch.device | None = None,
+) -> torch.Tensor:
+    """Front-pocket phone: 4 discrete 180° poses + small XYZ Euler noise.
+
+    Bone frame (SMPL T-pose, R_MB≈I): femur along Y, anterior pocket normal Z.
+    The Klein four-group {I, Rx(π), Ry(π), Rz(π)} is exactly
+    upright/upside-down × screen-out/in:
+      I     — upright, same face
+      Rz(π) — head-down (in-plane), same face
+      Ry(π) — screen flip, still upright
+      Rx(π) — head-down and screen flip
+    Then R_BS = R_disc @ R_small, R_small = XYZ Uniform[-tilt, tilt].
+    """
+    idx = torch.randint(0, 4, (n,), generator=generator)
+    if device is not None:
+        idx = idx.to(device)
+    flips = torch.zeros(4, 3, 3, device=idx.device, dtype=torch.float32)
+    flips[0] = torch.eye(3, device=flips.device)
+    flips[1, 0, 0] = 1.0
+    flips[1, 1, 1] = -1.0
+    flips[1, 2, 2] = -1.0
+    flips[2, 0, 0] = -1.0
+    flips[2, 1, 1] = 1.0
+    flips[2, 2, 2] = -1.0
+    flips[3, 0, 0] = -1.0
+    flips[3, 1, 1] = -1.0
+    flips[3, 2, 2] = 1.0
+    disc = flips[idx]
+    tilt = float(tilt_deg) * np.pi / 180.0
+    euler = torch.empty(n, 3, device=device)
+    euler.uniform_(-tilt, tilt, generator=generator)
+    return disc @ _euler_xyz_to_matrix(euler)
+
+
 def sample_random_offsets(
     n: int,
     offset_range_deg: float,
@@ -180,15 +291,38 @@ def sample_random_offsets(
     lo_deg: float | None = None,
     hi_deg: float | None = None,
     mode: str | None = None,
+    watch_spin_axis: int = 0,
+    watch_spin_lo_deg: float = -180.0,
+    watch_spin_hi_deg: float = 180.0,
+    watch_tilt_deg: float = 15.0,
+    phone_tilt_deg: float = 15.0,
 ) -> torch.Tensor:
     """Sample R_BS as [n, 3, 3].
 
-    Default ``mode=haar``: uniform SO(3). ``mode=euler`` keeps the old
-    XYZ Uniform[lo, hi] box (lo/hi default ``[0, offset_range_deg]``).
+    ``haar``: uniform SO(3). ``euler``: XYZ Uniform[lo, hi] box.
+    ``wrist_spin``: watch strap model (one full Euler axis, two small).
+    ``pocket_flip``: phone pocket {I, Rxπ, Ryπ, Rzπ} plus small Euler noise.
     """
     mode_s = (mode or "haar").strip().lower()
     if mode_s == "haar":
         return sample_haar_so3(n, generator=generator, device=device)
+    if mode_s in ("wrist_spin", "watch"):
+        return sample_wrist_spin_so3(
+            n,
+            axis=watch_spin_axis,
+            spin_lo_deg=watch_spin_lo_deg,
+            spin_hi_deg=watch_spin_hi_deg,
+            tilt_deg=watch_tilt_deg,
+            generator=generator,
+            device=device,
+        )
+    if mode_s in ("pocket_flip", "pocket_4"):
+        return sample_pocket_flip_so3(
+            n,
+            tilt_deg=phone_tilt_deg,
+            generator=generator,
+            device=device,
+        )
     if mode_s != "euler":
         raise ValueError(f"unknown offset mode: {mode}")
     if lo_deg is None:
@@ -200,6 +334,28 @@ def sample_random_offsets(
     euler = torch.empty(n, 3, device=device)
     euler.uniform_(lo, hi, generator=generator)
     return _euler_xyz_to_matrix(euler)
+
+
+def sample_rbs_pair(
+    offset_range_deg: float,
+    generator: torch.Generator,
+    lo_deg: float | None,
+    hi_deg: float | None,
+    watch_mode: str,
+    phone_mode: str | None = None,
+    **spin: Any,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Independent watch / phone R_BS from possibly different modes."""
+    phone_mode = watch_mode if phone_mode is None else phone_mode
+    r_w = sample_random_offsets(
+        1, offset_range_deg, generator=generator, lo_deg=lo_deg, hi_deg=hi_deg,
+        mode=watch_mode, **spin,
+    )[0]
+    r_p = sample_random_offsets(
+        1, offset_range_deg, generator=generator, lo_deg=lo_deg, hi_deg=hi_deg,
+        mode=phone_mode, **spin,
+    )[0]
+    return r_w, r_p
 
 
 def apply_mount_offset(
@@ -305,13 +461,13 @@ def inject_device_pair(
     lo_deg: float | None = None,
     hi_deg: float | None = None,
     mode: str | None = None,
+    phone_mode: str | None = None,
+    **spin: Any,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-    r_w = sample_random_offsets(
-        1, offset_range_deg, generator=generator, lo_deg=lo_deg, hi_deg=hi_deg, mode=mode
-    )[0]
-    r_p = sample_random_offsets(
-        1, offset_range_deg, generator=generator, lo_deg=lo_deg, hi_deg=hi_deg, mode=mode
-    )[0]
+    r_w, r_p = sample_rbs_pair(
+        offset_range_deg, generator, lo_deg, hi_deg,
+        mode or "haar", phone_mode, **spin,
+    )
     acc_w, ori_w = apply_mount_offset(acc[:, watch_idx], ori[:, watch_idx], r_w)
     acc_p, ori_p = apply_mount_offset(acc[:, phone_idx], ori[:, phone_idx], r_p)
     return acc_w, ori_w, acc_p, ori_p, r_w, r_p
