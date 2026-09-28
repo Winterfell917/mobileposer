@@ -62,3 +62,5 @@ venv.bak/
 !experiments/week1_pos_cls/outputs/data/.gitkeep
 !experiments/week3_pos_rsb/dataset/
 !experiments/week3_pos_rsb/dataset/**
+!experiments/week3_pos_rsb/pos_cls+uwb/dataset/
+!experiments/week3_pos_rsb/pos_cls+uwb/dataset/**
