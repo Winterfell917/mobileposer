@@ -1,0 +1,22 @@
+[
+  {
+    "seq": 5158,
+    "pid": "",
+    "motion": "",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 8,
+    "seq_len": 199,
+    "timeline": "timeline_seq5158_good_val_lw_rp.png"
+  },
+  {
+    "seq": 1103,
+    "pid": "",
+    "motion": "",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 57,
+    "seq_len": 944,
+    "timeline": "timeline_seq1103_bad_val_lw_rp.png"
+  }
+]

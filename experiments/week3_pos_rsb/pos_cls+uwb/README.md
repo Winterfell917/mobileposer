@@ -613,3 +613,4 @@ IMU-only 在 epoch 9 已达到 77.24% Joint，epoch 31 达到最优 78.70%。到
 - 训练日志：`outputs/logs/real_imu/train_log.csv`
 - 索引与 24 维归一化：`outputs/data/real_imu/`
 
+   

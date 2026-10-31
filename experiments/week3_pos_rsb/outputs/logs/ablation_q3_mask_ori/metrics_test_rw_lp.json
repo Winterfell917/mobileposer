@@ -1,0 +1,269 @@
+{
+  "n": 6003,
+  "watch_acc": 0.7466266866566716,
+  "phone_acc": 0.511744127936032,
+  "joint_acc": 0.36898217557887725,
+  "cm_watch": [
+    [
+      0,
+      0
+    ],
+    [
+      1521,
+      4482
+    ]
+  ],
+  "cm_phone": [
+    [
+      3072,
+      2931
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "cm_joint4": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      857,
+      664,
+      2215,
+      2267
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "loss": 2.7661484453492653,
+  "seq_joint_acc": 0.32934131736526945,
+  "n_seq": 167,
+  "init_done": {
+    "k_frames": 30,
+    "n_seq": 167,
+    "init_rate": 1.0,
+    "init_correct_rate": 0.3473053892215569,
+    "never_init": 0,
+    "latency_frames_mean": 35.29940119760479,
+    "latency_frames_median": 30.0,
+    "latency_sec_mean": 1.1766467065868262,
+    "latency_sec_median": 1.0
+  },
+  "split": "IMUPoser RW+LP",
+  "combo": "RW+LP",
+  "combo_tag": "rw_lp",
+  "by_motion": {
+    "Walking": {
+      "n": 1532,
+      "watch_acc": 0.7506527415143603,
+      "phone_acc": 0.758485639686684,
+      "joint_acc": 0.5900783289817232
+    },
+    "LowerBody": {
+      "n": 567,
+      "watch_acc": 0.5978835978835979,
+      "phone_acc": 0.3915343915343915,
+      "joint_acc": 0.21693121693121692
+    },
+    "HeadMovements": {
+      "n": 559,
+      "watch_acc": 0.8962432915921288,
+      "phone_acc": 0.14311270125223613,
+      "joint_acc": 0.11985688729874776
+    },
+    "ArmRaises": {
+      "n": 443,
+      "watch_acc": 0.8171557562076749,
+      "phone_acc": 0.2866817155756208,
+      "joint_acc": 0.22121896162528218
+    },
+    "Jogging": {
+      "n": 362,
+      "watch_acc": 0.6933701657458563,
+      "phone_acc": 0.8701657458563536,
+      "joint_acc": 0.585635359116022
+    },
+    "ArmSwings": {
+      "n": 236,
+      "watch_acc": 0.8135593220338984,
+      "phone_acc": 0.3516949152542373,
+      "joint_acc": 0.2966101694915254
+    },
+    "Waving": {
+      "n": 209,
+      "watch_acc": 0.8995215311004785,
+      "phone_acc": 0.2966507177033493,
+      "joint_acc": 0.2583732057416268
+    },
+    "TennisSwings": {
+      "n": 200,
+      "watch_acc": 0.98,
+      "phone_acc": 0.575,
+      "joint_acc": 0.56
+    },
+    "JumpingJacks": {
+      "n": 176,
+      "watch_acc": 0.6988636363636364,
+      "phone_acc": 0.8693181818181818,
+      "joint_acc": 0.5795454545454546
+    },
+    "Sitting": {
+      "n": 169,
+      "watch_acc": 0.7100591715976331,
+      "phone_acc": 0.1952662721893491,
+      "joint_acc": 0.14201183431952663
+    },
+    "Basketball": {
+      "n": 168,
+      "watch_acc": 0.5952380952380952,
+      "phone_acc": 0.31547619047619047,
+      "joint_acc": 0.20833333333333334
+    },
+    "Hopping": {
+      "n": 164,
+      "watch_acc": 0.6829268292682927,
+      "phone_acc": 0.7439024390243902,
+      "joint_acc": 0.5121951219512195
+    },
+    "Boxing": {
+      "n": 139,
+      "watch_acc": 0.45323741007194246,
+      "phone_acc": 0.8561151079136691,
+      "joint_acc": 0.4316546762589928
+    },
+    "ArmCrossing": {
+      "n": 116,
+      "watch_acc": 0.9655172413793104,
+      "phone_acc": 0.08620689655172414,
+      "joint_acc": 0.08620689655172414
+    },
+    "Kicking": {
+      "n": 109,
+      "watch_acc": 0.5688073394495413,
+      "phone_acc": 0.3577981651376147,
+      "joint_acc": 0.24770642201834864
+    },
+    "Lower Body": {
+      "n": 107,
+      "watch_acc": 0.35514018691588783,
+      "phone_acc": 0.40186915887850466,
+      "joint_acc": 0.09345794392523364
+    },
+    "Pushups": {
+      "n": 98,
+      "watch_acc": 0.4489795918367347,
+      "phone_acc": 0.5306122448979592,
+      "joint_acc": 0.23469387755102042
+    },
+    "sitting": {
+      "n": 96,
+      "watch_acc": 0.6354166666666666,
+      "phone_acc": 0.3645833333333333,
+      "joint_acc": 0.2708333333333333
+    },
+    "ClappingFull": {
+      "n": 92,
+      "watch_acc": 0.9456521739130435,
+      "phone_acc": 0.18478260869565216,
+      "joint_acc": 0.14130434782608695
+    },
+    "ArmSwing": {
+      "n": 73,
+      "watch_acc": 0.7671232876712328,
+      "phone_acc": 0.6575342465753424,
+      "joint_acc": 0.4246575342465753
+    },
+    "Joogging": {
+      "n": 64,
+      "watch_acc": 0.46875,
+      "phone_acc": 0.984375,
+      "joint_acc": 0.453125
+    },
+    "Armcrossing": {
+      "n": 60,
+      "watch_acc": 1.0,
+      "phone_acc": 0.016666666666666666,
+      "joint_acc": 0.016666666666666666
+    },
+    "ArmRaisesRedo": {
+      "n": 55,
+      "watch_acc": 1.0,
+      "phone_acc": 0.10909090909090909,
+      "joint_acc": 0.10909090909090909
+    },
+    "startclapping": {
+      "n": 42,
+      "watch_acc": 1.0,
+      "phone_acc": 0.07142857142857142,
+      "joint_acc": 0.07142857142857142
+    },
+    "WavingAndClapping": {
+      "n": 41,
+      "watch_acc": 0.8780487804878049,
+      "phone_acc": 0.5609756097560976,
+      "joint_acc": 0.5365853658536586
+    },
+    "TennsiSwings": {
+      "n": 24,
+      "watch_acc": 0.8333333333333334,
+      "phone_acc": 0.9583333333333334,
+      "joint_acc": 0.7916666666666666
+    },
+    "ArmsCrossing": {
+      "n": 20,
+      "watch_acc": 0.9,
+      "phone_acc": 0.65,
+      "joint_acc": 0.55
+    },
+    "Pushups001": {
+      "n": 20,
+      "watch_acc": 0.4,
+      "phone_acc": 0.8,
+      "joint_acc": 0.25
+    },
+    "Punching": {
+      "n": 19,
+      "watch_acc": 0.6842105263157895,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0
+    },
+    "jumpingJacks": {
+      "n": 18,
+      "watch_acc": 1.0,
+      "phone_acc": 0.8333333333333334,
+      "joint_acc": 0.8333333333333334
+    },
+    "BasketBall": {
+      "n": 17,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0
+    },
+    "startClap": {
+      "n": 4,
+      "watch_acc": 1.0,
+      "phone_acc": 0.25,
+      "joint_acc": 0.25
+    },
+    "startClapping": {
+      "n": 4,
+      "watch_acc": 1.0,
+      "phone_acc": 0.25,
+      "joint_acc": 0.25
+    }
+  }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "action": "Walking",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Walking",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Walking",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Walking",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Jogging",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Jogging",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Jogging",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Jogging",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Kicking",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Kicking",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Kicking",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Kicking",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Standing",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Standing",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Standing",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Standing",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "ArmCrossing",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "ArmCrossing",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "ArmCrossing",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "ArmCrossing",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Clapping",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Clapping",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Clapping",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Clapping",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "JumpingJacks",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "JumpingJacks",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "JumpingJacks",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "JumpingJacks",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Waving",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Waving",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Waving",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Waving",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Boxing",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Boxing",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Boxing",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Boxing",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Hopping",
+    "phone_pocket": "right_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Hopping",
+    "phone_pocket": "right_thigh",
+    "repeat": 2
+  },
+  {
+    "action": "Hopping",
+    "phone_pocket": "left_thigh",
+    "repeat": 1
+  },
+  {
+    "action": "Hopping",
+    "phone_pocket": "left_thigh",
+    "repeat": 2
+  }
+]

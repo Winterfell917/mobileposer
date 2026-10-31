@@ -1,0 +1,22 @@
+[
+  {
+    "seq": 39,
+    "pid": "P2",
+    "motion": "Hopping",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 12,
+    "seq_len": 268,
+    "timeline": "timeline_seq039_good_test_lw_lp.png"
+  },
+  {
+    "seq": 100,
+    "pid": "P6",
+    "motion": "HeadMovements",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 72,
+    "seq_len": 1168,
+    "timeline": "timeline_seq100_bad_test_lw_lp.png"
+  }
+]

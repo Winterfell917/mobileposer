@@ -1,0 +1,22 @@
+[
+  {
+    "seq": 13,
+    "pid": "P1",
+    "motion": "Kicking",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 12,
+    "seq_len": 260,
+    "timeline": "timeline_seq013_good_test_rw_rp.png"
+  },
+  {
+    "seq": 100,
+    "pid": "P6",
+    "motion": "HeadMovements",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 72,
+    "seq_len": 1168,
+    "timeline": "timeline_seq100_bad_test_rw_rp.png"
+  }
+]

@@ -1,0 +1,83 @@
+checkpoint=/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/checkpoints/best_joint_acc.pt epoch=23 train_joint=0.8400848862323572 device=cuda:3 euler=[0.0,180.0]
+
+======== Evaluating split=val combo=4-mix ========
+eval:   0%|          | 0/312 [00:00<?, ?it/s]eval:   0%|          | 1/312 [00:00<02:52,  1.81it/s]eval:   3%|▎         | 9/312 [00:00<00:19, 15.48it/s]eval:   4%|▍         | 13/312 [00:00<00:17, 17.24it/s]eval:   5%|▌         | 17/312 [00:01<00:15, 18.77it/s]eval:   7%|▋         | 21/312 [00:01<00:13, 21.24it/s]eval:   8%|▊         | 25/312 [00:01<00:12, 23.29it/s]eval:   9%|▉         | 29/312 [00:01<00:11, 24.48it/s]eval:  11%|█         | 33/312 [00:01<00:11, 25.25it/s]eval:  12%|█▏        | 37/312 [00:01<00:10, 25.89it/s]eval:  13%|█▎        | 41/312 [00:01<00:10, 26.39it/s]eval:  14%|█▍        | 45/312 [00:02<00:09, 26.74it/s]eval:  16%|█▌        | 49/312 [00:02<00:09, 26.99it/s]eval:  17%|█▋        | 53/312 [00:02<00:09, 27.19it/s]eval:  18%|█▊        | 57/312 [00:02<00:09, 27.43it/s]eval:  20%|█▉        | 61/312 [00:02<00:08, 27.89it/s]eval:  21%|██        | 65/312 [00:02<00:08, 27.67it/s]eval:  22%|██▏       | 69/312 [00:02<00:08, 27.55it/s]eval:  23%|██▎       | 73/312 [00:03<00:08, 27.38it/s]eval:  25%|██▍       | 77/312 [00:03<00:08, 27.44it/s]eval:  26%|██▌       | 81/312 [00:03<00:08, 27.51it/s]eval:  27%|██▋       | 85/312 [00:03<00:08, 27.85it/s]eval:  29%|██▊       | 89/312 [00:03<00:08, 27.61it/s]eval:  30%|██▉       | 93/312 [00:03<00:07, 27.51it/s]eval:  31%|███       | 97/312 [00:03<00:07, 27.82it/s]eval:  32%|███▏      | 101/312 [00:04<00:07, 27.10it/s]eval:  34%|███▎      | 105/312 [00:04<00:07, 28.21it/s]eval:  35%|███▍      | 109/312 [00:04<00:07, 27.94it/s]eval:  36%|███▌      | 113/312 [00:04<00:07, 27.60it/s]eval:  38%|███▊      | 117/312 [00:04<00:07, 27.66it/s]eval:  38%|███▊      | 120/312 [00:04<00:06, 28.00it/s]eval:  39%|███▉      | 123/312 [00:04<00:07, 25.81it/s]eval:  40%|████      | 126/312 [00:05<00:07, 24.16it/s]eval:  42%|████▏     | 130/312 [00:05<00:07, 24.17it/s]eval:  43%|████▎     | 134/312 [00:05<00:07, 24.41it/s]eval:  44%|████▍     | 138/312 [00:05<00:06, 25.43it/s]eval:  46%|████▌     | 142/312 [00:05<00:06, 25.98it/s]eval:  47%|████▋     | 146/312 [00:05<00:06, 26.49it/s]eval:  48%|████▊     | 150/312 [00:06<00:06, 26.38it/s]eval:  49%|████▉     | 154/312 [00:06<00:05, 26.81it/s]eval:  51%|█████     | 158/312 [00:06<00:05, 25.93it/s]eval:  52%|█████▏    | 162/312 [00:06<00:05, 26.05it/s]eval:  53%|█████▎    | 166/312 [00:06<00:05, 26.76it/s]eval:  54%|█████▍    | 170/312 [00:06<00:05, 26.92it/s]eval:  56%|█████▌    | 174/312 [00:06<00:05, 25.97it/s]eval:  57%|█████▋    | 178/312 [00:07<00:05, 26.13it/s]eval:  58%|█████▊    | 182/312 [00:07<00:04, 26.02it/s]eval:  60%|█████▉    | 186/312 [00:07<00:04, 25.67it/s]eval:  61%|██████    | 190/312 [00:07<00:04, 26.12it/s]eval:  62%|██████▏   | 194/312 [00:07<00:04, 25.95it/s]eval:  63%|██████▎   | 198/312 [00:07<00:04, 26.41it/s]eval:  65%|██████▍   | 202/312 [00:07<00:04, 27.41it/s]eval:  66%|██████▌   | 206/312 [00:08<00:03, 27.19it/s]eval:  67%|██████▋   | 210/312 [00:08<00:03, 27.25it/s]eval:  69%|██████▊   | 214/312 [00:08<00:03, 27.39it/s]eval:  70%|██████▉   | 218/312 [00:08<00:03, 27.54it/s]eval:  71%|███████   | 222/312 [00:08<00:03, 27.63it/s]eval:  72%|███████▏  | 226/312 [00:08<00:03, 27.37it/s]eval:  74%|███████▎  | 230/312 [00:08<00:02, 27.78it/s]eval:  75%|███████▌  | 234/312 [00:09<00:02, 27.73it/s]eval:  76%|███████▋  | 238/312 [00:09<00:02, 27.43it/s]eval:  78%|███████▊  | 242/312 [00:09<00:02, 26.93it/s]eval:  79%|███████▉  | 246/312 [00:09<00:02, 27.07it/s]eval:  80%|████████  | 250/312 [00:09<00:02, 27.33it/s]eval:  81%|████████▏ | 254/312 [00:09<00:02, 27.32it/s]eval:  83%|████████▎ | 258/312 [00:10<00:01, 27.38it/s]eval:  84%|████████▍ | 262/312 [00:10<00:01, 27.45it/s]eval:  85%|████████▌ | 266/312 [00:10<00:01, 24.56it/s]eval:  87%|████████▋ | 270/312 [00:10<00:01, 25.44it/s]eval:  88%|████████▊ | 274/312 [00:10<00:01, 25.91it/s]eval:  89%|████████▉ | 278/312 [00:10<00:01, 26.49it/s]eval:  90%|█████████ | 282/312 [00:10<00:01, 26.97it/s]eval:  92%|█████████▏| 286/312 [00:11<00:00, 27.19it/s]eval:  93%|█████████▎| 290/312 [00:11<00:00, 27.41it/s]eval:  94%|█████████▍| 294/312 [00:11<00:00, 27.54it/s]eval:  96%|█████████▌| 298/312 [00:11<00:00, 27.62it/s]eval:  97%|█████████▋| 302/312 [00:11<00:00, 27.77it/s]eval:  98%|█████████▊| 306/312 [00:11<00:00, 27.64it/s]eval:  99%|█████████▉| 310/312 [00:11<00:00, 27.89it/s]eval: 100%|██████████| 312/312 [00:12<00:00, 25.89it/s]
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/euler180_retrain/metrics_val.json
+[AMASS Val] watch=0.9388 phone=0.8829 joint=0.8401 seq_joint=0.9522
+  init_done: rate=0.9103 correct=0.9213 latency_s(mean/med)=1.102532804394263/1.0
+
+======== Evaluating split=test combo=LW+LP ========
+  windows=6003 slots=(0, 2)
+eval:   0%|          | 0/24 [00:00<?, ?it/s]eval:   4%|▍         | 1/24 [00:00<00:09,  2.30it/s]eval:  21%|██        | 5/24 [00:00<00:01, 11.64it/s]eval:  38%|███▊      | 9/24 [00:00<00:00, 17.28it/s]eval:  54%|█████▍    | 13/24 [00:00<00:00, 21.36it/s]eval:  71%|███████   | 17/24 [00:00<00:00, 24.02it/s]eval:  88%|████████▊ | 21/24 [00:01<00:00, 25.94it/s]eval: 100%|██████████| 24/24 [00:01<00:00, 19.54it/s]
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/euler180_retrain/metrics_test_lw_lp.json
+[IMUPoser LW+LP] watch=0.8206 phone=0.6165 joint=0.5167 seq_joint=0.5389
+  init_done: rate=1.0000 correct=0.5269 latency_s(mean/med)=1.3982035928143712/1.0
+  by_motion (top joint_acc):
+    Joogging               n=64    joint=0.828 w=0.922 p=0.875
+    BasketBall             n=17    joint=0.824 w=0.824 p=0.941
+    Lower Body             n=107   joint=0.766 w=1.000 p=0.766
+    ArmSwing               n=73    joint=0.753 w=0.904 p=0.836
+    Walking                n=1532  joint=0.742 w=0.856 p=0.858
+    Hopping                n=164   joint=0.701 w=0.780 p=0.884
+    ArmsCrossing           n=20    joint=0.600 w=0.800 p=0.750
+    TennisSwings           n=200   joint=0.575 w=0.865 p=0.630
+
+======== Evaluating split=test combo=LW+RP ========
+  windows=6003 slots=(0, 3)
+eval:   0%|          | 0/24 [00:00<?, ?it/s]eval:   4%|▍         | 1/24 [00:00<00:09,  2.47it/s]eval:  17%|█▋        | 4/24 [00:00<00:02,  9.40it/s]eval:  33%|███▎      | 8/24 [00:00<00:00, 17.06it/s]eval:  46%|████▌     | 11/24 [00:00<00:00, 18.59it/s]eval:  58%|█████▊    | 14/24 [00:00<00:00, 19.75it/s]eval:  75%|███████▌  | 18/24 [00:01<00:00, 22.53it/s]eval:  92%|█████████▏| 22/24 [00:01<00:00, 24.73it/s]eval: 100%|██████████| 24/24 [00:01<00:00, 18.07it/s]
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/euler180_retrain/metrics_test_lw_rp.json (and /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/euler180_retrain/metrics_test.json)
+[IMUPoser LW+RP] watch=0.8206 phone=0.5131 joint=0.4453 seq_joint=0.4551
+  init_done: rate=1.0000 correct=0.4431 latency_s(mean/med)=1.3952095808383234/1.0
+  by_motion (top joint_acc):
+    startClapping          n=4     joint=1.000 w=1.000 p=1.000
+    TennsiSwings           n=24    joint=0.792 w=0.917 p=0.875
+    startClap              n=4     joint=0.750 w=1.000 p=0.750
+    Kicking                n=109   joint=0.688 w=0.771 p=0.862
+    Lower Body             n=107   joint=0.673 w=0.944 p=0.710
+    TennisSwings           n=200   joint=0.625 w=0.885 p=0.700
+    Joogging               n=64    joint=0.625 w=0.938 p=0.672
+    Walking                n=1532  joint=0.617 w=0.858 p=0.698
+
+======== Evaluating split=test combo=RW+LP ========
+  windows=6003 slots=(1, 2)
+eval:   0%|          | 0/24 [00:00<?, ?it/s]eval:   4%|▍         | 1/24 [00:00<00:10,  2.18it/s]eval:  25%|██▌       | 6/24 [00:00<00:01, 13.07it/s]eval:  38%|███▊      | 9/24 [00:00<00:00, 16.64it/s]eval:  54%|█████▍    | 13/24 [00:00<00:00, 20.35it/s]eval:  71%|███████   | 17/24 [00:00<00:00, 23.27it/s]eval:  88%|████████▊ | 21/24 [00:01<00:00, 25.36it/s]eval: 100%|██████████| 24/24 [00:01<00:00, 19.05it/s]
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/euler180_retrain/metrics_test_rw_lp.json
+[IMUPoser RW+LP] watch=0.8829 phone=0.6403 joint=0.5687 seq_joint=0.5808
+  init_done: rate=1.0000 correct=0.5868 latency_s(mean/med)=1.2634730538922156/1.0
+  by_motion (top joint_acc):
+    TennsiSwings           n=24    joint=1.000 w=1.000 p=1.000
+    jumpingJacks           n=18    joint=0.944 w=1.000 p=0.944
+    BasketBall             n=17    joint=0.882 w=0.882 p=1.000
+    Joogging               n=64    joint=0.859 w=0.922 p=0.938
+    JumpingJacks           n=176   joint=0.824 w=0.932 p=0.892
+    Walking                n=1532  joint=0.799 w=0.938 p=0.843
+    Jogging                n=362   joint=0.760 w=0.845 p=0.906
+    Hopping                n=164   joint=0.622 w=0.799 p=0.768
+
+======== Evaluating split=test combo=RW+RP ========
+  windows=6003 slots=(1, 3)
+eval:   0%|          | 0/24 [00:00<?, ?it/s]eval:   4%|▍         | 1/24 [00:00<00:10,  2.21it/s]eval:  21%|██        | 5/24 [00:00<00:01, 10.66it/s]eval:  38%|███▊      | 9/24 [00:00<00:00, 16.55it/s]eval:  54%|█████▍    | 13/24 [00:00<00:00, 20.75it/s]eval:  71%|███████   | 17/24 [00:00<00:00, 23.66it/s]eval:  88%|████████▊ | 21/24 [00:01<00:00, 25.60it/s]eval: 100%|██████████| 24/24 [00:01<00:00, 17.94it/s]
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/euler180_retrain/metrics_test_rw_rp.json
+[IMUPoser RW+RP] watch=0.8811 phone=0.5587 joint=0.5032 seq_joint=0.4611
+  init_done: rate=1.0000 correct=0.5090 latency_s(mean/med)=1.3263473053892216/1.0
+  by_motion (top joint_acc):
+    TennsiSwings           n=24    joint=1.000 w=1.000 p=1.000
+    Kicking                n=109   joint=0.835 w=0.872 p=0.945
+    Walking                n=1532  joint=0.730 w=0.955 p=0.759
+    Joogging               n=64    joint=0.656 w=0.844 p=0.734
+    TennisSwings           n=200   joint=0.650 w=1.000 p=0.650
+    ArmSwing               n=73    joint=0.603 w=0.932 p=0.630
+    Hopping                n=164   joint=0.573 w=0.927 p=0.604
+    Sitting                n=169   joint=0.562 w=0.828 p=0.669
+
+=== Main Result Table ===
+Split              Combo     Watch Acc  Phone Acc  Joint Acc  Seq Joint
+-----------------------------------------------------------------------
+AMASS Val          4 组合混合       0.9388     0.8829     0.8401     0.9522
+IMUPoser LW+LP     LW+LP        0.8206     0.6165     0.5167     0.5389
+IMUPoser LW+RP     LW+RP        0.8206     0.5131     0.4453     0.4551
+IMUPoser RW+LP     RW+LP        0.8829     0.6403     0.5687     0.5808
+IMUPoser RW+RP     RW+RP        0.8811     0.5587     0.5032     0.4611
+
+saved summary /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/euler180_retrain/metrics_summary.json
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/euler180_retrain/metrics_step1.json

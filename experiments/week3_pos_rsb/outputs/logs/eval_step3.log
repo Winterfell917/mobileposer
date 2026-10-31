@@ -1,0 +1,35 @@
+/home/caolindong/miniconda3/envs/mobileposer/lib/python3.10/site-packages/lightning_utilities/core/imports.py:14: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+pos_ckpt=/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/checkpoints/best_joint_acc.pt epoch=28 | rot_ckpt=/home/caolindong/projects/mobileposer/experiments/week2_rot_ext/outputs/checkpoints/best_rot_err_dual.pt epoch=38 | mp=/home/caolindong/projects/mobileposer/checkpoints/weights.pth device=cuda:0 max_seqs=12
+[amass] sequences=12 combos=['lw_lp_h', 'lw_rp_h', 'rw_lp_h', 'rw_rp_h']
+pose AMASS:   0%|          | 0/12 [00:00<?, ?it/s]pose AMASS:   8%|▊         | 1/12 [01:37<17:55, 97.77s/it]pose AMASS:  17%|█▋        | 2/12 [04:10<21:42, 130.27s/it]pose AMASS:  25%|██▌       | 3/12 [06:49<21:28, 143.16s/it]pose AMASS:  33%|███▎      | 4/12 [09:25<19:45, 148.15s/it]pose AMASS:  42%|████▏     | 5/12 [12:26<18:41, 160.23s/it]pose AMASS:  50%|█████     | 6/12 [15:16<16:20, 163.44s/it]pose AMASS:  58%|█████▊    | 7/12 [16:47<11:39, 139.90s/it]pose AMASS:  67%|██████▋   | 8/12 [19:19<09:34, 143.58s/it]pose AMASS:  75%|███████▌  | 9/12 [21:13<06:43, 134.42s/it]pose AMASS:  83%|████████▎ | 10/12 [23:58<04:47, 143.68s/it]pose AMASS:  92%|█████████▏| 11/12 [24:15<01:45, 105.05s/it]pose AMASS: 100%|██████████| 12/12 [25:19<00:00, 92.49s/it] pose AMASS: 100%|██████████| 12/12 [25:19<00:00, 126.60s/it]
+
+======== AMASS n_seq=12 ========
+  combo_runs=48  seq-joint-ok=0.979
+  cond         pos_cm  ang_deg  sip_deg  mesh_cm
+  none          15.38    30.78    34.53    18.79
+  pred_seq      13.92    27.60    31.00    17.13
+  gt_slot       13.80    27.36    30.66    16.96
+  oracle        13.12    25.78    29.13    15.97
+  pred|OK n=47     13.96    27.60
+  pred|BAD n=1     11.92    27.56
+[imuposer] sequences=12 combos=['lw_lp_h', 'lw_rp_h', 'rw_lp_h', 'rw_rp_h']
+pose IMUPoser:   0%|          | 0/12 [00:00<?, ?it/s]pose IMUPoser:   8%|▊         | 1/12 [00:20<03:50, 20.97s/it]pose IMUPoser:  17%|█▋        | 2/12 [02:33<14:27, 86.75s/it]pose IMUPoser:  25%|██▌       | 3/12 [05:38<19:45, 131.72s/it]pose IMUPoser:  33%|███▎      | 4/12 [07:18<15:50, 118.81s/it]pose IMUPoser:  42%|████▏     | 5/12 [08:46<12:33, 107.70s/it]pose IMUPoser:  50%|█████     | 6/12 [10:25<10:30, 105.03s/it]pose IMUPoser:  58%|█████▊    | 7/12 [11:20<07:23, 88.62s/it] pose IMUPoser:  67%|██████▋   | 8/12 [12:50<05:55, 88.83s/it]pose IMUPoser:  75%|███████▌  | 9/12 [15:38<05:41, 113.72s/it]pose IMUPoser:  83%|████████▎ | 10/12 [19:37<05:04, 152.46s/it]pose IMUPoser:  92%|█████████▏| 11/12 [24:56<03:23, 203.42s/it]pose IMUPoser: 100%|██████████| 12/12 [25:49<00:00, 157.50s/it]pose IMUPoser: 100%|██████████| 12/12 [25:49<00:00, 129.09s/it]
+
+======== IMUPoser n_seq=12 ========
+  combo_runs=48  seq-joint-ok=0.833
+  cond         pos_cm  ang_deg  sip_deg  mesh_cm
+  none          11.33    21.92    23.83    13.73
+  pred_seq       7.47    16.50    17.31     9.28
+  gt_slot        6.95    15.27    15.71     8.54
+  oracle         5.46    12.20    12.32     6.80
+  pred|OK n=40      7.52    16.25
+  pred|BAD n=8      7.18    17.77
+
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/metrics_step3.json
+
+=== Step3 Main (positional_cm / angular_deg) ===
+Split                  None         Pred-seq          GT-slot           Oracle
+------------------------------------------------------------------------------
+AMASS           15.38/30.78      13.92/27.60      13.80/27.36      13.12/25.78
+IMUPoser        11.33/21.92       7.47/16.50       6.95/15.27       5.46/12.20

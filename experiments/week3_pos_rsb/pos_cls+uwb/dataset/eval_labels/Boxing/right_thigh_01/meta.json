@@ -1,0 +1,117 @@
+{
+  "action": "Boxing",
+  "phone_pocket": "right_thigh",
+  "repeat": 1,
+  "watch": "left_wrist",
+  "created_at_utc": "2026-09-28T09:20:41.727548+00:00",
+  "devices": [
+    "apple_watch",
+    "iphone"
+  ],
+  "slots": {
+    "apple_watch": "left_wrist",
+    "iphone": "right_thigh"
+  },
+  "model_slots": {
+    "apple_watch": 0,
+    "iphone": 3
+  },
+  "fps": 30.0,
+  "frame_count": 600,
+  "record_start_unix_s": 1790587221.6328049,
+  "record_end_unix_s": 1790587241.6346173,
+  "convention": {
+    "aS": "userAcceleration_g * 9.80665, then Z reflection C=diag(1,1,-1); sensor frame, m/s^2",
+    "RIS": "transpose of rotation_m*, then C @ RIS @ C; aI = RIS @ aS",
+    "inertial_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "R_MI": "rows are model X,Y,Z in I; v_M = R_MI @ v_I; up axis is APPLE_I_UP_RH",
+    "R_SB": "(R_MI @ RIS_Npose).T @ R_MB, RIS_Npose is the mean still pose",
+    "uwb": "uwb_ranging.values.distance_m in meters; native samples plus 30 Hz hold of the latest sample"
+  },
+  "calibration": {
+    "apple_watch": {
+      "slot": "left_wrist",
+      "model_slot": 0,
+      "horizontal_m": 0.47087129950523376,
+      "vertical_m": 0.0331876277923584,
+      "R_MI": [
+        [
+          0.9464547038078308,
+          -0.322836697101593,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.322836697101593,
+          -0.9464547038078308,
+          0.0
+        ]
+      ],
+      "R_SB": [
+        [
+          -0.9833436608314514,
+          0.176011323928833,
+          -0.045335352420806885
+        ],
+        [
+          -0.06859013438224792,
+          -0.12837296724319458,
+          0.9893512725830078
+        ],
+        [
+          0.16831739246845245,
+          0.9759818911552429,
+          0.1383073627948761
+        ]
+      ]
+    },
+    "iphone": {
+      "slot": "right_thigh",
+      "model_slot": 3,
+      "horizontal_m": 0.57216477394104,
+      "vertical_m": 0.039538025856018066,
+      "R_MI": [
+        [
+          0.9962353706359863,
+          -0.08669039607048035,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.08669039607048035,
+          -0.9962353706359863,
+          0.0
+        ]
+      ],
+      "R_SB": [
+        [
+          -0.6600629091262817,
+          0.3396797180175781,
+          -0.670025646686554
+        ],
+        [
+          0.3047129809856415,
+          0.9363221526145935,
+          0.17450061440467834
+        ],
+        [
+          0.6866344213485718,
+          -0.08898421376943588,
+          -0.7215366363525391
+        ]
+      ]
+    }
+  }
+}

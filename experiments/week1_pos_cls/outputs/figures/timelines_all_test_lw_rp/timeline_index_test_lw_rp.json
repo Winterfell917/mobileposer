@@ -1,0 +1,1672 @@
+[
+  {
+    "seq": 0,
+    "pid": "P1",
+    "motion": "startClap",
+    "joint_acc": 0.75,
+    "quality": "mid",
+    "n_windows": 4,
+    "seq_len": 135,
+    "timeline": "timeline_seq000_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 1,
+    "pid": "P1",
+    "motion": "ArmRaises",
+    "joint_acc": 0.4737,
+    "quality": "bad",
+    "n_windows": 57,
+    "seq_len": 930,
+    "timeline": "timeline_seq001_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 2,
+    "pid": "P1",
+    "motion": "HeadMovements",
+    "joint_acc": 0.9512,
+    "quality": "good",
+    "n_windows": 82,
+    "seq_len": 1305,
+    "timeline": "timeline_seq002_good_test_lw_rp.png"
+  },
+  {
+    "seq": 3,
+    "pid": "P1",
+    "motion": "WavingAndClapping",
+    "joint_acc": 0.561,
+    "quality": "mid",
+    "n_windows": 41,
+    "seq_len": 690,
+    "timeline": "timeline_seq003_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 4,
+    "pid": "P1",
+    "motion": "Hopping",
+    "joint_acc": 0.9722,
+    "quality": "good",
+    "n_windows": 36,
+    "seq_len": 615,
+    "timeline": "timeline_seq004_good_test_lw_rp.png"
+  },
+  {
+    "seq": 5,
+    "pid": "P1",
+    "motion": "Jogging",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 41,
+    "seq_len": 690,
+    "timeline": "timeline_seq005_good_test_lw_rp.png"
+  },
+  {
+    "seq": 6,
+    "pid": "P1",
+    "motion": "JumpingJacks",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 21,
+    "seq_len": 390,
+    "timeline": "timeline_seq006_good_test_lw_rp.png"
+  },
+  {
+    "seq": 7,
+    "pid": "P1",
+    "motion": "Sitting",
+    "joint_acc": 0.5833,
+    "quality": "mid",
+    "n_windows": 36,
+    "seq_len": 615,
+    "timeline": "timeline_seq007_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 8,
+    "pid": "P1",
+    "motion": "ArmSwing",
+    "joint_acc": 0.6438,
+    "quality": "mid",
+    "n_windows": 73,
+    "seq_len": 1170,
+    "timeline": "timeline_seq008_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 9,
+    "pid": "P1",
+    "motion": "Lower Body",
+    "joint_acc": 0.7664,
+    "quality": "mid",
+    "n_windows": 107,
+    "seq_len": 1680,
+    "timeline": "timeline_seq009_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 10,
+    "pid": "P1",
+    "motion": "Walking",
+    "joint_acc": 0.9658,
+    "quality": "good",
+    "n_windows": 146,
+    "seq_len": 2265,
+    "timeline": "timeline_seq010_good_test_lw_rp.png"
+  },
+  {
+    "seq": 11,
+    "pid": "P1",
+    "motion": "TennisSwings",
+    "joint_acc": 0.0526,
+    "quality": "bad",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq011_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 12,
+    "pid": "P1",
+    "motion": "Boxing",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 25,
+    "seq_len": 450,
+    "timeline": "timeline_seq012_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 13,
+    "pid": "P1",
+    "motion": "Kicking",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 12,
+    "seq_len": 255,
+    "timeline": "timeline_seq013_good_test_lw_rp.png"
+  },
+  {
+    "seq": 14,
+    "pid": "P1",
+    "motion": "Pushups",
+    "joint_acc": 0.5238,
+    "quality": "mid",
+    "n_windows": 21,
+    "seq_len": 390,
+    "timeline": "timeline_seq014_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 15,
+    "pid": "P1",
+    "motion": "Basketball",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq015_good_test_lw_rp.png"
+  },
+  {
+    "seq": 16,
+    "pid": "P10",
+    "motion": "startclapping",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 5,
+    "seq_len": 150,
+    "timeline": "timeline_seq016_good_test_lw_rp.png"
+  },
+  {
+    "seq": 17,
+    "pid": "P10",
+    "motion": "ArmRaises",
+    "joint_acc": 0.5918,
+    "quality": "mid",
+    "n_windows": 49,
+    "seq_len": 810,
+    "timeline": "timeline_seq017_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 18,
+    "pid": "P10",
+    "motion": "Basketball",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 15,
+    "seq_len": 300,
+    "timeline": "timeline_seq018_good_test_lw_rp.png"
+  },
+  {
+    "seq": 19,
+    "pid": "P10",
+    "motion": "HeadMovements",
+    "joint_acc": 0.5854,
+    "quality": "mid",
+    "n_windows": 41,
+    "seq_len": 690,
+    "timeline": "timeline_seq019_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 20,
+    "pid": "P10",
+    "motion": "Waving",
+    "joint_acc": 0.1667,
+    "quality": "bad",
+    "n_windows": 24,
+    "seq_len": 435,
+    "timeline": "timeline_seq020_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 21,
+    "pid": "P10",
+    "motion": "ClappingFull",
+    "joint_acc": 0.875,
+    "quality": "mid",
+    "n_windows": 8,
+    "seq_len": 195,
+    "timeline": "timeline_seq021_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 22,
+    "pid": "P10",
+    "motion": "Hopping",
+    "joint_acc": 0.75,
+    "quality": "mid",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq022_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 23,
+    "pid": "P10",
+    "motion": "Jogging",
+    "joint_acc": 0.8367,
+    "quality": "mid",
+    "n_windows": 49,
+    "seq_len": 810,
+    "timeline": "timeline_seq023_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 24,
+    "pid": "P10",
+    "motion": "sitting",
+    "joint_acc": 0.5833,
+    "quality": "mid",
+    "n_windows": 24,
+    "seq_len": 435,
+    "timeline": "timeline_seq024_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 25,
+    "pid": "P10",
+    "motion": "JumpingJacks",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 21,
+    "seq_len": 390,
+    "timeline": "timeline_seq025_good_test_lw_rp.png"
+  },
+  {
+    "seq": 26,
+    "pid": "P10",
+    "motion": "ArmSwings",
+    "joint_acc": 0.8929,
+    "quality": "mid",
+    "n_windows": 28,
+    "seq_len": 495,
+    "timeline": "timeline_seq026_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 27,
+    "pid": "P10",
+    "motion": "ArmCrossing",
+    "joint_acc": 0.95,
+    "quality": "good",
+    "n_windows": 20,
+    "seq_len": 375,
+    "timeline": "timeline_seq027_good_test_lw_rp.png"
+  },
+  {
+    "seq": 28,
+    "pid": "P10",
+    "motion": "LowerBody",
+    "joint_acc": 0.7059,
+    "quality": "mid",
+    "n_windows": 68,
+    "seq_len": 1095,
+    "timeline": "timeline_seq028_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 29,
+    "pid": "P10",
+    "motion": "Walking",
+    "joint_acc": 0.8497,
+    "quality": "mid",
+    "n_windows": 153,
+    "seq_len": 2370,
+    "timeline": "timeline_seq029_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 30,
+    "pid": "P10",
+    "motion": "TennsiSwings",
+    "joint_acc": 0.8333,
+    "quality": "mid",
+    "n_windows": 24,
+    "seq_len": 435,
+    "timeline": "timeline_seq030_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 31,
+    "pid": "P10",
+    "motion": "Boxing",
+    "joint_acc": 0.9474,
+    "quality": "good",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq031_good_test_lw_rp.png"
+  },
+  {
+    "seq": 32,
+    "pid": "P10",
+    "motion": "Kicking",
+    "joint_acc": 0.9444,
+    "quality": "good",
+    "n_windows": 18,
+    "seq_len": 345,
+    "timeline": "timeline_seq032_good_test_lw_rp.png"
+  },
+  {
+    "seq": 33,
+    "pid": "P10",
+    "motion": "Pushups",
+    "joint_acc": 0.4706,
+    "quality": "bad",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq033_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 34,
+    "pid": "P2",
+    "motion": "startClapping",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 4,
+    "seq_len": 135,
+    "timeline": "timeline_seq034_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 35,
+    "pid": "P2",
+    "motion": "ArmRaises",
+    "joint_acc": 0.8085,
+    "quality": "mid",
+    "n_windows": 47,
+    "seq_len": 780,
+    "timeline": "timeline_seq035_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 36,
+    "pid": "P2",
+    "motion": "HeadMovements",
+    "joint_acc": 0.52,
+    "quality": "mid",
+    "n_windows": 50,
+    "seq_len": 825,
+    "timeline": "timeline_seq036_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 37,
+    "pid": "P2",
+    "motion": "Waving",
+    "joint_acc": 0.5455,
+    "quality": "mid",
+    "n_windows": 22,
+    "seq_len": 405,
+    "timeline": "timeline_seq037_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 38,
+    "pid": "P2",
+    "motion": "ClappingFull",
+    "joint_acc": 0.2222,
+    "quality": "bad",
+    "n_windows": 9,
+    "seq_len": 210,
+    "timeline": "timeline_seq038_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 39,
+    "pid": "P2",
+    "motion": "Hopping",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 12,
+    "seq_len": 255,
+    "timeline": "timeline_seq039_good_test_lw_rp.png"
+  },
+  {
+    "seq": 40,
+    "pid": "P2",
+    "motion": "Jogging",
+    "joint_acc": 0.5217,
+    "quality": "mid",
+    "n_windows": 46,
+    "seq_len": 765,
+    "timeline": "timeline_seq040_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 41,
+    "pid": "P2",
+    "motion": "Sitting",
+    "joint_acc": 0.6667,
+    "quality": "mid",
+    "n_windows": 27,
+    "seq_len": 480,
+    "timeline": "timeline_seq041_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 42,
+    "pid": "P2",
+    "motion": "JumpingJacks",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq042_good_test_lw_rp.png"
+  },
+  {
+    "seq": 43,
+    "pid": "P2",
+    "motion": "ArmSwings",
+    "joint_acc": 0.6667,
+    "quality": "mid",
+    "n_windows": 27,
+    "seq_len": 480,
+    "timeline": "timeline_seq043_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 44,
+    "pid": "P2",
+    "motion": "ArmsCrossing",
+    "joint_acc": 0.8,
+    "quality": "mid",
+    "n_windows": 20,
+    "seq_len": 375,
+    "timeline": "timeline_seq044_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 45,
+    "pid": "P2",
+    "motion": "LowerBody",
+    "joint_acc": 0.4776,
+    "quality": "bad",
+    "n_windows": 67,
+    "seq_len": 1080,
+    "timeline": "timeline_seq045_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 46,
+    "pid": "P2",
+    "motion": "Walking",
+    "joint_acc": 0.8207,
+    "quality": "mid",
+    "n_windows": 145,
+    "seq_len": 2250,
+    "timeline": "timeline_seq046_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 47,
+    "pid": "P2",
+    "motion": "TennisSwings",
+    "joint_acc": 0.6667,
+    "quality": "mid",
+    "n_windows": 21,
+    "seq_len": 390,
+    "timeline": "timeline_seq047_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 48,
+    "pid": "P2",
+    "motion": "Boxing",
+    "joint_acc": 0.1818,
+    "quality": "bad",
+    "n_windows": 11,
+    "seq_len": 240,
+    "timeline": "timeline_seq048_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 49,
+    "pid": "P2",
+    "motion": "Kicking",
+    "joint_acc": 0.7368,
+    "quality": "mid",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq049_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 50,
+    "pid": "P2",
+    "motion": "BasketBall",
+    "joint_acc": 0.9412,
+    "quality": "good",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq050_good_test_lw_rp.png"
+  },
+  {
+    "seq": 51,
+    "pid": "P3",
+    "motion": "startclapping",
+    "joint_acc": 0.25,
+    "quality": "bad",
+    "n_windows": 4,
+    "seq_len": 135,
+    "timeline": "timeline_seq051_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 52,
+    "pid": "P3",
+    "motion": "ArmRaises",
+    "joint_acc": 0.2558,
+    "quality": "bad",
+    "n_windows": 43,
+    "seq_len": 720,
+    "timeline": "timeline_seq052_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 53,
+    "pid": "P3",
+    "motion": "ClappingFull",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 14,
+    "seq_len": 285,
+    "timeline": "timeline_seq053_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 54,
+    "pid": "P3",
+    "motion": "Hopping",
+    "joint_acc": 0.7895,
+    "quality": "mid",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq054_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 55,
+    "pid": "P3",
+    "motion": "Jogging",
+    "joint_acc": 0.65,
+    "quality": "mid",
+    "n_windows": 40,
+    "seq_len": 675,
+    "timeline": "timeline_seq055_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 56,
+    "pid": "P3",
+    "motion": "Sitting",
+    "joint_acc": 0.625,
+    "quality": "mid",
+    "n_windows": 24,
+    "seq_len": 435,
+    "timeline": "timeline_seq056_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 57,
+    "pid": "P3",
+    "motion": "JumpingJacks",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq057_good_test_lw_rp.png"
+  },
+  {
+    "seq": 58,
+    "pid": "P3",
+    "motion": "ArmSwings",
+    "joint_acc": 0.3043,
+    "quality": "bad",
+    "n_windows": 23,
+    "seq_len": 420,
+    "timeline": "timeline_seq058_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 59,
+    "pid": "P3",
+    "motion": "ArmCrossing",
+    "joint_acc": 0.2941,
+    "quality": "bad",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq059_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 60,
+    "pid": "P3",
+    "motion": "LowerBody",
+    "joint_acc": 0.8889,
+    "quality": "mid",
+    "n_windows": 81,
+    "seq_len": 1290,
+    "timeline": "timeline_seq060_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 61,
+    "pid": "P3",
+    "motion": "Walking",
+    "joint_acc": 0.9085,
+    "quality": "good",
+    "n_windows": 153,
+    "seq_len": 2370,
+    "timeline": "timeline_seq061_good_test_lw_rp.png"
+  },
+  {
+    "seq": 62,
+    "pid": "P3",
+    "motion": "TennisSwings",
+    "joint_acc": 0.8824,
+    "quality": "mid",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq062_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 63,
+    "pid": "P3",
+    "motion": "Basketball",
+    "joint_acc": 0.8125,
+    "quality": "mid",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq063_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 64,
+    "pid": "P3",
+    "motion": "HeadMovements",
+    "joint_acc": 0.6364,
+    "quality": "mid",
+    "n_windows": 44,
+    "seq_len": 735,
+    "timeline": "timeline_seq064_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 65,
+    "pid": "P3",
+    "motion": "Waving",
+    "joint_acc": 0.6842,
+    "quality": "mid",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq065_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 66,
+    "pid": "P4",
+    "motion": "startclapping",
+    "joint_acc": 0.1667,
+    "quality": "bad",
+    "n_windows": 6,
+    "seq_len": 165,
+    "timeline": "timeline_seq066_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 67,
+    "pid": "P4",
+    "motion": "ArmRaises",
+    "joint_acc": 0.2549,
+    "quality": "bad",
+    "n_windows": 51,
+    "seq_len": 840,
+    "timeline": "timeline_seq067_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 68,
+    "pid": "P4",
+    "motion": "ClappingFull",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 12,
+    "seq_len": 255,
+    "timeline": "timeline_seq068_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 69,
+    "pid": "P4",
+    "motion": "Jogging",
+    "joint_acc": 0.2157,
+    "quality": "bad",
+    "n_windows": 51,
+    "seq_len": 840,
+    "timeline": "timeline_seq069_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 70,
+    "pid": "P4",
+    "motion": "sitting",
+    "joint_acc": 0.4348,
+    "quality": "bad",
+    "n_windows": 23,
+    "seq_len": 420,
+    "timeline": "timeline_seq070_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 71,
+    "pid": "P4",
+    "motion": "JumpingJacks",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq071_good_test_lw_rp.png"
+  },
+  {
+    "seq": 72,
+    "pid": "P4",
+    "motion": "ArmSwings",
+    "joint_acc": 0.24,
+    "quality": "bad",
+    "n_windows": 25,
+    "seq_len": 450,
+    "timeline": "timeline_seq072_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 73,
+    "pid": "P4",
+    "motion": "Armcrossing",
+    "joint_acc": 0.2593,
+    "quality": "bad",
+    "n_windows": 27,
+    "seq_len": 480,
+    "timeline": "timeline_seq073_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 74,
+    "pid": "P4",
+    "motion": "Walking",
+    "joint_acc": 0.9618,
+    "quality": "good",
+    "n_windows": 157,
+    "seq_len": 2430,
+    "timeline": "timeline_seq074_good_test_lw_rp.png"
+  },
+  {
+    "seq": 75,
+    "pid": "P4",
+    "motion": "TennisSwings",
+    "joint_acc": 0.4839,
+    "quality": "bad",
+    "n_windows": 31,
+    "seq_len": 540,
+    "timeline": "timeline_seq075_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 76,
+    "pid": "P4",
+    "motion": "Boxing",
+    "joint_acc": 0.5556,
+    "quality": "mid",
+    "n_windows": 18,
+    "seq_len": 345,
+    "timeline": "timeline_seq076_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 77,
+    "pid": "P4",
+    "motion": "Basketball",
+    "joint_acc": 0.3125,
+    "quality": "bad",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq077_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 78,
+    "pid": "P4",
+    "motion": "HeadMovements",
+    "joint_acc": 0.3214,
+    "quality": "bad",
+    "n_windows": 56,
+    "seq_len": 915,
+    "timeline": "timeline_seq078_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 79,
+    "pid": "P4",
+    "motion": "Waving",
+    "joint_acc": 0.2381,
+    "quality": "bad",
+    "n_windows": 21,
+    "seq_len": 390,
+    "timeline": "timeline_seq079_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 80,
+    "pid": "P5",
+    "motion": "startclapping",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 3,
+    "seq_len": 120,
+    "timeline": "timeline_seq080_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 81,
+    "pid": "P5",
+    "motion": "ArmRaises",
+    "joint_acc": 0.7955,
+    "quality": "mid",
+    "n_windows": 44,
+    "seq_len": 735,
+    "timeline": "timeline_seq081_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 82,
+    "pid": "P5",
+    "motion": "Basketball",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq082_good_test_lw_rp.png"
+  },
+  {
+    "seq": 83,
+    "pid": "P5",
+    "motion": "HeadMovements",
+    "joint_acc": 0.7091,
+    "quality": "mid",
+    "n_windows": 55,
+    "seq_len": 900,
+    "timeline": "timeline_seq083_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 84,
+    "pid": "P5",
+    "motion": "Waving",
+    "joint_acc": 0.5,
+    "quality": "mid",
+    "n_windows": 18,
+    "seq_len": 345,
+    "timeline": "timeline_seq084_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 85,
+    "pid": "P5",
+    "motion": "ClappingFull",
+    "joint_acc": 0.4286,
+    "quality": "bad",
+    "n_windows": 7,
+    "seq_len": 180,
+    "timeline": "timeline_seq085_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 86,
+    "pid": "P5",
+    "motion": "Jogging",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 36,
+    "seq_len": 615,
+    "timeline": "timeline_seq086_good_test_lw_rp.png"
+  },
+  {
+    "seq": 87,
+    "pid": "P5",
+    "motion": "Hopping",
+    "joint_acc": 0.6842,
+    "quality": "mid",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq087_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 88,
+    "pid": "P5",
+    "motion": "JumpingJacks",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 20,
+    "seq_len": 375,
+    "timeline": "timeline_seq088_good_test_lw_rp.png"
+  },
+  {
+    "seq": 89,
+    "pid": "P5",
+    "motion": "Sitting",
+    "joint_acc": 0.4615,
+    "quality": "bad",
+    "n_windows": 26,
+    "seq_len": 465,
+    "timeline": "timeline_seq089_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 90,
+    "pid": "P5",
+    "motion": "ArmSwings",
+    "joint_acc": 0.4348,
+    "quality": "bad",
+    "n_windows": 23,
+    "seq_len": 420,
+    "timeline": "timeline_seq090_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 91,
+    "pid": "P5",
+    "motion": "ArmCrossing",
+    "joint_acc": 0.6667,
+    "quality": "mid",
+    "n_windows": 18,
+    "seq_len": 345,
+    "timeline": "timeline_seq091_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 92,
+    "pid": "P5",
+    "motion": "LowerBody",
+    "joint_acc": 0.75,
+    "quality": "mid",
+    "n_windows": 68,
+    "seq_len": 1095,
+    "timeline": "timeline_seq092_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 93,
+    "pid": "P5",
+    "motion": "Walking",
+    "joint_acc": 0.972,
+    "quality": "good",
+    "n_windows": 143,
+    "seq_len": 2220,
+    "timeline": "timeline_seq093_good_test_lw_rp.png"
+  },
+  {
+    "seq": 94,
+    "pid": "P5",
+    "motion": "TennisSwings",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq094_good_test_lw_rp.png"
+  },
+  {
+    "seq": 95,
+    "pid": "P5",
+    "motion": "Boxing",
+    "joint_acc": 0.1667,
+    "quality": "bad",
+    "n_windows": 18,
+    "seq_len": 345,
+    "timeline": "timeline_seq095_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 96,
+    "pid": "P5",
+    "motion": "Kicking",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 15,
+    "seq_len": 300,
+    "timeline": "timeline_seq096_good_test_lw_rp.png"
+  },
+  {
+    "seq": 97,
+    "pid": "P5",
+    "motion": "Pushups001",
+    "joint_acc": 0.8,
+    "quality": "mid",
+    "n_windows": 20,
+    "seq_len": 375,
+    "timeline": "timeline_seq097_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 98,
+    "pid": "P6",
+    "motion": "startclapping",
+    "joint_acc": 0.875,
+    "quality": "mid",
+    "n_windows": 8,
+    "seq_len": 195,
+    "timeline": "timeline_seq098_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 99,
+    "pid": "P6",
+    "motion": "ArmRaises",
+    "joint_acc": 0.8462,
+    "quality": "mid",
+    "n_windows": 65,
+    "seq_len": 1050,
+    "timeline": "timeline_seq099_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 100,
+    "pid": "P6",
+    "motion": "HeadMovements",
+    "joint_acc": 0.9583,
+    "quality": "good",
+    "n_windows": 72,
+    "seq_len": 1155,
+    "timeline": "timeline_seq100_good_test_lw_rp.png"
+  },
+  {
+    "seq": 101,
+    "pid": "P6",
+    "motion": "Waving",
+    "joint_acc": 0.8148,
+    "quality": "mid",
+    "n_windows": 27,
+    "seq_len": 480,
+    "timeline": "timeline_seq101_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 102,
+    "pid": "P6",
+    "motion": "ClappingFull",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 8,
+    "seq_len": 195,
+    "timeline": "timeline_seq102_good_test_lw_rp.png"
+  },
+  {
+    "seq": 103,
+    "pid": "P6",
+    "motion": "Hopping",
+    "joint_acc": 0.6667,
+    "quality": "mid",
+    "n_windows": 24,
+    "seq_len": 435,
+    "timeline": "timeline_seq103_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 104,
+    "pid": "P6",
+    "motion": "Jogging",
+    "joint_acc": 0.9487,
+    "quality": "good",
+    "n_windows": 39,
+    "seq_len": 660,
+    "timeline": "timeline_seq104_good_test_lw_rp.png"
+  },
+  {
+    "seq": 105,
+    "pid": "P6",
+    "motion": "sitting",
+    "joint_acc": 0.5714,
+    "quality": "mid",
+    "n_windows": 21,
+    "seq_len": 390,
+    "timeline": "timeline_seq105_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 106,
+    "pid": "P6",
+    "motion": "jumpingJacks",
+    "joint_acc": 0.6667,
+    "quality": "mid",
+    "n_windows": 18,
+    "seq_len": 345,
+    "timeline": "timeline_seq106_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 107,
+    "pid": "P6",
+    "motion": "ArmSwings",
+    "joint_acc": 0.6333,
+    "quality": "mid",
+    "n_windows": 30,
+    "seq_len": 525,
+    "timeline": "timeline_seq107_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 108,
+    "pid": "P6",
+    "motion": "Armcrossing",
+    "joint_acc": 0.9394,
+    "quality": "good",
+    "n_windows": 33,
+    "seq_len": 570,
+    "timeline": "timeline_seq108_good_test_lw_rp.png"
+  },
+  {
+    "seq": 109,
+    "pid": "P6",
+    "motion": "LowerBody",
+    "joint_acc": 0.7821,
+    "quality": "mid",
+    "n_windows": 78,
+    "seq_len": 1245,
+    "timeline": "timeline_seq109_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 110,
+    "pid": "P6",
+    "motion": "Walking",
+    "joint_acc": 0.993,
+    "quality": "good",
+    "n_windows": 143,
+    "seq_len": 2220,
+    "timeline": "timeline_seq110_good_test_lw_rp.png"
+  },
+  {
+    "seq": 111,
+    "pid": "P6",
+    "motion": "TennisSwings",
+    "joint_acc": 0.2273,
+    "quality": "bad",
+    "n_windows": 22,
+    "seq_len": 405,
+    "timeline": "timeline_seq111_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 112,
+    "pid": "P6",
+    "motion": "Basketball",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 26,
+    "seq_len": 465,
+    "timeline": "timeline_seq112_good_test_lw_rp.png"
+  },
+  {
+    "seq": 113,
+    "pid": "P6",
+    "motion": "Boxing",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 18,
+    "seq_len": 345,
+    "timeline": "timeline_seq113_good_test_lw_rp.png"
+  },
+  {
+    "seq": 114,
+    "pid": "P6",
+    "motion": "Pushups",
+    "joint_acc": 0.6,
+    "quality": "mid",
+    "n_windows": 25,
+    "seq_len": 450,
+    "timeline": "timeline_seq114_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 115,
+    "pid": "P7",
+    "motion": "startclapping",
+    "joint_acc": 0.2,
+    "quality": "bad",
+    "n_windows": 5,
+    "seq_len": 150,
+    "timeline": "timeline_seq115_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 116,
+    "pid": "P7",
+    "motion": "ArmRaisesRedo",
+    "joint_acc": 0.8727,
+    "quality": "mid",
+    "n_windows": 55,
+    "seq_len": 900,
+    "timeline": "timeline_seq116_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 117,
+    "pid": "P7",
+    "motion": "Basketball",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 25,
+    "seq_len": 450,
+    "timeline": "timeline_seq117_good_test_lw_rp.png"
+  },
+  {
+    "seq": 118,
+    "pid": "P7",
+    "motion": "HeadMovements",
+    "joint_acc": 0.9565,
+    "quality": "good",
+    "n_windows": 46,
+    "seq_len": 765,
+    "timeline": "timeline_seq118_good_test_lw_rp.png"
+  },
+  {
+    "seq": 119,
+    "pid": "P7",
+    "motion": "Waving",
+    "joint_acc": 0.7188,
+    "quality": "mid",
+    "n_windows": 32,
+    "seq_len": 555,
+    "timeline": "timeline_seq119_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 120,
+    "pid": "P7",
+    "motion": "ClappingFull",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 10,
+    "seq_len": 225,
+    "timeline": "timeline_seq120_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 121,
+    "pid": "P7",
+    "motion": "Jogging",
+    "joint_acc": 0.7895,
+    "quality": "mid",
+    "n_windows": 38,
+    "seq_len": 645,
+    "timeline": "timeline_seq121_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 122,
+    "pid": "P7",
+    "motion": "Hopping",
+    "joint_acc": 0.5,
+    "quality": "mid",
+    "n_windows": 22,
+    "seq_len": 405,
+    "timeline": "timeline_seq122_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 123,
+    "pid": "P7",
+    "motion": "Sitting",
+    "joint_acc": 0.2857,
+    "quality": "bad",
+    "n_windows": 28,
+    "seq_len": 495,
+    "timeline": "timeline_seq123_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 124,
+    "pid": "P7",
+    "motion": "JumpingJacks",
+    "joint_acc": 0.9474,
+    "quality": "good",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq124_good_test_lw_rp.png"
+  },
+  {
+    "seq": 125,
+    "pid": "P7",
+    "motion": "ArmSwings",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 28,
+    "seq_len": 495,
+    "timeline": "timeline_seq125_good_test_lw_rp.png"
+  },
+  {
+    "seq": 126,
+    "pid": "P7",
+    "motion": "ArmCrossing",
+    "joint_acc": 0.4783,
+    "quality": "bad",
+    "n_windows": 23,
+    "seq_len": 420,
+    "timeline": "timeline_seq126_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 127,
+    "pid": "P7",
+    "motion": "LowerBody",
+    "joint_acc": 0.7258,
+    "quality": "mid",
+    "n_windows": 62,
+    "seq_len": 1005,
+    "timeline": "timeline_seq127_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 128,
+    "pid": "P7",
+    "motion": "Walking",
+    "joint_acc": 0.8855,
+    "quality": "mid",
+    "n_windows": 166,
+    "seq_len": 2565,
+    "timeline": "timeline_seq128_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 129,
+    "pid": "P7",
+    "motion": "TennisSwings",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 25,
+    "seq_len": 450,
+    "timeline": "timeline_seq129_good_test_lw_rp.png"
+  },
+  {
+    "seq": 130,
+    "pid": "P7",
+    "motion": "Boxing",
+    "joint_acc": 0.0588,
+    "quality": "bad",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq130_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 131,
+    "pid": "P7",
+    "motion": "Kicking",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq131_good_test_lw_rp.png"
+  },
+  {
+    "seq": 132,
+    "pid": "P7",
+    "motion": "Pushups",
+    "joint_acc": 0.2105,
+    "quality": "bad",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq132_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 133,
+    "pid": "P8",
+    "motion": "startclapping",
+    "joint_acc": 0.5,
+    "quality": "mid",
+    "n_windows": 6,
+    "seq_len": 165,
+    "timeline": "timeline_seq133_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 134,
+    "pid": "P8",
+    "motion": "ArmRaises",
+    "joint_acc": 0.5283,
+    "quality": "mid",
+    "n_windows": 53,
+    "seq_len": 870,
+    "timeline": "timeline_seq134_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 135,
+    "pid": "P8",
+    "motion": "Basketball",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq135_good_test_lw_rp.png"
+  },
+  {
+    "seq": 136,
+    "pid": "P8",
+    "motion": "HeadMovements",
+    "joint_acc": 0.6364,
+    "quality": "mid",
+    "n_windows": 66,
+    "seq_len": 1065,
+    "timeline": "timeline_seq136_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 137,
+    "pid": "P8",
+    "motion": "Waving",
+    "joint_acc": 0.1667,
+    "quality": "bad",
+    "n_windows": 24,
+    "seq_len": 435,
+    "timeline": "timeline_seq137_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 138,
+    "pid": "P8",
+    "motion": "ClappingFull",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 9,
+    "seq_len": 210,
+    "timeline": "timeline_seq138_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 139,
+    "pid": "P8",
+    "motion": "Hopping",
+    "joint_acc": 0.9375,
+    "quality": "good",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq139_good_test_lw_rp.png"
+  },
+  {
+    "seq": 140,
+    "pid": "P8",
+    "motion": "Jogging",
+    "joint_acc": 0.8636,
+    "quality": "mid",
+    "n_windows": 22,
+    "seq_len": 405,
+    "timeline": "timeline_seq140_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 141,
+    "pid": "P8",
+    "motion": "sitting",
+    "joint_acc": 0.75,
+    "quality": "mid",
+    "n_windows": 28,
+    "seq_len": 495,
+    "timeline": "timeline_seq141_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 142,
+    "pid": "P8",
+    "motion": "JumpingJacks",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq142_good_test_lw_rp.png"
+  },
+  {
+    "seq": 143,
+    "pid": "P8",
+    "motion": "ArmSwings",
+    "joint_acc": 0.2333,
+    "quality": "bad",
+    "n_windows": 30,
+    "seq_len": 525,
+    "timeline": "timeline_seq143_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 144,
+    "pid": "P8",
+    "motion": "ArmCrossing",
+    "joint_acc": 0.6471,
+    "quality": "mid",
+    "n_windows": 17,
+    "seq_len": 330,
+    "timeline": "timeline_seq144_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 145,
+    "pid": "P8",
+    "motion": "LowerBody",
+    "joint_acc": 0.6447,
+    "quality": "mid",
+    "n_windows": 76,
+    "seq_len": 1215,
+    "timeline": "timeline_seq145_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 146,
+    "pid": "P8",
+    "motion": "Walking",
+    "joint_acc": 0.9877,
+    "quality": "good",
+    "n_windows": 162,
+    "seq_len": 2505,
+    "timeline": "timeline_seq146_good_test_lw_rp.png"
+  },
+  {
+    "seq": 147,
+    "pid": "P8",
+    "motion": "TennisSwings",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 23,
+    "seq_len": 420,
+    "timeline": "timeline_seq147_good_test_lw_rp.png"
+  },
+  {
+    "seq": 148,
+    "pid": "P8",
+    "motion": "Boxing",
+    "joint_acc": 0.2308,
+    "quality": "bad",
+    "n_windows": 13,
+    "seq_len": 270,
+    "timeline": "timeline_seq148_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 149,
+    "pid": "P8",
+    "motion": "Kicking",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq149_good_test_lw_rp.png"
+  },
+  {
+    "seq": 150,
+    "pid": "P8",
+    "motion": "Pushups",
+    "joint_acc": 0.4375,
+    "quality": "bad",
+    "n_windows": 16,
+    "seq_len": 315,
+    "timeline": "timeline_seq150_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 151,
+    "pid": "P9",
+    "motion": "startclapping",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 5,
+    "seq_len": 150,
+    "timeline": "timeline_seq151_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 152,
+    "pid": "P9",
+    "motion": "ArmRaises",
+    "joint_acc": 0.2059,
+    "quality": "bad",
+    "n_windows": 34,
+    "seq_len": 585,
+    "timeline": "timeline_seq152_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 153,
+    "pid": "P9",
+    "motion": "HeadMovements",
+    "joint_acc": 0.3404,
+    "quality": "bad",
+    "n_windows": 47,
+    "seq_len": 780,
+    "timeline": "timeline_seq153_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 154,
+    "pid": "P9",
+    "motion": "Waving",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 22,
+    "seq_len": 405,
+    "timeline": "timeline_seq154_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 155,
+    "pid": "P9",
+    "motion": "ClappingFull",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 15,
+    "seq_len": 300,
+    "timeline": "timeline_seq155_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 156,
+    "pid": "P9",
+    "motion": "Joogging",
+    "joint_acc": 0.9531,
+    "quality": "good",
+    "n_windows": 64,
+    "seq_len": 1035,
+    "timeline": "timeline_seq156_good_test_lw_rp.png"
+  },
+  {
+    "seq": 157,
+    "pid": "P9",
+    "motion": "Sitting",
+    "joint_acc": 0.5,
+    "quality": "mid",
+    "n_windows": 28,
+    "seq_len": 495,
+    "timeline": "timeline_seq157_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 158,
+    "pid": "P9",
+    "motion": "JumpingJacks",
+    "joint_acc": 0.913,
+    "quality": "good",
+    "n_windows": 23,
+    "seq_len": 420,
+    "timeline": "timeline_seq158_good_test_lw_rp.png"
+  },
+  {
+    "seq": 159,
+    "pid": "P9",
+    "motion": "ArmSwings",
+    "joint_acc": 0.6818,
+    "quality": "mid",
+    "n_windows": 22,
+    "seq_len": 405,
+    "timeline": "timeline_seq159_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 160,
+    "pid": "P9",
+    "motion": "ArmCrossing",
+    "joint_acc": 0.619,
+    "quality": "mid",
+    "n_windows": 21,
+    "seq_len": 390,
+    "timeline": "timeline_seq160_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 161,
+    "pid": "P9",
+    "motion": "LowerBody",
+    "joint_acc": 0.3881,
+    "quality": "bad",
+    "n_windows": 67,
+    "seq_len": 1080,
+    "timeline": "timeline_seq161_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 162,
+    "pid": "P9",
+    "motion": "Walking",
+    "joint_acc": 0.8415,
+    "quality": "mid",
+    "n_windows": 164,
+    "seq_len": 2535,
+    "timeline": "timeline_seq162_mid_test_lw_rp.png"
+  },
+  {
+    "seq": 163,
+    "pid": "P9",
+    "motion": "TennisSwings",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 25,
+    "seq_len": 450,
+    "timeline": "timeline_seq163_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 164,
+    "pid": "P9",
+    "motion": "Punching",
+    "joint_acc": 0.0,
+    "quality": "bad",
+    "n_windows": 19,
+    "seq_len": 360,
+    "timeline": "timeline_seq164_bad_test_lw_rp.png"
+  },
+  {
+    "seq": 165,
+    "pid": "P9",
+    "motion": "Kicking",
+    "joint_acc": 1.0,
+    "quality": "good",
+    "n_windows": 13,
+    "seq_len": 270,
+    "timeline": "timeline_seq165_good_test_lw_rp.png"
+  },
+  {
+    "seq": 166,
+    "pid": "P9",
+    "motion": "Basketball",
+    "joint_acc": 0.7727,
+    "quality": "mid",
+    "n_windows": 22,
+    "seq_len": 405,
+    "timeline": "timeline_seq166_mid_test_lw_rp.png"
+  }
+]

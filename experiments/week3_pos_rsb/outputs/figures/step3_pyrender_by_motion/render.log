@@ -1,0 +1,465 @@
+/home/caolindong/miniconda3/envs/mobileposer/lib/python3.10/site-packages/lightning_utilities/core/imports.py:14: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+protocol Haar-uniform SO(3) via unit quaternion (q~N(0,I) on R^4, L2-normalize). Not Euler, not Uniform[0,180] axis-angle. Geodesic-to-I mean ~127°.  Pred-pack for pred_seq  root_align=True  slot_markers=True  combo=lw_rp  out=/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion
+FK + pose net  seq=0 T=146  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq000_lw_rp_side.png
+encoding 146 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq000_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 146/146
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq000_lw_rp_side.mp4
+FK + pose net  seq=1 T=940  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq001_lw_rp_side.png
+encoding 940 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq001_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 700
+  encoded 750
+  encoded 800
+  encoded 850
+  encoded 900
+  encoded 940/940
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq001_lw_rp_side.mp4
+FK + pose net  seq=2 T=1313  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq002_lw_rp_side.png
+encoding 1313 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq002_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 700
+  encoded 750
+  encoded 800
+  encoded 850
+  encoded 900
+  encoded 950
+  encoded 1000
+  encoded 1050
+  encoded 1100
+  encoded 1150
+  encoded 1200
+  encoded 1250
+  encoded 1300
+  encoded 1313/1313
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq002_lw_rp_side.mp4
+FK + pose net  seq=3 T=693  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq003_lw_rp_side.png
+encoding 693 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq003_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 693/693
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq003_lw_rp_side.mp4
+FK + pose net  seq=4 T=615  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq004_lw_rp_side.png
+encoding 615 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq004_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 615/615
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq004_lw_rp_side.mp4
+FK + pose net  seq=5 T=703  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq005_lw_rp_side.png
+encoding 703 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq005_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 700
+  encoded 703/703
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq005_lw_rp_side.mp4
+FK + pose net  seq=6 T=391  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq006_lw_rp_side.png
+encoding 391 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq006_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 391/391
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq006_lw_rp_side.mp4
+FK + pose net  seq=7 T=629  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq007_lw_rp_side.png
+encoding 629 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq007_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 629/629
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq007_lw_rp_side.mp4
+FK + pose net  seq=8 T=1178  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq008_lw_rp_side.png
+encoding 1178 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq008_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 700
+  encoded 750
+  encoded 800
+  encoded 850
+  encoded 900
+  encoded 950
+  encoded 1000
+  encoded 1050
+  encoded 1100
+  encoded 1150
+  encoded 1178/1178
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq008_lw_rp_side.mp4
+FK + pose net  seq=9 T=1681  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq009_lw_rp_side.png
+encoding 1681 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq009_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 700
+  encoded 750
+  encoded 800
+  encoded 850
+  encoded 900
+  encoded 950
+  encoded 1000
+  encoded 1050
+  encoded 1100
+  encoded 1150
+  encoded 1200
+  encoded 1250
+  encoded 1300
+  encoded 1350
+  encoded 1400
+  encoded 1450
+  encoded 1500
+  encoded 1550
+  encoded 1600
+  encoded 1650
+  encoded 1681/1681
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq009_lw_rp_side.mp4
+FK + pose net  seq=10 T=2272  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq010_lw_rp_side.png
+encoding 2272 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq010_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 700
+  encoded 750
+  encoded 800
+  encoded 850
+  encoded 900
+  encoded 950
+  encoded 1000
+  encoded 1050
+  encoded 1100
+  encoded 1150
+  encoded 1200
+  encoded 1250
+  encoded 1300
+  encoded 1350
+  encoded 1400
+  encoded 1450
+  encoded 1500
+  encoded 1550
+  encoded 1600
+  encoded 1650
+  encoded 1700
+  encoded 1750
+  encoded 1800
+  encoded 1850
+  encoded 1900
+  encoded 1950
+  encoded 2000
+  encoded 2050
+  encoded 2100
+  encoded 2150
+  encoded 2200
+  encoded 2250
+  encoded 2272/2272
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq010_lw_rp_side.mp4
+FK + pose net  seq=11 T=373  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq011_lw_rp_side.png
+encoding 373 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq011_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 373/373
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq011_lw_rp_side.mp4
+FK + pose net  seq=12 T=458  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq012_lw_rp_side.png
+encoding 458 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq012_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 458/458
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq012_lw_rp_side.mp4
+FK + pose net  seq=13 T=260  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq013_lw_rp_side.png
+encoding 260 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq013_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 260/260
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq013_lw_rp_side.mp4
+FK + pose net  seq=14 T=404  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq014_lw_rp_side.png
+encoding 404 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq014_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 404/404
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq014_lw_rp_side.mp4
+FK + pose net  seq=15 T=320  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq015_lw_rp_side.png
+encoding 320 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq015_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 320/320
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq015_lw_rp_side.mp4
+FK + pose net  seq=20 T=439  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq020_lw_rp_side.png
+encoding 439 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq020_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 439/439
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq020_lw_rp_side.mp4
+FK + pose net  seq=21 T=199  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq021_lw_rp_side.png
+encoding 199 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq021_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 199/199
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq021_lw_rp_side.mp4
+FK + pose net  seq=27 T=383  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq027_lw_rp_side.png
+encoding 383 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq027_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 383/383
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq027_lw_rp_side.mp4
+FK + pose net  seq=128 T=2567  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq128_lw_rp_side.png
+encoding 2567 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq128_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 700
+  encoded 750
+  encoded 800
+  encoded 850
+  encoded 900
+  encoded 950
+  encoded 1000
+  encoded 1050
+  encoded 1100
+  encoded 1150
+  encoded 1200
+  encoded 1250
+  encoded 1300
+  encoded 1350
+  encoded 1400
+  encoded 1450
+  encoded 1500
+  encoded 1550
+  encoded 1600
+  encoded 1650
+  encoded 1700
+  encoded 1750
+  encoded 1800
+  encoded 1850
+  encoded 1900
+  encoded 1950
+  encoded 2000
+  encoded 2050
+  encoded 2100
+  encoded 2150
+  encoded 2200
+  encoded 2250
+  encoded 2300
+  encoded 2350
+  encoded 2400
+  encoded 2450
+  encoded 2500
+  encoded 2550
+  encoded 2567/2567
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq128_lw_rp_side.mp4
+FK + pose net  seq=156 T=1036  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq156_lw_rp_side.png
+encoding 1036 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq156_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 550
+  encoded 600
+  encoded 650
+  encoded 700
+  encoded 750
+  encoded 800
+  encoded 850
+  encoded 900
+  encoded 950
+  encoded 1000
+  encoded 1036/1036
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq156_lw_rp_side.mp4
+FK + pose net  seq=157 T=500  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq157_lw_rp_side.png
+encoding 500 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq157_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 400
+  encoded 450
+  encoded 500
+  encoded 500/500
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq157_lw_rp_side.mp4
+FK + pose net  seq=164 T=370  panels=['gt', 'pred_seq', 'none']  layout=side
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq164_lw_rp_side.png
+encoding 370 frames -> /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq164_lw_rp_side.mp4
+  encoded 50
+  encoded 100
+  encoded 150
+  encoded 200
+  encoded 250
+  encoded 300
+  encoded 350
+  encoded 370/370
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion/step3_pyrender_seq164_lw_rp_side.mp4
+done. figures in /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/figures/step3_pyrender_by_motion

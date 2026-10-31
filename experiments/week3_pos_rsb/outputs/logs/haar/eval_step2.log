@@ -1,0 +1,67 @@
+pos_ckpt=/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/checkpoints/haar/best_joint_acc.pt epoch=38 | rot_ckpt=/home/caolindong/projects/mobileposer/experiments/week2_rot_ext/outputs/checkpoints/haar/best_rot_err_dual.pt epoch=40 | device=cuda:5
+[AMASS val] windows=79636
+cascade:   0%|          | 0/312 [00:00<?, ?it/s]cascade:   0%|          | 1/312 [00:00<02:47,  1.86it/s]cascade:   3%|▎         | 8/312 [00:00<00:19, 15.61it/s]cascade:   4%|▍         | 13/312 [00:00<00:12, 23.20it/s]cascade:   6%|▌         | 18/312 [00:00<00:13, 22.47it/s]cascade:   7%|▋         | 22/312 [00:01<00:12, 24.00it/s]cascade:   8%|▊         | 26/312 [00:01<00:11, 25.04it/s]cascade:  10%|▉         | 30/312 [00:01<00:10, 25.79it/s]cascade:  11%|█         | 34/312 [00:01<00:10, 26.33it/s]cascade:  12%|█▏        | 38/312 [00:01<00:10, 26.55it/s]cascade:  13%|█▎        | 42/312 [00:01<00:10, 26.87it/s]cascade:  15%|█▍        | 46/312 [00:02<00:09, 27.00it/s]cascade:  16%|█▌        | 50/312 [00:02<00:09, 27.19it/s]cascade:  17%|█▋        | 54/312 [00:02<00:09, 27.34it/s]cascade:  19%|█▊        | 58/312 [00:02<00:09, 27.34it/s]cascade:  20%|█▉        | 62/312 [00:02<00:09, 27.54it/s]cascade:  21%|██        | 66/312 [00:02<00:08, 27.63it/s]cascade:  22%|██▏       | 70/312 [00:02<00:08, 27.67it/s]cascade:  24%|██▎       | 74/312 [00:03<00:08, 27.77it/s]cascade:  25%|██▌       | 78/312 [00:03<00:08, 27.78it/s]cascade:  26%|██▋       | 82/312 [00:03<00:08, 27.80it/s]cascade:  27%|██▋       | 85/312 [00:03<00:08, 28.06it/s]cascade:  28%|██▊       | 88/312 [00:03<00:08, 26.66it/s]cascade:  29%|██▉       | 91/312 [00:03<00:08, 27.29it/s]cascade:  30%|███       | 95/312 [00:03<00:07, 27.44it/s]cascade:  32%|███▏      | 99/312 [00:03<00:07, 27.56it/s]cascade:  33%|███▎      | 103/312 [00:04<00:07, 27.66it/s]cascade:  34%|███▍      | 107/312 [00:04<00:07, 27.12it/s]cascade:  36%|███▌      | 111/312 [00:04<00:07, 27.32it/s]cascade:  37%|███▋      | 115/312 [00:04<00:07, 27.47it/s]cascade:  38%|███▊      | 119/312 [00:04<00:07, 27.49it/s]cascade:  39%|███▉      | 123/312 [00:04<00:06, 27.55it/s]cascade:  41%|████      | 127/312 [00:04<00:06, 27.47it/s]cascade:  42%|████▏     | 131/312 [00:05<00:06, 27.59it/s]cascade:  43%|████▎     | 135/312 [00:05<00:06, 27.09it/s]cascade:  45%|████▍     | 139/312 [00:05<00:06, 27.32it/s]cascade:  46%|████▌     | 143/312 [00:05<00:06, 27.31it/s]cascade:  47%|████▋     | 147/312 [00:05<00:06, 27.40it/s]cascade:  48%|████▊     | 151/312 [00:05<00:05, 27.14it/s]cascade:  50%|████▉     | 155/312 [00:05<00:05, 27.22it/s]cascade:  51%|█████     | 159/312 [00:06<00:05, 27.62it/s]cascade:  52%|█████▏    | 163/312 [00:06<00:05, 27.24it/s]cascade:  54%|█████▎    | 167/312 [00:06<00:05, 27.39it/s]cascade:  55%|█████▍    | 171/312 [00:06<00:05, 27.41it/s]cascade:  56%|█████▌    | 175/312 [00:06<00:04, 27.40it/s]cascade:  57%|█████▋    | 179/312 [00:06<00:04, 27.56it/s]cascade:  59%|█████▊    | 183/312 [00:06<00:04, 27.74it/s]cascade:  60%|█████▉    | 187/312 [00:07<00:04, 27.73it/s]cascade:  61%|██████    | 191/312 [00:07<00:04, 27.27it/s]cascade:  62%|██████▎   | 195/312 [00:07<00:04, 27.33it/s]cascade:  64%|██████▍   | 199/312 [00:07<00:04, 27.62it/s]cascade:  65%|██████▌   | 203/312 [00:07<00:03, 27.70it/s]cascade:  66%|██████▋   | 207/312 [00:07<00:03, 27.79it/s]cascade:  68%|██████▊   | 211/312 [00:08<00:03, 27.67it/s]cascade:  69%|██████▉   | 215/312 [00:08<00:03, 27.71it/s]cascade:  70%|███████   | 219/312 [00:08<00:03, 27.57it/s]cascade:  71%|███████▏  | 223/312 [00:08<00:03, 27.71it/s]cascade:  73%|███████▎  | 227/312 [00:08<00:03, 27.71it/s]cascade:  74%|███████▍  | 231/312 [00:08<00:02, 27.75it/s]cascade:  75%|███████▌  | 235/312 [00:08<00:02, 27.83it/s]cascade:  77%|███████▋  | 239/312 [00:09<00:02, 27.68it/s]cascade:  78%|███████▊  | 243/312 [00:09<00:02, 27.68it/s]cascade:  79%|███████▉  | 247/312 [00:09<00:02, 27.53it/s]cascade:  80%|████████  | 251/312 [00:09<00:02, 27.61it/s]cascade:  82%|████████▏ | 255/312 [00:09<00:02, 27.68it/s]cascade:  83%|████████▎ | 259/312 [00:09<00:01, 27.65it/s]cascade:  84%|████████▍ | 263/312 [00:09<00:01, 27.70it/s]cascade:  86%|████████▌ | 267/312 [00:10<00:01, 27.60it/s]cascade:  87%|████████▋ | 270/312 [00:10<00:01, 25.78it/s]cascade:  88%|████████▊ | 273/312 [00:10<00:01, 25.23it/s]cascade:  88%|████████▊ | 276/312 [00:10<00:01, 24.69it/s]cascade:  90%|████████▉ | 280/312 [00:10<00:01, 25.74it/s]cascade:  91%|█████████ | 284/312 [00:10<00:01, 26.28it/s]cascade:  92%|█████████▏| 288/312 [00:10<00:00, 26.71it/s]cascade:  94%|█████████▎| 292/312 [00:11<00:00, 27.02it/s]cascade:  95%|█████████▍| 296/312 [00:11<00:00, 27.14it/s]cascade:  96%|█████████▌| 300/312 [00:11<00:00, 27.25it/s]cascade:  97%|█████████▋| 304/312 [00:11<00:00, 27.36it/s]cascade:  99%|█████████▊| 308/312 [00:11<00:00, 27.31it/s]cascade: 100%|██████████| 312/312 [00:11<00:00, 26.64it/s]
+
+======== AMASS Val n=79636 ========
+  pos  watch=0.8427 phone=0.8460 joint=0.7421
+  R_SB none         mean=126.57°  watch=126.50°  phone=126.64°
+  R_SB pred_window  mean=34.85°  watch=45.01°  phone=24.70°
+  R_SB pred_seq     mean=34.85°  watch=45.01°  phone=24.70°
+  R_SB gt_slot      mean=25.52°  watch=30.24°  phone=20.81°
+  when joint OK  (n=59099) pred=20.63°  gt_slot=20.63°
+  when joint BAD (n=20537) pred=75.77°  gt_slot=39.59°
+[IMUPoser LW+LP] windows=6003
+cascade:   0%|          | 0/24 [00:00<?, ?it/s]cascade:   4%|▍         | 1/24 [00:00<00:08,  2.86it/s]cascade:  21%|██        | 5/24 [00:00<00:01, 12.53it/s]cascade:  38%|███▊      | 9/24 [00:00<00:00, 18.60it/s]cascade:  54%|█████▍    | 13/24 [00:00<00:00, 22.40it/s]cascade:  71%|███████   | 17/24 [00:00<00:00, 24.80it/s]cascade:  88%|████████▊ | 21/24 [00:01<00:00, 26.27it/s]cascade: 100%|██████████| 24/24 [00:01<00:00, 20.95it/s]
+
+======== IMUPoser LW+LP n=6003 ========
+  pos  watch=0.5236 phone=0.5172 joint=0.2920
+  R_SB none         mean=125.89°  watch=126.04°  phone=125.75°
+  R_SB pred_window  mean=82.07°  watch=98.94°  phone=65.19°
+  R_SB pred_seq     mean=82.07°  watch=98.94°  phone=65.19°
+  R_SB gt_slot      mean=54.46°  watch=59.73°  phone=49.20°
+  when joint OK  (n=1753) pred=49.28°  gt_slot=49.28°
+  when joint BAD (n=4250) pred=95.59°  gt_slot=56.60°
+[IMUPoser LW+RP] windows=6003
+cascade:   0%|          | 0/24 [00:00<?, ?it/s]cascade:   4%|▍         | 1/24 [00:00<00:10,  2.18it/s]cascade:  21%|██        | 5/24 [00:00<00:01, 10.42it/s]cascade:  38%|███▊      | 9/24 [00:00<00:00, 16.23it/s]cascade:  54%|█████▍    | 13/24 [00:00<00:00, 19.93it/s]cascade:  71%|███████   | 17/24 [00:00<00:00, 22.90it/s]cascade:  88%|████████▊ | 21/24 [00:01<00:00, 25.12it/s]cascade: 100%|██████████| 24/24 [00:01<00:00, 19.12it/s]
+
+======== IMUPoser LW+RP n=6003 ========
+  pos  watch=0.5047 phone=0.4981 joint=0.2902
+  R_SB none         mean=126.18°  watch=126.34°  phone=126.02°
+  R_SB pred_window  mean=83.90°  watch=98.14°  phone=69.66°
+  R_SB pred_seq     mean=83.90°  watch=98.14°  phone=69.66°
+  R_SB gt_slot      mean=55.24°  watch=60.90°  phone=49.57°
+  when joint OK  (n=1742) pred=47.99°  gt_slot=47.99°
+  when joint BAD (n=4261) pred=98.58°  gt_slot=58.20°
+[IMUPoser RW+LP] windows=6003
+cascade:   0%|          | 0/24 [00:00<?, ?it/s]cascade:   4%|▍         | 1/24 [00:00<00:08,  2.77it/s]cascade:  21%|██        | 5/24 [00:00<00:01, 12.07it/s]cascade:  38%|███▊      | 9/24 [00:00<00:00, 17.98it/s]cascade:  54%|█████▍    | 13/24 [00:00<00:00, 21.99it/s]cascade:  71%|███████   | 17/24 [00:00<00:00, 24.68it/s]cascade:  88%|████████▊ | 21/24 [00:01<00:00, 26.42it/s]cascade: 100%|██████████| 24/24 [00:01<00:00, 21.05it/s]
+
+======== IMUPoser RW+LP n=6003 ========
+  pos  watch=0.7060 phone=0.5192 joint=0.3695
+  R_SB none         mean=126.80°  watch=127.07°  phone=126.53°
+  R_SB pred_window  mean=75.12°  watch=85.21°  phone=65.03°
+  R_SB pred_seq     mean=75.12°  watch=85.21°  phone=65.03°
+  R_SB gt_slot      mean=59.92°  watch=63.59°  phone=56.24°
+  when joint OK  (n=2218) pred=54.54°  gt_slot=54.54°
+  when joint BAD (n=3785) pred=87.18°  gt_slot=63.07°
+[IMUPoser RW+RP] windows=6003
+cascade:   0%|          | 0/24 [00:00<?, ?it/s]cascade:   4%|▍         | 1/24 [00:00<00:11,  2.09it/s]cascade:  17%|█▋        | 4/24 [00:00<00:02,  8.12it/s]cascade:  38%|███▊      | 9/24 [00:00<00:00, 16.41it/s]cascade:  54%|█████▍    | 13/24 [00:00<00:00, 20.33it/s]cascade:  71%|███████   | 17/24 [00:01<00:00, 22.95it/s]cascade:  88%|████████▊ | 21/24 [00:01<00:00, 25.02it/s]cascade: 100%|██████████| 24/24 [00:01<00:00, 18.88it/s]
+
+======== IMUPoser RW+RP n=6003 ========
+  pos  watch=0.7155 phone=0.4689 joint=0.3632
+  R_SB none         mean=126.21°  watch=126.56°  phone=125.85°
+  R_SB pred_window  mean=74.19°  watch=84.56°  phone=63.83°
+  R_SB pred_seq     mean=74.19°  watch=84.56°  phone=63.83°
+  R_SB gt_slot      mean=58.16°  watch=62.42°  phone=53.91°
+  when joint OK  (n=2180) pred=48.27°  gt_slot=48.27°
+  when joint BAD (n=3823) pred=88.97°  gt_slot=63.80°
+
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/haar/metrics_step2.json
+
+=== Step2 Main (R_SB mean °) ===
+Split                  None  PredWin  PredSeq  GT-slot
+------------------------------------------------------
+AMASS Val            126.57    34.85    34.85    25.52
+IMUPoser LW+LP       125.89    82.07    82.07    54.46
+IMUPoser LW+RP       126.18    83.90    83.90    55.24
+IMUPoser RW+LP       126.80    75.12    75.12    59.92
+IMUPoser RW+RP       126.21    74.19    74.19    58.16

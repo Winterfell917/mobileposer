@@ -1,0 +1,22 @@
+/home/caolindong/miniconda3/envs/mobileposer/lib/python3.10/site-packages/lightning_utilities/core/imports.py:14: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+pos_ckpt=/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/checkpoints/haar/best_joint_acc.pt epoch=38 | rot_ckpt=/home/caolindong/projects/mobileposer/experiments/week2_rot_ext/outputs/checkpoints/haar/best_rot_err_dual.pt epoch=40 | mp=/home/caolindong/projects/mobileposer/checkpoints/weights.pth device=cuda:3 max_seqs=12 seq_ids=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 27, 128, 156, 157, 164]
+[imuposer] sequences=23 ids=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 27, 128, 156, 157, 164] combos=['lw_lp_h', 'lw_rp_h', 'rw_lp_h', 'rw_rp_h']
+pose IMUPoser:   0%|          | 0/23 [00:00<?, ?it/s]pose IMUPoser:   4%|▍         | 1/23 [00:23<08:44, 23.83s/it]pose IMUPoser:   9%|▊         | 2/23 [02:49<33:30, 95.72s/it]pose IMUPoser:  13%|█▎        | 3/23 [06:12<48:10, 144.52s/it]pose IMUPoser:  17%|█▋        | 4/23 [07:58<41:00, 129.49s/it]pose IMUPoser:  22%|██▏       | 5/23 [09:32<35:00, 116.72s/it]pose IMUPoser:  26%|██▌       | 6/23 [11:17<31:55, 112.67s/it]pose IMUPoser:  30%|███       | 7/23 [12:17<25:25, 95.32s/it] pose IMUPoser:  35%|███▍      | 8/23 [13:50<23:40, 94.71s/it]pose IMUPoser:  39%|███▉      | 9/23 [16:44<27:50, 119.30s/it]pose IMUPoser:  43%|████▎     | 10/23 [20:50<34:22, 158.66s/it]pose IMUPoser:  48%|████▊     | 11/23 [26:27<42:36, 213.06s/it]pose IMUPoser:  52%|█████▏    | 12/23 [27:22<30:15, 165.02s/it]pose IMUPoser:  57%|█████▋    | 13/23 [28:30<22:35, 135.56s/it]pose IMUPoser:  61%|██████    | 14/23 [29:09<15:57, 106.34s/it]pose IMUPoser:  65%|██████▌   | 15/23 [30:09<12:19, 92.40s/it] pose IMUPoser:  70%|██████▉   | 16/23 [30:56<09:12, 78.94s/it]pose IMUPoser:  74%|███████▍  | 17/23 [32:01<07:28, 74.77s/it]pose IMUPoser:  78%|███████▊  | 18/23 [32:31<05:05, 61.07s/it]pose IMUPoser:  83%|████████▎ | 19/23 [33:26<03:58, 59.50s/it]pose IMUPoser:  87%|████████▋ | 20/23 [39:52<07:52, 157.39s/it]pose IMUPoser:  91%|█████████▏| 21/23 [42:28<05:13, 156.95s/it]pose IMUPoser:  96%|█████████▌| 22/23 [43:43<02:12, 132.32s/it]pose IMUPoser: 100%|██████████| 23/23 [44:40<00:00, 109.86s/it]pose IMUPoser: 100%|██████████| 23/23 [44:40<00:00, 116.56s/it]
+
+======== IMUPoser n_seq=23 ========
+  combo_runs=92  seq-joint-ok=0.391
+  cond         pos_cm  ang_deg  sip_deg  mesh_cm
+  none          22.16    46.78    50.40    27.37
+  pred_seq       9.91    23.59    25.05    12.76
+  gt_slot        9.23    21.36    22.78    11.72
+  oracle         6.09    13.75    14.60     7.53
+  pred|OK n=36      9.49    22.23
+  pred|BAD n=56    10.19    24.47
+
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/logs/haar/by_motion/metrics_step3_subset.json
+
+=== Step3 Main (positional_cm / angular_deg) ===
+Split                  None         Pred-seq          GT-slot           Oracle
+------------------------------------------------------------------------------
+IMUPoser        22.16/46.78       9.91/23.59       9.23/21.36       6.09/13.75

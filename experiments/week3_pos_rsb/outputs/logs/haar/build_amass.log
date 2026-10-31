@@ -1,0 +1,20 @@
+loading AMASS sequences (acc/ori only)...
+sequences=5387 val_seqs=1077 train_windows=336412 val_windows=79636
+computing norm stats on train windows (online inject, feat_mode=full yaw_align=False)...
+  norm_stats 20000/336412
+  norm_stats 40000/336412
+  norm_stats 60000/336412
+  norm_stats 80000/336412
+  norm_stats 100000/336412
+  norm_stats 120000/336412
+  norm_stats 140000/336412
+  norm_stats 160000/336412
+  norm_stats 180000/336412
+  norm_stats 200000/336412
+  norm_stats 220000/336412
+  norm_stats 240000/336412
+  norm_stats 260000/336412
+  norm_stats 280000/336412
+  norm_stats 300000/336412
+  norm_stats 320000/336412
+saved /home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/outputs/data/haar/norm_stats.pt

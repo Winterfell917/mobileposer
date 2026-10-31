@@ -1,0 +1,532 @@
+{
+  "n": 6003,
+  "loss": 4.428102891405046,
+  "watch_acc": 0.8845577211394303,
+  "phone_acc": 0.6170248209228719,
+  "joint_acc": 0.5567216391804098,
+  "cm_watch": [
+    [
+      5310,
+      693
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "cm_phone": [
+    [
+      3704,
+      2299
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "cm_joint4": [
+    [
+      3342,
+      1968,
+      362,
+      331
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "seq_joint_acc": 0.46706586826347307,
+  "n_seq": 167,
+  "init_done": {
+    "k_frames": 30,
+    "n_seq": 167,
+    "init_rate": 1.0,
+    "init_correct_rate": 0.46706586826347307,
+    "never_init": 0,
+    "latency_frames_mean": 32.874251497005986,
+    "latency_frames_median": 30.0,
+    "latency_sec_mean": 1.095808383233533,
+    "latency_sec_median": 1.0
+  },
+  "by_motion": {
+    "Walking": {
+      "n": 1532,
+      "watch_acc": 0.9425587467362925,
+      "phone_acc": 0.9007832898172323,
+      "joint_acc": 0.8439947780678851
+    },
+    "LowerBody": {
+      "n": 567,
+      "watch_acc": 0.8941798941798942,
+      "phone_acc": 0.7266313932980599,
+      "joint_acc": 0.6437389770723104
+    },
+    "HeadMovements": {
+      "n": 559,
+      "watch_acc": 0.9159212880143113,
+      "phone_acc": 0.4150268336314848,
+      "joint_acc": 0.38640429338103754
+    },
+    "ArmRaises": {
+      "n": 443,
+      "watch_acc": 0.8984198645598194,
+      "phone_acc": 0.3340857787810384,
+      "joint_acc": 0.3160270880361174
+    },
+    "Jogging": {
+      "n": 362,
+      "watch_acc": 0.9171270718232044,
+      "phone_acc": 0.9613259668508287,
+      "joint_acc": 0.8784530386740331
+    },
+    "ArmSwings": {
+      "n": 236,
+      "watch_acc": 0.961864406779661,
+      "phone_acc": 0.3940677966101695,
+      "joint_acc": 0.3855932203389831
+    },
+    "Waving": {
+      "n": 209,
+      "watch_acc": 0.8373205741626795,
+      "phone_acc": 0.18660287081339713,
+      "joint_acc": 0.15311004784688995
+    },
+    "TennisSwings": {
+      "n": 200,
+      "watch_acc": 0.86,
+      "phone_acc": 0.57,
+      "joint_acc": 0.57
+    },
+    "JumpingJacks": {
+      "n": 176,
+      "watch_acc": 0.9886363636363636,
+      "phone_acc": 0.5738636363636364,
+      "joint_acc": 0.5738636363636364
+    },
+    "Sitting": {
+      "n": 169,
+      "watch_acc": 0.8165680473372781,
+      "phone_acc": 0.3668639053254438,
+      "joint_acc": 0.3431952662721893
+    },
+    "Basketball": {
+      "n": 168,
+      "watch_acc": 0.9166666666666666,
+      "phone_acc": 0.35119047619047616,
+      "joint_acc": 0.30952380952380953
+    },
+    "Hopping": {
+      "n": 164,
+      "watch_acc": 0.7439024390243902,
+      "phone_acc": 0.8170731707317073,
+      "joint_acc": 0.6219512195121951
+    },
+    "Boxing": {
+      "n": 139,
+      "watch_acc": 0.460431654676259,
+      "phone_acc": 0.8489208633093526,
+      "joint_acc": 0.35251798561151076
+    },
+    "ArmCrossing": {
+      "n": 116,
+      "watch_acc": 0.8189655172413793,
+      "phone_acc": 0.12931034482758622,
+      "joint_acc": 0.10344827586206896
+    },
+    "Kicking": {
+      "n": 109,
+      "watch_acc": 0.8532110091743119,
+      "phone_acc": 0.45871559633027525,
+      "joint_acc": 0.3302752293577982
+    },
+    "Lower Body": {
+      "n": 107,
+      "watch_acc": 1.0,
+      "phone_acc": 0.7476635514018691,
+      "joint_acc": 0.7476635514018691
+    },
+    "Pushups": {
+      "n": 98,
+      "watch_acc": 0.9897959183673469,
+      "phone_acc": 0.8469387755102041,
+      "joint_acc": 0.8367346938775511
+    },
+    "sitting": {
+      "n": 96,
+      "watch_acc": 0.90625,
+      "phone_acc": 0.59375,
+      "joint_acc": 0.5520833333333334
+    },
+    "ClappingFull": {
+      "n": 92,
+      "watch_acc": 0.2608695652173913,
+      "phone_acc": 0.10869565217391304,
+      "joint_acc": 0.05434782608695652
+    },
+    "ArmSwing": {
+      "n": 73,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0821917808219178,
+      "joint_acc": 0.0821917808219178
+    },
+    "Joogging": {
+      "n": 64,
+      "watch_acc": 0.9375,
+      "phone_acc": 0.90625,
+      "joint_acc": 0.84375
+    },
+    "Armcrossing": {
+      "n": 60,
+      "watch_acc": 0.75,
+      "phone_acc": 0.26666666666666666,
+      "joint_acc": 0.11666666666666667
+    },
+    "ArmRaisesRedo": {
+      "n": 55,
+      "watch_acc": 0.9272727272727272,
+      "phone_acc": 0.01818181818181818,
+      "joint_acc": 0.01818181818181818
+    },
+    "startclapping": {
+      "n": 42,
+      "watch_acc": 0.5,
+      "phone_acc": 0.16666666666666666,
+      "joint_acc": 0.047619047619047616
+    },
+    "WavingAndClapping": {
+      "n": 41,
+      "watch_acc": 0.7073170731707317,
+      "phone_acc": 0.3902439024390244,
+      "joint_acc": 0.34146341463414637
+    },
+    "TennsiSwings": {
+      "n": 24,
+      "watch_acc": 1.0,
+      "phone_acc": 0.8333333333333334,
+      "joint_acc": 0.8333333333333334
+    },
+    "ArmsCrossing": {
+      "n": 20,
+      "watch_acc": 0.95,
+      "phone_acc": 0.35,
+      "joint_acc": 0.3
+    },
+    "Pushups001": {
+      "n": 20,
+      "watch_acc": 0.95,
+      "phone_acc": 0.6,
+      "joint_acc": 0.55
+    },
+    "Punching": {
+      "n": 19,
+      "watch_acc": 0.42105263157894735,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0
+    },
+    "jumpingJacks": {
+      "n": 18,
+      "watch_acc": 1.0,
+      "phone_acc": 0.3333333333333333,
+      "joint_acc": 0.3333333333333333
+    },
+    "BasketBall": {
+      "n": 17,
+      "watch_acc": 1.0,
+      "phone_acc": 0.9411764705882353,
+      "joint_acc": 0.9411764705882353
+    },
+    "startClap": {
+      "n": 4,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0
+    },
+    "startClapping": {
+      "n": 4,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0
+    }
+  },
+  "window_ablation": {
+    "30": {
+      "n": 6671,
+      "watch_acc": 0.820416729126068,
+      "phone_acc": 0.5645330535152151,
+      "joint_acc": 0.47114375655823715,
+      "cm_watch": [
+        [
+          5473,
+          1198
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          3766,
+          2905
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          3143,
+          2330,
+          623,
+          575
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.4550898203592814,
+      "n_seq": 167,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 167,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.40718562874251496,
+        "never_init": 0,
+        "latency_frames_mean": 40.50898203592814,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.3502994011976048,
+        "latency_sec_median": 1.0
+      }
+    },
+    "60": {
+      "n": 6337,
+      "watch_acc": 0.8646047025406344,
+      "phone_acc": 0.6010730629635475,
+      "joint_acc": 0.5327442007258956,
+      "cm_watch": [
+        [
+          5479,
+          858
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          3809,
+          2528
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          3376,
+          2103,
+          433,
+          425
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.46706586826347307,
+      "n_seq": 167,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 167,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.4491017964071856,
+        "never_init": 0,
+        "latency_frames_mean": 36.10778443113772,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.2035928143712575,
+        "latency_sec_median": 1.0
+      }
+    },
+    "90": {
+      "n": 6003,
+      "watch_acc": 0.8845577211394303,
+      "phone_acc": 0.6170248209228719,
+      "joint_acc": 0.5567216391804098,
+      "cm_watch": [
+        [
+          5310,
+          693
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          3704,
+          2299
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          3342,
+          1968,
+          362,
+          331
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.46706586826347307,
+      "n_seq": 167,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 167,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.46706586826347307,
+        "never_init": 0,
+        "latency_frames_mean": 32.874251497005986,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.095808383233533,
+        "latency_sec_median": 1.0
+      }
+    },
+    "150": {
+      "n": 5336,
+      "watch_acc": 0.9179160419790104,
+      "phone_acc": 0.6435532233883059,
+      "joint_acc": 0.6006371814092953,
+      "cm_watch": [
+        [
+          4898,
+          438
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          3434,
+          1902
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          3205,
+          1693,
+          229,
+          209
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.48466257668711654,
+      "n_seq": 163,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 163,
+        "init_rate": 0.9815950920245399,
+        "init_correct_rate": 0.5,
+        "never_init": 3,
+        "latency_frames_mean": 31.5,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.05,
+        "latency_sec_median": 1.0
+      }
+    }
+  },
+  "split": "IMUPoser LW+LP",
+  "combo": "LW+LP",
+  "combo_tag": "lw_lp",
+  "test_pt": "/home/caolindong/projects/mobileposer/experiments/week1_pos_cls/outputs/data/imuposer_test_lw_lp.pt"
+}

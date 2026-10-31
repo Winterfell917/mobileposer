@@ -1,0 +1,145 @@
+{
+  "train_hist": {
+    "n": 336412,
+    "by_combo": [
+      {
+        "combo": "LW+LP",
+        "y_watch": 0,
+        "y_phone": 0,
+        "count": 84103,
+        "pct": 25.0
+      },
+      {
+        "combo": "LW+RP",
+        "y_watch": 0,
+        "y_phone": 1,
+        "count": 84103,
+        "pct": 25.0
+      },
+      {
+        "combo": "RW+LP",
+        "y_watch": 1,
+        "y_phone": 0,
+        "count": 84103,
+        "pct": 25.0
+      },
+      {
+        "combo": "RW+RP",
+        "y_watch": 1,
+        "y_phone": 1,
+        "count": 84103,
+        "pct": 25.0
+      }
+    ],
+    "watch_lw": 168206,
+    "watch_rw": 168206,
+    "phone_lp": 168206,
+    "phone_rp": 168206
+  },
+  "val_hist": {
+    "n": 79636,
+    "by_combo": [
+      {
+        "combo": "LW+LP",
+        "y_watch": 0,
+        "y_phone": 0,
+        "count": 19909,
+        "pct": 25.0
+      },
+      {
+        "combo": "LW+RP",
+        "y_watch": 0,
+        "y_phone": 1,
+        "count": 19909,
+        "pct": 25.0
+      },
+      {
+        "combo": "RW+LP",
+        "y_watch": 1,
+        "y_phone": 0,
+        "count": 19909,
+        "pct": 25.0
+      },
+      {
+        "combo": "RW+RP",
+        "y_watch": 1,
+        "y_phone": 1,
+        "count": 19909,
+        "pct": 25.0
+      }
+    ],
+    "watch_lw": 39818,
+    "watch_rw": 39818,
+    "phone_lp": 39818,
+    "phone_rp": 39818
+  },
+  "amass_val_per_combo": [
+    {
+      "combo": "LW+LP",
+      "n": 19909,
+      "watch_acc": 0.9771460143653624,
+      "phone_acc": 0.9487668893465266,
+      "joint_acc": 0.9289768446431262
+    },
+    {
+      "combo": "LW+RP",
+      "n": 19909,
+      "watch_acc": 0.9784519564016274,
+      "phone_acc": 0.9423376362449144,
+      "joint_acc": 0.9243558189763423
+    },
+    {
+      "combo": "RW+LP",
+      "n": 19909,
+      "watch_acc": 0.9771962429052188,
+      "phone_acc": 0.9570545984228238,
+      "joint_acc": 0.93676226832086
+    },
+    {
+      "combo": "RW+RP",
+      "n": 19909,
+      "watch_acc": 0.9750364156913959,
+      "phone_acc": 0.9433924355818977,
+      "joint_acc": 0.9227485057009392
+    }
+  ],
+  "amass_val_overall": {
+    "n": 79636,
+    "watch_acc": 0.9769576573409011,
+    "phone_acc": 0.9478878898990406,
+    "joint_acc": 0.9282108594103169
+  },
+  "imuposer_ref": {
+    "LW+LP": {
+      "phone_acc": 0.6170248209228719,
+      "joint_acc": 0.5567216391804098,
+      "watch_acc": 0.8845577211394303
+    },
+    "LW+RP": {
+      "phone_acc": 0.7904381142761953,
+      "joint_acc": 0.7186406796601699,
+      "watch_acc": 0.8907213060136598
+    },
+    "RW+LP": {
+      "phone_acc": 0.5938697318007663,
+      "joint_acc": 0.5460603031817425,
+      "watch_acc": 0.9365317341329336
+    },
+    "RW+RP": {
+      "phone_acc": 0.7932700316508412,
+      "joint_acc": 0.7552890221555889,
+      "watch_acc": 0.9441945693819757
+    }
+  },
+  "conclusion": {
+    "train_combo_pct_range": [
+      25.0,
+      25.0
+    ],
+    "train_nearly_balanced": true,
+    "amass_val_phone_LP_mean": 0.9529107438846752,
+    "amass_val_phone_RP_mean": 0.9428650359134061,
+    "amass_val_phone_RP_minus_LP": -0.010045707971269136,
+    "note": "If AMASS val LP\u2248RP but IMUPoser LP<<RP, exclude AMASS label-count imbalance as main cause of real-world LP gap."
+  }
+}
