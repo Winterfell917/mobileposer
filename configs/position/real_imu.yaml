@@ -1,0 +1,47 @@
+# Recorded Apple Watch + iPhone IMU-only ablation.
+# This matches real_uwb.yaml except that the recorded UWB feature is omitted.
+experiment:
+  name: week3_pos_cls_real_imu
+  seed: 42
+
+data:
+  source: real_uwb
+  subject_id: p01
+  raw_real_uwb_dir: data/raw/real_uwb/p01
+  live_eval_dir: data/raw/real_uwb/p01
+  out_dir: experiments/week3_pos_rsb/pos_cls+uwb/outputs/data/real_imu
+  fps: 30
+  window_len: 90
+  train_stride: 15
+  test_stride: 15
+  acc_scale: 30.0
+  input_dim: 24
+  use_uwb: false
+  skip_trial: true
+  split_manifest: registry/splits/p01_g12_train_g3_val.json
+
+  # Keep the exact same clip-level split as the real-UWB experiment.
+  train_groups: [1, 2]
+  val_groups: [3]
+
+model:
+  n_hidden: 128
+  n_lstm_layers: 2
+  bidirectional: true
+  dropout: 0.3
+
+train:
+  batch_size: 128
+  num_workers: 4
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  epochs: 60
+  device: cuda:3
+  log_every: 10
+  ckpt_dir: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_imu
+  log_dir: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_imu
+
+eval:
+  checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_imu/best_joint_acc.pt
+  batch_size: 256
+  log_dir: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_imu

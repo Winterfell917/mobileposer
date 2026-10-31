@@ -1,0 +1,31 @@
+schema_version: 1
+task: watch_phone_position_classification
+historical_output_root: experiments/week3_pos_rsb/pos_cls+uwb/outputs
+paired_multiseed:
+  split: registry/splits/p01_g12_train_g3_val.json
+  runs:
+    - {id: p01_imu_g12_g3_s42, modality: imu, seed: 42, config: configs/position/real_imu.yaml, checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_imu/best_joint_acc.pt, metrics: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_imu/metrics_real_val.json, joint_acc: 0.7869822485}
+    - {id: p01_uwb_g12_g3_s42, modality: imu_uwb, seed: 42, config: configs/position/real_uwb.yaml, checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_uwb/best_joint_acc.pt, metrics: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_uwb/metrics_real_val.json, joint_acc: 0.8804733728}
+    - {id: p01_imu_g12_g3_s43, modality: imu, seed: 43, config: configs/position/real_imu_seed43.yaml, checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_imu_seed43/best_joint_acc.pt, metrics: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_imu_seed43/metrics_real_val.json, joint_acc: 0.7794871795}
+    - {id: p01_uwb_g12_g3_s43, modality: imu_uwb, seed: 43, config: configs/position/real_uwb_seed43.yaml, checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_uwb_seed43/best_joint_acc.pt, metrics: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_uwb_seed43/metrics_real_val.json, joint_acc: 0.8816568047}
+    - {id: p01_imu_g12_g3_s44, modality: imu, seed: 44, config: configs/position/real_imu_seed44.yaml, checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_imu_seed44/best_joint_acc.pt, metrics: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_imu_seed44/metrics_real_val.json, joint_acc: 0.7917159763}
+    - {id: p01_uwb_g12_g3_s44, modality: imu_uwb, seed: 44, config: configs/position/real_uwb_seed44.yaml, checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_uwb_seed44/best_joint_acc.pt, metrics: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_uwb_seed44/metrics_real_val.json, joint_acc: 0.8481262327}
+group_cross_validation:
+  - {fold: g1_val, split: registry/splits/p01_g23_train_g1_val.json, imu_config: configs/position/real_imu_cv_g1.yaml, uwb_config: configs/position/real_uwb_cv_g1.yaml, imu_joint_acc: 0.8437001595, uwb_joint_acc: 0.9102870813}
+  - {fold: g2_val, split: registry/splits/p01_g13_train_g2_val.json, imu_config: configs/position/real_imu_cv_g2.yaml, uwb_config: configs/position/real_uwb_cv_g2.yaml, imu_joint_acc: 0.9079854074, uwb_joint_acc: 0.9509525740}
+  - {fold: g3_val, split: registry/splits/p01_g12_train_g3_val.json, imu_config: configs/position/real_imu.yaml, uwb_config: configs/position/real_uwb.yaml, imu_joint_acc: 0.7869822485, uwb_joint_acc: 0.8804733728}
+p02_external_test:
+  dataset: real_uwb_p02_eval_v1
+  windows: 2959
+  clips: 88
+  model_seeds: [42, 43, 44]
+  summary: experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/p02_test/summary.json
+seed42_retrain:
+  id: p01_uwb_g12_g3_s42_rerun_20261019
+  status: separate_from_original_seed42
+  config: configs/position/real_uwb_rerun_seed42_20261019.yaml
+  checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_uwb_rerun_seed42_20261019/best_joint_acc.pt
+synthetic_protocol:
+  status: historical
+  config: configs/position/split_uwb.yaml
+  note: synthetic AMASS/UWB protocol; do not compare as if it were recorded real-UWB data

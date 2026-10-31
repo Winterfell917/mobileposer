@@ -1,5 +1,1 @@
-"""models package."""
-from .pos_classifier import PosClassifier
-from .rot_extrinsic_dual import RotExtrinsicDualNet
-
-__all__ = ["PosClassifier", "RotExtrinsicDualNet"]
+from mobileposer_research.position.models import *  # noqa: F401,F403

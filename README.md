@@ -1,3 +1,30 @@
+# MobilePoser + 无预校准设备位置识别研究
+
+本仓库在原 MobilePoser 实现之上，研究“不做 T-Pose、系统未知手机/手表佩戴位置”时的
+动作捕捉前置问题。当前主线使用 Apple Watch/iPhone 的加速度、朝向与可选 UWB 距离，
+识别左/右手腕和左/右裤袋。
+
+项目入口：
+
+- 当前真实位置分类代码：`mobileposer_research/position/`
+- 可运行配置：`configs/position/`
+- 数据、划分与实验登记：`registry/`
+- 研究地图与复现说明：`docs/project_map.md`、`docs/reproduction.md`
+- 历史实验兼容入口：`experiments/`
+- 日期化汇报归档：`reports/`
+
+新训练请使用：
+
+```bash
+python -m mobileposer_research.position.train \
+  --config configs/position/real_uwb_fresh_seed42.yaml --device cuda:3
+```
+
+已有 run 不会被自动覆盖或续训，续训必须显式添加 `--resume`。下文保留原 MobilePoser
+项目说明。
+
+---
+
 # MobilePoser: Real-Time Full-Body Pose Estimation and 3D Human Translation from IMUs in Mobile Consumer Devices
 Author's implementation of the paper [MobilePoser: Real-Time Full-Body Pose Estimation and 3D Human Translation from IMUs in Mobile Consumer Devices](https://dl.acm.org/doi/pdf/10.1145/3654777.3676461). This work was published at UIST'24.
 

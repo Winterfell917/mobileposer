@@ -1,0 +1,15 @@
+old_path,new_path,compatibility
+experiments/week3_pos_rsb/pos_cls+uwb/train.py,mobileposer_research/position/train.py,old wrapper retained
+experiments/week3_pos_rsb/pos_cls+uwb/eval.py,mobileposer_research/position/evaluate.py,old wrapper retained
+experiments/week3_pos_rsb/pos_cls+uwb/eval_real.py,mobileposer_research/position/evaluate_real.py,old wrapper retained
+experiments/week3_pos_rsb/pos_cls+uwb/eval_p02_external.py,mobileposer_research/position/evaluate_p02.py,old wrapper retained
+experiments/week3_pos_rsb/pos_cls+uwb/cascade_pose.py,mobileposer_research/position/cascade_pose.py,old re-export retained
+experiments/week3_pos_rsb/pos_cls+uwb/dataset,mobileposer_research/position/data,old wrappers retained
+experiments/week3_pos_rsb/pos_cls+uwb/models,mobileposer_research/position/models,old re-exports retained
+experiments/week3_pos_rsb/pos_cls+uwb/analyze_multiseed.py,mobileposer_research/position/analysis/multiseed.py,old wrapper retained
+experiments/week3_pos_rsb/pos_cls+uwb/analyze_group_cv.py,mobileposer_research/position/analysis/group_cv.py,old wrapper retained
+experiments/week3_pos_rsb/pos_cls+uwb/analyze_p02_transitions.py,mobileposer_research/position/analysis/p02_transitions.py,old wrapper retained
+experiments/week3_pos_rsb/pos_cls+uwb/analyze_regression_overlap.py,mobileposer_research/position/analysis/regression_overlap.py,old wrapper retained
+experiments/week3_pos_rsb/pos_cls+uwb/configs,configs/position,relative symlink retained
+experiments/week3_pos_rsb/pos_cls+uwb/dataset/eval_labels,data/raw/real_uwb/legacy_eval,relative symlink retained
+/home/caolindong/projects/report20261026,reports/2026-10-26,verified copy retained externally

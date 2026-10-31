@@ -67,3 +67,17 @@ experiments/week1_pos_cls/outputs/data/amass_val.pt
 !experiments/week3_pos_rsb/dataset/**
 !experiments/week3_pos_rsb/pos_cls+uwb/dataset/
 !experiments/week3_pos_rsb/pos_cls+uwb/dataset/**
+
+# Research package source: override the broad **/data/ rule above.
+!mobileposer_research/
+!mobileposer_research/**
+mobileposer_research/**/__pycache__/
+mobileposer_research/**/*.py[cod]
+
+# Each run may contain checkpoints, caches and logs. Its identity belongs in
+# registry/experiments; generated run payloads stay local.
+runs/**
+!runs/README.md
+
+# Temporary inventory output; the dated frozen inventory is tracked explicitly.
+registry/migration/current_inventory.csv

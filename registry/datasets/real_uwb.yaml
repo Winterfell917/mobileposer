@@ -1,0 +1,24 @@
+schema_version: 1
+datasets:
+  real_uwb_p01_v1:
+    status: current_training_source
+    root: data/raw/real_uwb/p01
+    subject: p01
+    clips: 231
+    protocol: recorded Apple Watch + iPhone, exported model-frame IMU and UWB
+    files_manifest: registry/datasets/real_uwb_file_manifest.csv
+    warning: labels.pt is a capture-side export, not the complete native sensor stream
+  real_uwb_p02_eval_v1:
+    status: external_subject_test
+    root: data/raw/real_uwb/p02/test_p02
+    subject: p02
+    clips: 88
+    valid_windows: 2959
+    window_len: 90
+    stride: 15
+    files_manifest: registry/datasets/real_uwb_file_manifest.csv
+  legacy_position_eval_v1:
+    status: historical
+    root: data/raw/real_uwb/legacy_eval
+    compatibility_path: experiments/week3_pos_rsb/pos_cls+uwb/dataset/eval_labels
+    files_manifest: registry/datasets/real_uwb_file_manifest.csv
