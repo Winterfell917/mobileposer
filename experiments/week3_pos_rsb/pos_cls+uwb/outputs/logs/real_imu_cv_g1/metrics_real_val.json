@@ -1,0 +1,7318 @@
+{
+  "n": 2508,
+  "watch_acc": 0.9417862838915471,
+  "phone_acc": 0.8740031897926634,
+  "joint_acc": 0.8437001594896332,
+  "cm_watch": [
+    [
+      1210,
+      13
+    ],
+    [
+      133,
+      1152
+    ]
+  ],
+  "cm_phone": [
+    [
+      1090,
+      116
+    ],
+    [
+      200,
+      1102
+    ]
+  ],
+  "cm_joint4": [
+    [
+      544,
+      25,
+      4,
+      9
+    ],
+    [
+      35,
+      606,
+      0,
+      0
+    ],
+    [
+      13,
+      18,
+      529,
+      64
+    ],
+    [
+      43,
+      59,
+      122,
+      437
+    ]
+  ],
+  "loss": 1.1421325210559121,
+  "seq_joint_acc": 0.881578947368421,
+  "n_seq": 76,
+  "init_done": {
+    "k_frames": 30,
+    "n_seq": 76,
+    "init_rate": 1.0,
+    "init_correct_rate": 0.8157894736842105,
+    "never_init": 0,
+    "latency_frames_mean": 45.5921052631579,
+    "latency_frames_median": 45.0,
+    "latency_sec_mean": 1.519736842105263,
+    "latency_sec_median": 1.5
+  },
+  "by_combo": {
+    "RW+RP": {
+      "n": 661,
+      "watch_acc": 0.8456883509833586,
+      "phone_acc": 0.7503782148260212,
+      "joint_acc": 0.6611195158850227,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          102,
+          559
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          165,
+          496
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          43,
+          59,
+          122,
+          437
+        ]
+      ],
+      "seq_joint_acc": 0.7,
+      "n_seq": 20,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 20,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.5,
+        "never_init": 0,
+        "latency_frames_mean": 46.5,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.55,
+        "latency_sec_median": 1.5
+      }
+    },
+    "LW+RP": {
+      "n": 641,
+      "watch_acc": 1.0,
+      "phone_acc": 0.9453978159126365,
+      "joint_acc": 0.9453978159126365,
+      "cm_watch": [
+        [
+          641,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          606
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          606,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.9473684210526315,
+      "n_seq": 19,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 19,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.9473684210526315,
+        "never_init": 0,
+        "latency_frames_mean": 45.78947368421053,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5263157894736843,
+        "latency_sec_median": 1.5
+      }
+    },
+    "RW+LP": {
+      "n": 624,
+      "watch_acc": 0.9503205128205128,
+      "phone_acc": 0.8685897435897436,
+      "joint_acc": 0.8477564102564102,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          31,
+          593
+        ]
+      ],
+      "cm_phone": [
+        [
+          542,
+          82
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          18,
+          529,
+          64
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.8947368421052632,
+      "n_seq": 19,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 19,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.8421052631578947,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    },
+    "LW+LP": {
+      "n": 582,
+      "watch_acc": 0.9776632302405498,
+      "phone_acc": 0.9415807560137457,
+      "joint_acc": 0.9347079037800687,
+      "cm_watch": [
+        [
+          569,
+          13
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          548,
+          34
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          544,
+          25,
+          4,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 18,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 18,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    }
+  },
+  "by_action": {
+    "Boxing": {
+      "n": 272,
+      "watch_acc": 0.9926470588235294,
+      "phone_acc": 1.0,
+      "joint_acc": 0.9926470588235294,
+      "cm_watch": [
+        [
+          136,
+          0
+        ],
+        [
+          2,
+          134
+        ]
+      ],
+      "cm_phone": [
+        [
+          136,
+          0
+        ],
+        [
+          0,
+          136
+        ]
+      ],
+      "cm_joint4": [
+        [
+          68,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          68,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          68,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          66
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    },
+    "Clapping": {
+      "n": 272,
+      "watch_acc": 0.9080882352941176,
+      "phone_acc": 0.9632352941176471,
+      "joint_acc": 0.9080882352941176,
+      "cm_watch": [
+        [
+          136,
+          0
+        ],
+        [
+          25,
+          111
+        ]
+      ],
+      "cm_phone": [
+        [
+          136,
+          0
+        ],
+        [
+          10,
+          126
+        ]
+      ],
+      "cm_joint4": [
+        [
+          68,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          68,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          58,
+          0
+        ],
+        [
+          10,
+          5,
+          0,
+          53
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.875,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    },
+    "JumpingJacks": {
+      "n": 272,
+      "watch_acc": 0.9411764705882353,
+      "phone_acc": 0.875,
+      "joint_acc": 0.8161764705882353,
+      "cm_watch": [
+        [
+          136,
+          0
+        ],
+        [
+          16,
+          120
+        ]
+      ],
+      "cm_phone": [
+        [
+          136,
+          0
+        ],
+        [
+          34,
+          102
+        ]
+      ],
+      "cm_joint4": [
+        [
+          68,
+          0,
+          0,
+          0
+        ],
+        [
+          34,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          68,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          52
+        ]
+      ],
+      "seq_joint_acc": 0.875,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.75,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    },
+    "Kicking": {
+      "n": 272,
+      "watch_acc": 0.8345588235294118,
+      "phone_acc": 0.875,
+      "joint_acc": 0.8272058823529411,
+      "cm_watch": [
+        [
+          136,
+          0
+        ],
+        [
+          45,
+          91
+        ]
+      ],
+      "cm_phone": [
+        [
+          136,
+          0
+        ],
+        [
+          34,
+          102
+        ]
+      ],
+      "cm_joint4": [
+        [
+          68,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          68,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          68,
+          0
+        ],
+        [
+          32,
+          13,
+          2,
+          21
+        ]
+      ],
+      "seq_joint_acc": 0.875,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.875,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    },
+    "Sitting": {
+      "n": 272,
+      "watch_acc": 0.9889705882352942,
+      "phone_acc": 0.9191176470588235,
+      "joint_acc": 0.9080882352941176,
+      "cm_watch": [
+        [
+          136,
+          0
+        ],
+        [
+          3,
+          133
+        ]
+      ],
+      "cm_phone": [
+        [
+          118,
+          18
+        ],
+        [
+          4,
+          132
+        ]
+      ],
+      "cm_joint4": [
+        [
+          59,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          68,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          56,
+          9
+        ],
+        [
+          0,
+          0,
+          4,
+          64
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.75,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    },
+    "Walking": {
+      "n": 272,
+      "watch_acc": 1.0,
+      "phone_acc": 0.9044117647058824,
+      "joint_acc": 0.9044117647058824,
+      "cm_watch": [
+        [
+          136,
+          0
+        ],
+        [
+          0,
+          136
+        ]
+      ],
+      "cm_phone": [
+        [
+          131,
+          5
+        ],
+        [
+          21,
+          115
+        ]
+      ],
+      "cm_joint4": [
+        [
+          68,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          68,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          63,
+          5
+        ],
+        [
+          0,
+          0,
+          21,
+          47
+        ]
+      ],
+      "seq_joint_acc": 0.875,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.875,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    },
+    "Jogging": {
+      "n": 265,
+      "watch_acc": 0.9245283018867925,
+      "phone_acc": 0.9283018867924528,
+      "joint_acc": 0.879245283018868,
+      "cm_watch": [
+        [
+          119,
+          10
+        ],
+        [
+          10,
+          126
+        ]
+      ],
+      "cm_phone": [
+        [
+          113,
+          16
+        ],
+        [
+          3,
+          133
+        ]
+      ],
+      "cm_joint4": [
+        [
+          41,
+          10,
+          4,
+          6
+        ],
+        [
+          1,
+          67,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          68,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          57
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.875,
+        "never_init": 0,
+        "latency_frames_mean": 48.75,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.625,
+        "latency_sec_median": 1.5
+      }
+    },
+    "Waving": {
+      "n": 264,
+      "watch_acc": 0.8787878787878788,
+      "phone_acc": 0.7765151515151515,
+      "joint_acc": 0.7234848484848485,
+      "cm_watch": [
+        [
+          128,
+          0
+        ],
+        [
+          32,
+          104
+        ]
+      ],
+      "cm_phone": [
+        [
+          94,
+          34
+        ],
+        [
+          25,
+          111
+        ]
+      ],
+      "cm_joint4": [
+        [
+          60,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          68,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          34,
+          16
+        ],
+        [
+          0,
+          14,
+          25,
+          29
+        ]
+      ],
+      "seq_joint_acc": 0.625,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.625,
+        "never_init": 0,
+        "latency_frames_mean": 46.875,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5625,
+        "latency_sec_median": 1.5
+      }
+    },
+    "ArmCrossing": {
+      "n": 184,
+      "watch_acc": 0.9836956521739131,
+      "phone_acc": 0.7608695652173914,
+      "joint_acc": 0.7608695652173914,
+      "cm_watch": [
+        [
+          113,
+          3
+        ],
+        [
+          0,
+          68
+        ]
+      ],
+      "cm_phone": [
+        [
+          56,
+          9
+        ],
+        [
+          35,
+          84
+        ]
+      ],
+      "cm_joint4": [
+        [
+          44,
+          6,
+          0,
+          3
+        ],
+        [
+          0,
+          63,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          21
+        ]
+      ],
+      "seq_joint_acc": 0.8571428571428571,
+      "n_seq": 7,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 7,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.8571428571428571,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    },
+    "Standing": {
+      "n": 163,
+      "watch_acc": 1.0,
+      "phone_acc": 0.5828220858895705,
+      "joint_acc": 0.5828220858895705,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          129
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          34
+        ],
+        [
+          34,
+          61
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          34
+        ],
+        [
+          0,
+          0,
+          34,
+          27
+        ]
+      ],
+      "seq_joint_acc": 0.6,
+      "n_seq": 5,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 5,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.6,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      }
+    }
+  },
+  "by_clip": {
+    "0": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "ArmCrossing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "1": {
+      "n": 19,
+      "watch_acc": 0.8421052631578947,
+      "phone_acc": 0.5263157894736842,
+      "joint_acc": 0.5263157894736842,
+      "cm_watch": [
+        [
+          16,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          10,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          10,
+          6,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "ArmCrossing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "6": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "ArmCrossing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "7": {
+      "n": 29,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          29,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          29
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          29,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "ArmCrossing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "12": {
+      "n": 12,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cm_phone": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "ArmCrossing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "18": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          34,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "ArmCrossing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "19": {
+      "n": 22,
+      "watch_acc": 1.0,
+      "phone_acc": 0.9545454545454546,
+      "joint_acc": 0.9545454545454546,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          21
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          21
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "ArmCrossing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "24": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "25": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "30": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "31": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "36": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "37": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "42": {
+      "n": 34,
+      "watch_acc": 0.9411764705882353,
+      "phone_acc": 1.0,
+      "joint_acc": 0.9411764705882353,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          32
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          32
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "43": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "48": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "49": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "54": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "55": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "60": {
+      "n": 34,
+      "watch_acc": 0.8529411764705882,
+      "phone_acc": 1.0,
+      "joint_acc": 0.8529411764705882,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          29
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "61": {
+      "n": 34,
+      "watch_acc": 0.8529411764705882,
+      "phone_acc": 1.0,
+      "joint_acc": 0.8529411764705882,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          29
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "66": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "67": {
+      "n": 34,
+      "watch_acc": 0.5588235294117647,
+      "phone_acc": 0.7058823529411765,
+      "joint_acc": 0.5588235294117647,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          19
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          24
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          5,
+          0,
+          19
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "72": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.7941176470588235,
+      "joint_acc": 0.7941176470588235,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          27,
+          7
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          27,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Jogging",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "73": {
+      "n": 27,
+      "watch_acc": 0.6296296296296297,
+      "phone_acc": 0.6666666666666666,
+      "joint_acc": 0.5185185185185185,
+      "cm_watch": [
+        [
+          17,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          18,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          14,
+          3,
+          4,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Jogging",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "78": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Jogging",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "79": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.9705882352941176,
+      "joint_acc": 0.9705882352941176,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          33
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 60.0,
+        "latency_frames_median": 60.0,
+        "latency_sec_mean": 2.0,
+        "latency_sec_median": 2.0
+      },
+      "action": "Jogging",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "84": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Jogging",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "85": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Jogging",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "90": {
+      "n": 34,
+      "watch_acc": 0.7647058823529411,
+      "phone_acc": 1.0,
+      "joint_acc": 0.7647058823529411,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          26
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          26
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Jogging",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "91": {
+      "n": 34,
+      "watch_acc": 0.9411764705882353,
+      "phone_acc": 0.9411764705882353,
+      "joint_acc": 0.9117647058823529,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          32
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          32
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          31
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 60.0,
+        "latency_frames_median": 60.0,
+        "latency_sec_mean": 2.0,
+        "latency_sec_median": 2.0
+      },
+      "action": "Jogging",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "96": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "97": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "102": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "103": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          34,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "108": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "109": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "114": {
+      "n": 34,
+      "watch_acc": 0.5294117647058824,
+      "phone_acc": 1.0,
+      "joint_acc": 0.5294117647058824,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          16,
+          18
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          18
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "115": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "120": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Kicking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "121": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Kicking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "126": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Kicking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "127": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Kicking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "132": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Kicking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "133": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Kicking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "138": {
+      "n": 34,
+      "watch_acc": 0.058823529411764705,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          2
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          34,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          32,
+          0,
+          2,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Kicking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "139": {
+      "n": 34,
+      "watch_acc": 0.6176470588235294,
+      "phone_acc": 1.0,
+      "joint_acc": 0.6176470588235294,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          13,
+          21
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          13,
+          0,
+          21
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Kicking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "144": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Sitting",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "145": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.7352941176470589,
+      "joint_acc": 0.7352941176470589,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          25,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          25,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Sitting",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "150": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Sitting",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "151": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Sitting",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "156": {
+      "n": 34,
+      "watch_acc": 0.9117647058823529,
+      "phone_acc": 1.0,
+      "joint_acc": 0.9117647058823529,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          31
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Sitting",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "157": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.7352941176470589,
+      "joint_acc": 0.7352941176470589,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          25,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          25,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Sitting",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "162": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Sitting",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "163": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.8823529411764706,
+      "joint_acc": 0.8823529411764706,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          30
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          30
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Sitting",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "171": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Standing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "175": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          34
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Standing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "176": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Standing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "178": {
+      "n": 27,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          27
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          27
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          27
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Standing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "179": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          34,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Standing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "183": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "184": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "189": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "190": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "195": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.8529411764705882,
+      "joint_acc": 0.8529411764705882,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          29,
+          5
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          29,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "196": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "201": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "202": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.38235294117647056,
+      "joint_acc": 0.38235294117647056,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          21,
+          13
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          13
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "207": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          34,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Waving",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "208": {
+      "n": 26,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          26,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          26,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          26,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Waving",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "213": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Waving",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "214": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Waving",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "219": {
+      "n": 34,
+      "watch_acc": 0.47058823529411764,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          16
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          34
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Waving",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "220": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          34,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Waving",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "225": {
+      "n": 34,
+      "watch_acc": 0.5882352941176471,
+      "phone_acc": 0.7941176470588235,
+      "joint_acc": 0.38235294117647056,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          20
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          27
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          7,
+          13
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Waving",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "226": {
+      "n": 34,
+      "watch_acc": 1.0,
+      "phone_acc": 0.47058823529411764,
+      "joint_acc": 0.47058823529411764,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          16
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          16
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 60.0,
+        "latency_frames_median": 60.0,
+        "latency_sec_mean": 2.0,
+        "latency_sec_median": 2.0
+      },
+      "action": "Waving",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    }
+  },
+  "split": "val",
+  "checkpoint": "/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_imu_cv_g1/best_joint_acc.pt",
+  "checkpoint_epoch": 27,
+  "raw_root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb",
+  "coverage": {
+    "n_clips": 77,
+    "n_windows_possible": 2695,
+    "n_windows_kept": 2508,
+    "n_windows_dropped": 187,
+    "clips": [
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/ArmCrossing/lw_lp/g01_screen_in",
+        "action": "ArmCrossing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/ArmCrossing/lw_lp/g01_screen_out",
+        "action": "ArmCrossing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 569,
+        "n_windows": 35,
+        "n_windows_kept": 19
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/ArmCrossing/lw_rp/g01_screen_in",
+        "action": "ArmCrossing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/ArmCrossing/lw_rp/g01_screen_out",
+        "action": "ArmCrossing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 29
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/ArmCrossing/rw_lp/g01_screen_in",
+        "action": "ArmCrossing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 505,
+        "n_windows": 35,
+        "n_windows_kept": 12
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/ArmCrossing/rw_lp/g01_screen_out",
+        "action": "ArmCrossing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 419,
+        "n_windows": 35,
+        "n_windows_kept": 0
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/ArmCrossing/rw_rp/g01_screen_in",
+        "action": "ArmCrossing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/ArmCrossing/rw_rp/g01_screen_out",
+        "action": "ArmCrossing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 467,
+        "n_windows": 35,
+        "n_windows_kept": 22
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Boxing/lw_lp/g01_screen_in",
+        "action": "Boxing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Boxing/lw_lp/g01_screen_out",
+        "action": "Boxing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Boxing/lw_rp/g01_screen_in",
+        "action": "Boxing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Boxing/lw_rp/g01_screen_out",
+        "action": "Boxing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Boxing/rw_lp/g01_screen_in",
+        "action": "Boxing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Boxing/rw_lp/g01_screen_out",
+        "action": "Boxing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Boxing/rw_rp/g01_screen_in",
+        "action": "Boxing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Boxing/rw_rp/g01_screen_out",
+        "action": "Boxing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Clapping/lw_lp/g01_screen_in",
+        "action": "Clapping",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Clapping/lw_lp/g01_screen_out",
+        "action": "Clapping",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Clapping/lw_rp/g01_screen_in",
+        "action": "Clapping",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Clapping/lw_rp/g01_screen_out",
+        "action": "Clapping",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Clapping/rw_lp/g01_screen_in",
+        "action": "Clapping",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Clapping/rw_lp/g01_screen_out",
+        "action": "Clapping",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Clapping/rw_rp/g01_screen_in",
+        "action": "Clapping",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Clapping/rw_rp/g01_screen_out",
+        "action": "Clapping",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Jogging/lw_lp/g01_screen_in",
+        "action": "Jogging",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Jogging/lw_lp/g01_screen_out",
+        "action": "Jogging",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 589,
+        "n_windows": 35,
+        "n_windows_kept": 27
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Jogging/lw_rp/g01_screen_in",
+        "action": "Jogging",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Jogging/lw_rp/g01_screen_out",
+        "action": "Jogging",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Jogging/rw_lp/g01_screen_in",
+        "action": "Jogging",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Jogging/rw_lp/g01_screen_out",
+        "action": "Jogging",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Jogging/rw_rp/g01_screen_in",
+        "action": "Jogging",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Jogging/rw_rp/g01_screen_out",
+        "action": "Jogging",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/JumpingJacks/lw_lp/g01_screen_in",
+        "action": "JumpingJacks",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/JumpingJacks/lw_lp/g01_screen_out",
+        "action": "JumpingJacks",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/JumpingJacks/lw_rp/g01_screen_in",
+        "action": "JumpingJacks",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/JumpingJacks/lw_rp/g01_screen_out",
+        "action": "JumpingJacks",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/JumpingJacks/rw_lp/g01_screen_in",
+        "action": "JumpingJacks",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/JumpingJacks/rw_lp/g01_screen_out",
+        "action": "JumpingJacks",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 595,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/JumpingJacks/rw_rp/g01_screen_in",
+        "action": "JumpingJacks",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/JumpingJacks/rw_rp/g01_screen_out",
+        "action": "JumpingJacks",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Kicking/lw_lp/g01_screen_in",
+        "action": "Kicking",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Kicking/lw_lp/g01_screen_out",
+        "action": "Kicking",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Kicking/lw_rp/g01_screen_in",
+        "action": "Kicking",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Kicking/lw_rp/g01_screen_out",
+        "action": "Kicking",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Kicking/rw_lp/g01_screen_in",
+        "action": "Kicking",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 595,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Kicking/rw_lp/g01_screen_out",
+        "action": "Kicking",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Kicking/rw_rp/g01_screen_in",
+        "action": "Kicking",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Kicking/rw_rp/g01_screen_out",
+        "action": "Kicking",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Sitting/lw_lp/g01_screen_in",
+        "action": "Sitting",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Sitting/lw_lp/g01_screen_out",
+        "action": "Sitting",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Sitting/lw_rp/g01_screen_in",
+        "action": "Sitting",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Sitting/lw_rp/g01_screen_out",
+        "action": "Sitting",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Sitting/rw_lp/g01_screen_in",
+        "action": "Sitting",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Sitting/rw_lp/g01_screen_out",
+        "action": "Sitting",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Sitting/rw_rp/g01_screen_in",
+        "action": "Sitting",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Sitting/rw_rp/g01_screen_out",
+        "action": "Sitting",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Standing/lw_rp/g01_screen_in",
+        "action": "Standing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Standing/rw_lp/g01_screen_in",
+        "action": "Standing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Standing/rw_lp/g01_screen_out",
+        "action": "Standing",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Standing/rw_rp/g01_screen_in",
+        "action": "Standing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 582,
+        "n_windows": 35,
+        "n_windows_kept": 27
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Standing/rw_rp/g01_screen_out",
+        "action": "Standing",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Walking/lw_lp/g01_screen_in",
+        "action": "Walking",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Walking/lw_lp/g01_screen_out",
+        "action": "Walking",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Walking/lw_rp/g01_screen_in",
+        "action": "Walking",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Walking/lw_rp/g01_screen_out",
+        "action": "Walking",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Walking/rw_lp/g01_screen_in",
+        "action": "Walking",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Walking/rw_lp/g01_screen_out",
+        "action": "Walking",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 595,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Walking/rw_rp/g01_screen_in",
+        "action": "Walking",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Walking/rw_rp/g01_screen_out",
+        "action": "Walking",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Waving/lw_lp/g01_screen_in",
+        "action": "Waving",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Waving/lw_lp/g01_screen_out",
+        "action": "Waving",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 568,
+        "n_windows": 35,
+        "n_windows_kept": 26
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Waving/lw_rp/g01_screen_in",
+        "action": "Waving",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 596,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Waving/lw_rp/g01_screen_out",
+        "action": "Waving",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 0,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Waving/rw_lp/g01_screen_in",
+        "action": "Waving",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 598,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Waving/rw_lp/g01_screen_out",
+        "action": "Waving",
+        "pocket": "lp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 0,
+        "n_frames": 600,
+        "n_valid_frames": 595,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Waving/rw_rp/g01_screen_in",
+        "action": "Waving",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_in",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 597,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      },
+      {
+        "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/Waving/rw_rp/g01_screen_out",
+        "action": "Waving",
+        "pocket": "rp",
+        "repeat": 1,
+        "group": 1,
+        "phone_facing": "screen_out",
+        "y_watch": 1,
+        "y_phone": 1,
+        "n_frames": 600,
+        "n_valid_frames": 599,
+        "n_windows": 35,
+        "n_windows_kept": 34
+      }
+    ]
+  },
+  "protocol_audit": "/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/pos_cls+uwb/outputs/logs/real_imu_cv_g1/protocol_audit_real_val.json",
+  "selected_on_this_validation": true
+}

@@ -1,0 +1,2242 @@
+{
+  "dataset": {
+    "subject": "p02",
+    "root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02",
+    "n_clips": 88,
+    "n_clips_with_valid_windows": 88,
+    "n_windows_possible": 3080,
+    "n_windows_valid": 2959,
+    "n_windows_dropped": 121,
+    "n_motion_only_windows_valid": 3080,
+    "n_motion_only_clips_valid": 88,
+    "n_clips_zero_uwb_valid_frames": 0,
+    "window_len": 90,
+    "stride": 15,
+    "fps": 30,
+    "valid_window_combo_counts": {
+      "LW+LP": 812,
+      "LW+RP": 617,
+      "RW+LP": 748,
+      "RW+RP": 782
+    },
+    "motion_only_window_combo_counts": {
+      "LW+LP": 840,
+      "LW+RP": 665,
+      "RW+LP": 770,
+      "RW+RP": 805
+    },
+    "all_clip_combo_counts": {
+      "LW+LP": 24,
+      "LW+RP": 19,
+      "RW+LP": 22,
+      "RW+RP": 23
+    },
+    "valid_clip_combo_counts": {
+      "LW+LP": 24,
+      "LW+RP": 19,
+      "RW+LP": 22,
+      "RW+RP": 23
+    },
+    "all_clip_action_counts": {
+      "ArmCrossing": 7,
+      "BendingPickingUp": 8,
+      "Boxing": 8,
+      "Clapping": 8,
+      "Jogging": 8,
+      "JumpingJacks": 5,
+      "Kicking": 6,
+      "SitDownStandUp": 6,
+      "Sitting": 8,
+      "Standing": 8,
+      "Walking": 8,
+      "Waving": 8
+    },
+    "valid_window_action_counts": {
+      "ArmCrossing": 238,
+      "BendingPickingUp": 272,
+      "Boxing": 266,
+      "Clapping": 272,
+      "Jogging": 257,
+      "JumpingJacks": 170,
+      "Kicking": 204,
+      "SitDownStandUp": 204,
+      "Sitting": 272,
+      "Standing": 272,
+      "Walking": 272,
+      "Waving": 260
+    },
+    "valid_window_facing_counts": {
+      "screen_in": 1486,
+      "screen_out": 1473
+    },
+    "clips": [
+      {
+        "path": "ArmCrossing/lw_lp/g01_screen_in",
+        "action": "ArmCrossing",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "ArmCrossing/lw_lp/g01_screen_out",
+        "action": "ArmCrossing",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "ArmCrossing/lw_rp/g01_screen_in",
+        "action": "ArmCrossing",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "ArmCrossing/lw_rp/g01_screen_out",
+        "action": "ArmCrossing",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "ArmCrossing/rw_lp/g01_screen_in",
+        "action": "ArmCrossing",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "ArmCrossing/rw_rp/g01_screen_in",
+        "action": "ArmCrossing",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "ArmCrossing/rw_rp/g01_screen_out",
+        "action": "ArmCrossing",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "BendingPickingUp/lw_lp/g01_screen_in",
+        "action": "BendingPickingUp",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "BendingPickingUp/lw_lp/g01_screen_out",
+        "action": "BendingPickingUp",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "BendingPickingUp/lw_rp/g01_screen_in",
+        "action": "BendingPickingUp",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "BendingPickingUp/lw_rp/g01_screen_out",
+        "action": "BendingPickingUp",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "BendingPickingUp/rw_lp/g01_screen_in",
+        "action": "BendingPickingUp",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "BendingPickingUp/rw_lp/g01_screen_out",
+        "action": "BendingPickingUp",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "BendingPickingUp/rw_rp/g01_screen_in",
+        "action": "BendingPickingUp",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "BendingPickingUp/rw_rp/g01_screen_out",
+        "action": "BendingPickingUp",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Boxing/lw_lp/g01_screen_in",
+        "action": "Boxing",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Boxing/lw_lp/g01_screen_out",
+        "action": "Boxing",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Boxing/lw_rp/g01_screen_in",
+        "action": "Boxing",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Boxing/lw_rp/g01_screen_out",
+        "action": "Boxing",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 28,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Boxing/rw_lp/g01_screen_in",
+        "action": "Boxing",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Boxing/rw_lp/g01_screen_out",
+        "action": "Boxing",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Boxing/rw_rp/g01_screen_in",
+        "action": "Boxing",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Boxing/rw_rp/g01_screen_out",
+        "action": "Boxing",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Clapping/lw_lp/g01_screen_in",
+        "action": "Clapping",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Clapping/lw_lp/g01_screen_out",
+        "action": "Clapping",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Clapping/lw_rp/g01_screen_in",
+        "action": "Clapping",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Clapping/lw_rp/g01_screen_out",
+        "action": "Clapping",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Clapping/rw_lp/g01_screen_in",
+        "action": "Clapping",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Clapping/rw_lp/g01_screen_out",
+        "action": "Clapping",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Clapping/rw_rp/g01_screen_in",
+        "action": "Clapping",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Clapping/rw_rp/g01_screen_out",
+        "action": "Clapping",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Jogging/lw_lp/g01_screen_in",
+        "action": "Jogging",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 30,
+        "n_uwb_valid_frames": 595,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Jogging/lw_lp/g01_screen_out",
+        "action": "Jogging",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Jogging/lw_rp/g01_screen_in",
+        "action": "Jogging",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Jogging/lw_rp/g01_screen_out",
+        "action": "Jogging",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 23,
+        "n_uwb_valid_frames": 594,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Jogging/rw_lp/g01_screen_in",
+        "action": "Jogging",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Jogging/rw_lp/g01_screen_out",
+        "action": "Jogging",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Jogging/rw_rp/g01_screen_in",
+        "action": "Jogging",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Jogging/rw_rp/g01_screen_out",
+        "action": "Jogging",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "JumpingJacks/lw_lp/g01_screen_in",
+        "action": "JumpingJacks",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "JumpingJacks/lw_lp/g01_screen_out",
+        "action": "JumpingJacks",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "JumpingJacks/rw_lp/g01_screen_in",
+        "action": "JumpingJacks",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "JumpingJacks/rw_rp/g01_screen_in",
+        "action": "JumpingJacks",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "JumpingJacks/rw_rp/g01_screen_out",
+        "action": "JumpingJacks",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Kicking/lw_lp/g01_screen_in",
+        "action": "Kicking",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Kicking/lw_lp/g01_screen_out",
+        "action": "Kicking",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Kicking/rw_lp/g01_screen_in",
+        "action": "Kicking",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Kicking/rw_lp/g01_screen_out",
+        "action": "Kicking",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Kicking/rw_rp/g01_screen_in",
+        "action": "Kicking",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Kicking/rw_rp/g01_screen_out",
+        "action": "Kicking",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "SitDownStandUp/lw_lp/g01_screen_in",
+        "action": "SitDownStandUp",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "SitDownStandUp/lw_lp/g01_screen_out",
+        "action": "SitDownStandUp",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "SitDownStandUp/lw_rp/g01_screen_out",
+        "action": "SitDownStandUp",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "SitDownStandUp/rw_lp/g01_screen_in",
+        "action": "SitDownStandUp",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "SitDownStandUp/rw_lp/g01_screen_out",
+        "action": "SitDownStandUp",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "SitDownStandUp/rw_rp/g01_screen_out",
+        "action": "SitDownStandUp",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Sitting/lw_lp/g01_screen_in",
+        "action": "Sitting",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Sitting/lw_lp/g01_screen_out",
+        "action": "Sitting",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Sitting/lw_rp/g01_screen_in",
+        "action": "Sitting",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Sitting/lw_rp/g01_screen_out",
+        "action": "Sitting",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Sitting/rw_lp/g01_screen_in",
+        "action": "Sitting",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Sitting/rw_lp/g01_screen_out",
+        "action": "Sitting",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Sitting/rw_rp/g01_screen_in",
+        "action": "Sitting",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Sitting/rw_rp/g01_screen_out",
+        "action": "Sitting",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Standing/lw_lp/g01_screen_in",
+        "action": "Standing",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Standing/lw_lp/g01_screen_out",
+        "action": "Standing",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Standing/lw_rp/g01_screen_in",
+        "action": "Standing",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Standing/lw_rp/g01_screen_out",
+        "action": "Standing",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Standing/rw_lp/g01_screen_in",
+        "action": "Standing",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 595,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Standing/rw_lp/g01_screen_out",
+        "action": "Standing",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Standing/rw_rp/g01_screen_in",
+        "action": "Standing",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Standing/rw_rp/g01_screen_out",
+        "action": "Standing",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Walking/lw_lp/g01_screen_in",
+        "action": "Walking",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Walking/lw_lp/g01_screen_out",
+        "action": "Walking",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Walking/lw_rp/g01_screen_in",
+        "action": "Walking",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Walking/lw_rp/g01_screen_out",
+        "action": "Walking",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Walking/rw_lp/g01_screen_in",
+        "action": "Walking",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Walking/rw_lp/g01_screen_out",
+        "action": "Walking",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Walking/rw_rp/g01_screen_in",
+        "action": "Walking",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Walking/rw_rp/g01_screen_out",
+        "action": "Walking",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Waving/lw_lp/g01_screen_in",
+        "action": "Waving",
+        "combo": "LW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Waving/lw_lp/g01_screen_out",
+        "action": "Waving",
+        "combo": "LW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Waving/lw_rp/g01_screen_in",
+        "action": "Waving",
+        "combo": "LW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 28,
+        "n_uwb_valid_frames": 593,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Waving/lw_rp/g01_screen_out",
+        "action": "Waving",
+        "combo": "LW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 28,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Waving/rw_lp/g01_screen_in",
+        "action": "Waving",
+        "combo": "RW+LP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 596,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Waving/rw_lp/g01_screen_out",
+        "action": "Waving",
+        "combo": "RW+LP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 597,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Waving/rw_rp/g01_screen_in",
+        "action": "Waving",
+        "combo": "RW+RP",
+        "facing": "screen_in",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 598,
+        "n_windows_possible": 35
+      },
+      {
+        "path": "Waving/rw_rp/g01_screen_out",
+        "action": "Waving",
+        "combo": "RW+RP",
+        "facing": "screen_out",
+        "n_windows_valid": 34,
+        "n_uwb_valid_frames": 599,
+        "n_windows_possible": 35
+      }
+    ]
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "mode": "imu",
+      "checkpoint_epoch": 31,
+      "n_windows": 2959,
+      "n_sequences": 88,
+      "watch_acc": 0.7076715106454884,
+      "phone_acc": 0.5312605610003379,
+      "joint_acc": 0.35518756336600205,
+      "seq_joint_acc": 0.375,
+      "joint_LW+LP": 0.23399014778325122,
+      "joint_LW+RP": 0.4246353322528363,
+      "joint_RW+LP": 0.2232620320855615,
+      "joint_RW+RP": 0.5524296675191815,
+      "observed_combo_macro_joint": 0.3585792949102076
+    },
+    {
+      "seed": 42,
+      "mode": "uwb",
+      "checkpoint_epoch": 55,
+      "n_windows": 2959,
+      "n_sequences": 88,
+      "watch_acc": 0.828996282527881,
+      "phone_acc": 0.5887124028387969,
+      "joint_acc": 0.4822575194322406,
+      "seq_joint_acc": 0.48863636363636365,
+      "joint_LW+LP": 0.35467980295566504,
+      "joint_LW+RP": 0.5008103727714749,
+      "joint_RW+LP": 0.3195187165775401,
+      "joint_RW+RP": 0.7557544757033248,
+      "observed_combo_macro_joint": 0.4826908420020012
+    },
+    {
+      "seed": 43,
+      "mode": "imu",
+      "checkpoint_epoch": 13,
+      "n_windows": 2959,
+      "n_sequences": 88,
+      "watch_acc": 0.6495437647854004,
+      "phone_acc": 0.48191956742142616,
+      "joint_acc": 0.2581953362622508,
+      "seq_joint_acc": 0.23863636363636365,
+      "joint_LW+LP": 0.08374384236453201,
+      "joint_LW+RP": 0.36304700162074555,
+      "joint_RW+LP": 0.16310160427807488,
+      "joint_RW+RP": 0.4475703324808184,
+      "observed_combo_macro_joint": 0.2643656951860427
+    },
+    {
+      "seed": 43,
+      "mode": "uwb",
+      "checkpoint_epoch": 44,
+      "n_windows": 2959,
+      "n_sequences": 88,
+      "watch_acc": 0.8154782020953024,
+      "phone_acc": 0.5677593781683001,
+      "joint_acc": 0.4656978709023319,
+      "seq_joint_acc": 0.45454545454545453,
+      "joint_LW+LP": 0.5652709359605911,
+      "joint_LW+RP": 0.40842787682333875,
+      "joint_RW+LP": 0.1697860962566845,
+      "joint_RW+RP": 0.690537084398977,
+      "observed_combo_macro_joint": 0.4585054983598978
+    },
+    {
+      "seed": 44,
+      "mode": "imu",
+      "checkpoint_epoch": 25,
+      "n_windows": 2959,
+      "n_sequences": 88,
+      "watch_acc": 0.7120648867860764,
+      "phone_acc": 0.46400811084825955,
+      "joint_acc": 0.32342007434944237,
+      "seq_joint_acc": 0.32954545454545453,
+      "joint_LW+LP": 0.3078817733990148,
+      "joint_LW+RP": 0.3014586709886548,
+      "joint_RW+LP": 0.22058823529411764,
+      "joint_RW+RP": 0.45524296675191817,
+      "observed_combo_macro_joint": 0.3212929116084263
+    },
+    {
+      "seed": 44,
+      "mode": "uwb",
+      "checkpoint_epoch": 6,
+      "n_windows": 2959,
+      "n_sequences": 88,
+      "watch_acc": 0.8279824264954376,
+      "phone_acc": 0.5319364650219669,
+      "joint_acc": 0.42379182156133827,
+      "seq_joint_acc": 0.3977272727272727,
+      "joint_LW+LP": 0.5504926108374384,
+      "joint_LW+RP": 0.37763371150729336,
+      "joint_RW+LP": 0.1711229946524064,
+      "joint_RW+RP": 0.5703324808184144,
+      "observed_combo_macro_joint": 0.4173954494538881
+    }
+  ],
+  "imu_all_motion_runs": [
+    {
+      "seed": 42,
+      "mode": "imu_all_motion",
+      "n_windows": 3080,
+      "n_sequences": 88,
+      "watch_acc": 0.7064935064935065,
+      "phone_acc": 0.535064935064935,
+      "joint_acc": 0.3577922077922078,
+      "seq_joint_acc": 0.36363636363636365,
+      "joint_LW+LP": 0.2357142857142857,
+      "joint_LW+RP": 0.4330827067669173,
+      "joint_RW+LP": 0.22467532467532467,
+      "joint_RW+RP": 0.5503105590062112,
+      "observed_combo_macro_joint": 0.36094571904068473
+    },
+    {
+      "seed": 43,
+      "mode": "imu_all_motion",
+      "n_windows": 3080,
+      "n_sequences": 88,
+      "watch_acc": 0.6483766233766234,
+      "phone_acc": 0.4863636363636364,
+      "joint_acc": 0.2616883116883117,
+      "seq_joint_acc": 0.25,
+      "joint_LW+LP": 0.0880952380952381,
+      "joint_LW+RP": 0.3669172932330827,
+      "joint_RW+LP": 0.16493506493506493,
+      "joint_RW+RP": 0.4484472049689441,
+      "observed_combo_macro_joint": 0.26709870030808247
+    },
+    {
+      "seed": 44,
+      "mode": "imu_all_motion",
+      "n_windows": 3080,
+      "n_sequences": 88,
+      "watch_acc": 0.7081168831168831,
+      "phone_acc": 0.4649350649350649,
+      "joint_acc": 0.32305194805194803,
+      "seq_joint_acc": 0.32954545454545453,
+      "joint_LW+LP": 0.30952380952380953,
+      "joint_LW+RP": 0.2962406015037594,
+      "joint_RW+LP": 0.22337662337662337,
+      "joint_RW+RP": 0.4546583850931677,
+      "observed_combo_macro_joint": 0.32094985487434
+    }
+  ],
+  "pair_transitions": {
+    "42": {
+      "both_correct": 790,
+      "imu_wrong_uwb_correct": 637,
+      "imu_correct_uwb_wrong": 261,
+      "both_wrong": 1271
+    },
+    "43": {
+      "both_correct": 518,
+      "imu_wrong_uwb_correct": 860,
+      "imu_correct_uwb_wrong": 246,
+      "both_wrong": 1335
+    },
+    "44": {
+      "both_correct": 700,
+      "imu_wrong_uwb_correct": 554,
+      "imu_correct_uwb_wrong": 257,
+      "both_wrong": 1448
+    }
+  },
+  "error_analysis": {
+    "denominator": "same 2959 complete IMU+UWB windows for both models",
+    "states": [
+      "correct",
+      "phone_only",
+      "watch_only",
+      "both_wrong"
+    ],
+    "by_seed": {
+      "42": {
+        "states": [
+          "correct",
+          "phone_only",
+          "watch_only",
+          "both_wrong"
+        ],
+        "matrix": [
+          [
+            790,
+            163,
+            67,
+            31
+          ],
+          [
+            371,
+            607,
+            12,
+            53
+          ],
+          [
+            226,
+            63,
+            220,
+            12
+          ],
+          [
+            40,
+            193,
+            16,
+            95
+          ]
+        ],
+        "imu_only": {
+          "n_windows": 2959,
+          "n_errors": 1908,
+          "counts": {
+            "correct": 1051,
+            "phone_only": 1043,
+            "watch_only": 521,
+            "both_wrong": 344
+          },
+          "pct_all": {
+            "correct": 35.518756336600205,
+            "phone_only": 35.24839472794863,
+            "watch_only": 17.60729976343359,
+            "both_wrong": 11.625549172017573
+          },
+          "pct_errors": {
+            "phone_only": 54.664570230607964,
+            "watch_only": 27.30607966457023,
+            "both_wrong": 18.029350104821802
+          }
+        },
+        "imu_plus_uwb": {
+          "n_windows": 2959,
+          "n_errors": 1532,
+          "counts": {
+            "correct": 1427,
+            "phone_only": 1026,
+            "watch_only": 315,
+            "both_wrong": 191
+          },
+          "pct_all": {
+            "correct": 48.22575194322406,
+            "phone_only": 34.673876309564044,
+            "watch_only": 10.645488340655627,
+            "both_wrong": 6.454883406556269
+          },
+          "pct_errors": {
+            "phone_only": 66.97127937336815,
+            "watch_only": 20.56135770234987,
+            "both_wrong": 12.467362924281984
+          }
+        },
+        "fixed_joint_errors": 637,
+        "new_joint_errors": 261,
+        "net_joint_errors_removed": 376,
+        "by_combo": {
+          "LW+LP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                122,
+                57,
+                11,
+                0
+              ],
+              [
+                82,
+                223,
+                0,
+                2
+              ],
+              [
+                75,
+                35,
+                89,
+                8
+              ],
+              [
+                9,
+                40,
+                2,
+                57
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 812,
+              "n_errors": 622,
+              "counts": {
+                "correct": 190,
+                "phone_only": 307,
+                "watch_only": 207,
+                "both_wrong": 108
+              },
+              "pct_all": {
+                "correct": 23.399014778325125,
+                "phone_only": 37.80788177339902,
+                "watch_only": 25.492610837438423,
+                "both_wrong": 13.300492610837438
+              },
+              "pct_errors": {
+                "phone_only": 49.356913183279744,
+                "watch_only": 33.27974276527331,
+                "both_wrong": 17.363344051446944
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 812,
+              "n_errors": 524,
+              "counts": {
+                "correct": 288,
+                "phone_only": 355,
+                "watch_only": 102,
+                "both_wrong": 67
+              },
+              "pct_all": {
+                "correct": 35.467980295566505,
+                "phone_only": 43.7192118226601,
+                "watch_only": 12.561576354679802,
+                "both_wrong": 8.251231527093596
+              },
+              "pct_errors": {
+                "phone_only": 67.74809160305344,
+                "watch_only": 19.46564885496183,
+                "both_wrong": 12.786259541984732
+              }
+            },
+            "fixed_joint_errors": 166,
+            "new_joint_errors": 68,
+            "net_joint_errors_removed": 98
+          },
+          "LW+RP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                215,
+                14,
+                33,
+                0
+              ],
+              [
+                45,
+                117,
+                0,
+                32
+              ],
+              [
+                49,
+                13,
+                58,
+                4
+              ],
+              [
+                0,
+                23,
+                12,
+                2
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 617,
+              "n_errors": 355,
+              "counts": {
+                "correct": 262,
+                "phone_only": 194,
+                "watch_only": 124,
+                "both_wrong": 37
+              },
+              "pct_all": {
+                "correct": 42.46353322528363,
+                "phone_only": 31.442463533225283,
+                "watch_only": 20.097244732576986,
+                "both_wrong": 5.996758508914101
+              },
+              "pct_errors": {
+                "phone_only": 54.647887323943664,
+                "watch_only": 34.929577464788736,
+                "both_wrong": 10.422535211267606
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 617,
+              "n_errors": 308,
+              "counts": {
+                "correct": 309,
+                "phone_only": 167,
+                "watch_only": 103,
+                "both_wrong": 38
+              },
+              "pct_all": {
+                "correct": 50.08103727714749,
+                "phone_only": 27.06645056726094,
+                "watch_only": 16.693679092382496,
+                "both_wrong": 6.158833063209076
+              },
+              "pct_errors": {
+                "phone_only": 54.22077922077922,
+                "watch_only": 33.44155844155844,
+                "both_wrong": 12.337662337662337
+              }
+            },
+            "fixed_joint_errors": 94,
+            "new_joint_errors": 47,
+            "net_joint_errors_removed": 47
+          },
+          "RW+LP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                87,
+                49,
+                0,
+                31
+              ],
+              [
+                152,
+                221,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                34,
+                0
+              ],
+              [
+                0,
+                130,
+                0,
+                36
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 748,
+              "n_errors": 581,
+              "counts": {
+                "correct": 167,
+                "phone_only": 381,
+                "watch_only": 34,
+                "both_wrong": 166
+              },
+              "pct_all": {
+                "correct": 22.32620320855615,
+                "phone_only": 50.93582887700535,
+                "watch_only": 4.545454545454546,
+                "both_wrong": 22.192513368983956
+              },
+              "pct_errors": {
+                "phone_only": 65.57659208261617,
+                "watch_only": 5.851979345955249,
+                "both_wrong": 28.571428571428573
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 748,
+              "n_errors": 509,
+              "counts": {
+                "correct": 239,
+                "phone_only": 400,
+                "watch_only": 34,
+                "both_wrong": 75
+              },
+              "pct_all": {
+                "correct": 31.951871657754012,
+                "phone_only": 53.475935828877006,
+                "watch_only": 4.545454545454546,
+                "both_wrong": 10.026737967914439
+              },
+              "pct_errors": {
+                "phone_only": 78.58546168958743,
+                "watch_only": 6.679764243614931,
+                "both_wrong": 14.734774066797643
+              }
+            },
+            "fixed_joint_errors": 152,
+            "new_joint_errors": 80,
+            "net_joint_errors_removed": 72
+          },
+          "RW+RP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                366,
+                43,
+                23,
+                0
+              ],
+              [
+                92,
+                46,
+                12,
+                11
+              ],
+              [
+                102,
+                15,
+                39,
+                0
+              ],
+              [
+                31,
+                0,
+                2,
+                0
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 782,
+              "n_errors": 350,
+              "counts": {
+                "correct": 432,
+                "phone_only": 161,
+                "watch_only": 156,
+                "both_wrong": 33
+              },
+              "pct_all": {
+                "correct": 55.24296675191816,
+                "phone_only": 20.58823529411765,
+                "watch_only": 19.948849104859335,
+                "both_wrong": 4.219948849104859
+              },
+              "pct_errors": {
+                "phone_only": 46.0,
+                "watch_only": 44.57142857142857,
+                "both_wrong": 9.428571428571429
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 782,
+              "n_errors": 191,
+              "counts": {
+                "correct": 591,
+                "phone_only": 104,
+                "watch_only": 76,
+                "both_wrong": 11
+              },
+              "pct_all": {
+                "correct": 75.57544757033249,
+                "phone_only": 13.29923273657289,
+                "watch_only": 9.718670076726342,
+                "both_wrong": 1.4066496163682864
+              },
+              "pct_errors": {
+                "phone_only": 54.45026178010471,
+                "watch_only": 39.79057591623037,
+                "both_wrong": 5.7591623036649215
+              }
+            },
+            "fixed_joint_errors": 225,
+            "new_joint_errors": 66,
+            "net_joint_errors_removed": 159
+          }
+        }
+      },
+      "43": {
+        "states": [
+          "correct",
+          "phone_only",
+          "watch_only",
+          "both_wrong"
+        ],
+        "matrix": [
+          [
+            518,
+            153,
+            33,
+            60
+          ],
+          [
+            479,
+            647,
+            3,
+            29
+          ],
+          [
+            284,
+            78,
+            255,
+            45
+          ],
+          [
+            97,
+            157,
+            11,
+            110
+          ]
+        ],
+        "imu_only": {
+          "n_windows": 2959,
+          "n_errors": 2195,
+          "counts": {
+            "correct": 764,
+            "phone_only": 1158,
+            "watch_only": 662,
+            "both_wrong": 375
+          },
+          "pct_all": {
+            "correct": 25.819533626225077,
+            "phone_only": 39.13484285231497,
+            "watch_only": 22.372423115917538,
+            "both_wrong": 12.673200405542413
+          },
+          "pct_errors": {
+            "phone_only": 52.75626423690205,
+            "watch_only": 30.159453302961275,
+            "both_wrong": 17.084282460136674
+          }
+        },
+        "imu_plus_uwb": {
+          "n_windows": 2959,
+          "n_errors": 1581,
+          "counts": {
+            "correct": 1378,
+            "phone_only": 1035,
+            "watch_only": 302,
+            "both_wrong": 244
+          },
+          "pct_all": {
+            "correct": 46.569787090233184,
+            "phone_only": 34.97803311929706,
+            "watch_only": 10.206150726596823,
+            "both_wrong": 8.24602906387293
+          },
+          "pct_errors": {
+            "phone_only": 65.46489563567363,
+            "watch_only": 19.101834282099937,
+            "both_wrong": 15.43327008222644
+          }
+        },
+        "fixed_joint_errors": 860,
+        "new_joint_errors": 246,
+        "net_joint_errors_removed": 614,
+        "by_combo": {
+          "LW+LP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                54,
+                14,
+                0,
+                0
+              ],
+              [
+                281,
+                140,
+                2,
+                26
+              ],
+              [
+                78,
+                13,
+                88,
+                0
+              ],
+              [
+                46,
+                35,
+                8,
+                27
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 812,
+              "n_errors": 744,
+              "counts": {
+                "correct": 68,
+                "phone_only": 449,
+                "watch_only": 179,
+                "both_wrong": 116
+              },
+              "pct_all": {
+                "correct": 8.374384236453203,
+                "phone_only": 55.29556650246305,
+                "watch_only": 22.04433497536946,
+                "both_wrong": 14.285714285714286
+              },
+              "pct_errors": {
+                "phone_only": 60.3494623655914,
+                "watch_only": 24.059139784946236,
+                "both_wrong": 15.591397849462366
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 812,
+              "n_errors": 353,
+              "counts": {
+                "correct": 459,
+                "phone_only": 202,
+                "watch_only": 98,
+                "both_wrong": 53
+              },
+              "pct_all": {
+                "correct": 56.52709359605911,
+                "phone_only": 24.876847290640395,
+                "watch_only": 12.068965517241379,
+                "both_wrong": 6.527093596059113
+              },
+              "pct_errors": {
+                "phone_only": 57.22379603399433,
+                "watch_only": 27.762039660056658,
+                "both_wrong": 15.01416430594901
+              }
+            },
+            "fixed_joint_errors": 405,
+            "new_joint_errors": 14,
+            "net_joint_errors_removed": 391
+          },
+          "LW+RP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                100,
+                73,
+                19,
+                32
+              ],
+              [
+                40,
+                72,
+                1,
+                0
+              ],
+              [
+                111,
+                62,
+                71,
+                12
+              ],
+              [
+                1,
+                0,
+                0,
+                23
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 617,
+              "n_errors": 393,
+              "counts": {
+                "correct": 224,
+                "phone_only": 113,
+                "watch_only": 256,
+                "both_wrong": 24
+              },
+              "pct_all": {
+                "correct": 36.30470016207455,
+                "phone_only": 18.31442463533225,
+                "watch_only": 41.49108589951378,
+                "both_wrong": 3.8897893030794166
+              },
+              "pct_errors": {
+                "phone_only": 28.75318066157761,
+                "watch_only": 65.13994910941476,
+                "both_wrong": 6.106870229007634
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 617,
+              "n_errors": 365,
+              "counts": {
+                "correct": 252,
+                "phone_only": 207,
+                "watch_only": 91,
+                "both_wrong": 67
+              },
+              "pct_all": {
+                "correct": 40.84278768233387,
+                "phone_only": 33.54943273905997,
+                "watch_only": 14.748784440842787,
+                "both_wrong": 10.85899513776337
+              },
+              "pct_errors": {
+                "phone_only": 56.71232876712329,
+                "watch_only": 24.931506849315067,
+                "both_wrong": 18.356164383561644
+              }
+            },
+            "fixed_joint_errors": 152,
+            "new_joint_errors": 124,
+            "net_joint_errors_removed": 28
+          },
+          "RW+LP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                57,
+                39,
+                0,
+                26
+              ],
+              [
+                36,
+                347,
+                0,
+                1
+              ],
+              [
+                34,
+                0,
+                34,
+                0
+              ],
+              [
+                0,
+                114,
+                0,
+                60
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 748,
+              "n_errors": 626,
+              "counts": {
+                "correct": 122,
+                "phone_only": 384,
+                "watch_only": 68,
+                "both_wrong": 174
+              },
+              "pct_all": {
+                "correct": 16.310160427807485,
+                "phone_only": 51.336898395721924,
+                "watch_only": 9.090909090909092,
+                "both_wrong": 23.262032085561497
+              },
+              "pct_errors": {
+                "phone_only": 61.34185303514377,
+                "watch_only": 10.86261980830671,
+                "both_wrong": 27.79552715654952
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 748,
+              "n_errors": 621,
+              "counts": {
+                "correct": 127,
+                "phone_only": 500,
+                "watch_only": 34,
+                "both_wrong": 87
+              },
+              "pct_all": {
+                "correct": 16.97860962566845,
+                "phone_only": 66.84491978609626,
+                "watch_only": 4.545454545454546,
+                "both_wrong": 11.631016042780749
+              },
+              "pct_errors": {
+                "phone_only": 80.51529790660226,
+                "watch_only": 5.475040257648954,
+                "both_wrong": 14.009661835748792
+              }
+            },
+            "fixed_joint_errors": 70,
+            "new_joint_errors": 65,
+            "net_joint_errors_removed": 5
+          },
+          "RW+RP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                307,
+                27,
+                14,
+                2
+              ],
+              [
+                122,
+                88,
+                0,
+                2
+              ],
+              [
+                61,
+                3,
+                62,
+                33
+              ],
+              [
+                50,
+                8,
+                3,
+                0
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 782,
+              "n_errors": 432,
+              "counts": {
+                "correct": 350,
+                "phone_only": 212,
+                "watch_only": 159,
+                "both_wrong": 61
+              },
+              "pct_all": {
+                "correct": 44.75703324808184,
+                "phone_only": 27.10997442455243,
+                "watch_only": 20.33248081841432,
+                "both_wrong": 7.8005115089514065
+              },
+              "pct_errors": {
+                "phone_only": 49.074074074074076,
+                "watch_only": 36.80555555555556,
+                "both_wrong": 14.12037037037037
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 782,
+              "n_errors": 242,
+              "counts": {
+                "correct": 540,
+                "phone_only": 126,
+                "watch_only": 79,
+                "both_wrong": 37
+              },
+              "pct_all": {
+                "correct": 69.0537084398977,
+                "phone_only": 16.11253196930946,
+                "watch_only": 10.10230179028133,
+                "both_wrong": 4.731457800511509
+              },
+              "pct_errors": {
+                "phone_only": 52.06611570247934,
+                "watch_only": 32.64462809917355,
+                "both_wrong": 15.289256198347108
+              }
+            },
+            "fixed_joint_errors": 233,
+            "new_joint_errors": 43,
+            "net_joint_errors_removed": 190
+          }
+        }
+      },
+      "44": {
+        "states": [
+          "correct",
+          "phone_only",
+          "watch_only",
+          "both_wrong"
+        ],
+        "matrix": [
+          [
+            700,
+            183,
+            62,
+            12
+          ],
+          [
+            369,
+            741,
+            11,
+            29
+          ],
+          [
+            148,
+            44,
+            222,
+            2
+          ],
+          [
+            37,
+            228,
+            25,
+            146
+          ]
+        ],
+        "imu_only": {
+          "n_windows": 2959,
+          "n_errors": 2002,
+          "counts": {
+            "correct": 957,
+            "phone_only": 1150,
+            "watch_only": 416,
+            "both_wrong": 436
+          },
+          "pct_all": {
+            "correct": 32.342007434944236,
+            "phone_only": 38.8644812436634,
+            "watch_only": 14.058803649881717,
+            "both_wrong": 14.734707671510645
+          },
+          "pct_errors": {
+            "phone_only": 57.442557442557444,
+            "watch_only": 20.77922077922078,
+            "both_wrong": 21.778221778221777
+          }
+        },
+        "imu_plus_uwb": {
+          "n_windows": 2959,
+          "n_errors": 1705,
+          "counts": {
+            "correct": 1254,
+            "phone_only": 1196,
+            "watch_only": 320,
+            "both_wrong": 189
+          },
+          "pct_all": {
+            "correct": 42.37918215613383,
+            "phone_only": 40.41906049340994,
+            "watch_only": 10.81446434606286,
+            "both_wrong": 6.387293004393376
+          },
+          "pct_errors": {
+            "phone_only": 70.1466275659824,
+            "watch_only": 18.7683284457478,
+            "both_wrong": 11.085043988269796
+          }
+        },
+        "fixed_joint_errors": 554,
+        "new_joint_errors": 257,
+        "net_joint_errors_removed": 297,
+        "by_combo": {
+          "LW+LP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                216,
+                22,
+                12,
+                0
+              ],
+              [
+                172,
+                63,
+                0,
+                22
+              ],
+              [
+                51,
+                38,
+                93,
+                0
+              ],
+              [
+                8,
+                61,
+                0,
+                54
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 812,
+              "n_errors": 562,
+              "counts": {
+                "correct": 250,
+                "phone_only": 257,
+                "watch_only": 182,
+                "both_wrong": 123
+              },
+              "pct_all": {
+                "correct": 30.788177339901477,
+                "phone_only": 31.65024630541872,
+                "watch_only": 22.413793103448278,
+                "both_wrong": 15.147783251231527
+              },
+              "pct_errors": {
+                "phone_only": 45.729537366548044,
+                "watch_only": 32.38434163701068,
+                "both_wrong": 21.88612099644128
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 812,
+              "n_errors": 365,
+              "counts": {
+                "correct": 447,
+                "phone_only": 184,
+                "watch_only": 105,
+                "both_wrong": 76
+              },
+              "pct_all": {
+                "correct": 55.04926108374384,
+                "phone_only": 22.660098522167488,
+                "watch_only": 12.931034482758621,
+                "both_wrong": 9.35960591133005
+              },
+              "pct_errors": {
+                "phone_only": 50.41095890410959,
+                "watch_only": 28.767123287671232,
+                "both_wrong": 20.82191780821918
+              }
+            },
+            "fixed_joint_errors": 231,
+            "new_joint_errors": 34,
+            "net_joint_errors_removed": 197
+          },
+          "LW+RP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                137,
+                26,
+                23,
+                0
+              ],
+              [
+                25,
+                199,
+                1,
+                0
+              ],
+              [
+                63,
+                4,
+                59,
+                0
+              ],
+              [
+                8,
+                46,
+                0,
+                26
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 617,
+              "n_errors": 431,
+              "counts": {
+                "correct": 186,
+                "phone_only": 225,
+                "watch_only": 126,
+                "both_wrong": 80
+              },
+              "pct_all": {
+                "correct": 30.145867098865477,
+                "phone_only": 36.46677471636953,
+                "watch_only": 20.421393841166935,
+                "both_wrong": 12.965964343598054
+              },
+              "pct_errors": {
+                "phone_only": 52.20417633410673,
+                "watch_only": 29.234338747099766,
+                "both_wrong": 18.561484918793504
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 617,
+              "n_errors": 384,
+              "counts": {
+                "correct": 233,
+                "phone_only": 275,
+                "watch_only": 83,
+                "both_wrong": 26
+              },
+              "pct_all": {
+                "correct": 37.763371150729334,
+                "phone_only": 44.570502431118314,
+                "watch_only": 13.452188006482983,
+                "both_wrong": 4.213938411669368
+              },
+              "pct_errors": {
+                "phone_only": 71.61458333333333,
+                "watch_only": 21.614583333333332,
+                "both_wrong": 6.770833333333333
+              }
+            },
+            "fixed_joint_errors": 96,
+            "new_joint_errors": 49,
+            "net_joint_errors_removed": 47
+          },
+          "RW+LP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                81,
+                71,
+                12,
+                1
+              ],
+              [
+                47,
+                352,
+                3,
+                4
+              ],
+              [
+                0,
+                0,
+                36,
+                0
+              ],
+              [
+                0,
+                86,
+                0,
+                55
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 748,
+              "n_errors": 583,
+              "counts": {
+                "correct": 165,
+                "phone_only": 406,
+                "watch_only": 36,
+                "both_wrong": 141
+              },
+              "pct_all": {
+                "correct": 22.058823529411764,
+                "phone_only": 54.27807486631016,
+                "watch_only": 4.81283422459893,
+                "both_wrong": 18.850267379679146
+              },
+              "pct_errors": {
+                "phone_only": 69.63979416809606,
+                "watch_only": 6.174957118353345,
+                "both_wrong": 24.1852487135506
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 748,
+              "n_errors": 620,
+              "counts": {
+                "correct": 128,
+                "phone_only": 509,
+                "watch_only": 51,
+                "both_wrong": 60
+              },
+              "pct_all": {
+                "correct": 17.112299465240643,
+                "phone_only": 68.04812834224599,
+                "watch_only": 6.818181818181818,
+                "both_wrong": 8.02139037433155
+              },
+              "pct_errors": {
+                "phone_only": 82.09677419354838,
+                "watch_only": 8.225806451612904,
+                "both_wrong": 9.67741935483871
+              }
+            },
+            "fixed_joint_errors": 47,
+            "new_joint_errors": 84,
+            "net_joint_errors_removed": -37
+          },
+          "RW+RP": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                266,
+                64,
+                15,
+                11
+              ],
+              [
+                125,
+                127,
+                7,
+                3
+              ],
+              [
+                34,
+                2,
+                34,
+                2
+              ],
+              [
+                21,
+                35,
+                25,
+                11
+              ]
+            ],
+            "imu_only": {
+              "n_windows": 782,
+              "n_errors": 426,
+              "counts": {
+                "correct": 356,
+                "phone_only": 262,
+                "watch_only": 72,
+                "both_wrong": 92
+              },
+              "pct_all": {
+                "correct": 45.52429667519181,
+                "phone_only": 33.50383631713555,
+                "watch_only": 9.207161125319693,
+                "both_wrong": 11.764705882352942
+              },
+              "pct_errors": {
+                "phone_only": 61.502347417840376,
+                "watch_only": 16.901408450704224,
+                "both_wrong": 21.5962441314554
+              }
+            },
+            "imu_plus_uwb": {
+              "n_windows": 782,
+              "n_errors": 336,
+              "counts": {
+                "correct": 446,
+                "phone_only": 228,
+                "watch_only": 81,
+                "both_wrong": 27
+              },
+              "pct_all": {
+                "correct": 57.033248081841435,
+                "phone_only": 29.156010230179028,
+                "watch_only": 10.358056265984654,
+                "both_wrong": 3.452685421994885
+              },
+              "pct_errors": {
+                "phone_only": 67.85714285714286,
+                "watch_only": 24.107142857142858,
+                "both_wrong": 8.035714285714286
+              }
+            },
+            "fixed_joint_errors": 180,
+            "new_joint_errors": 90,
+            "net_joint_errors_removed": 90
+          }
+        }
+      }
+    }
+  },
+  "mean_seed_delta": {
+    "watch_acc": 0.1343922496338853,
+    "phone_acc": 0.0704066689196801,
+    "joint_acc": 0.1449814126394052,
+    "seq_joint_acc": 0.13257575757575757
+  },
+  "test_selected_checkpoint": false,
+  "note": "External p02 test; paired complete-window subset is shared by IMU and UWB models. IMU-all-motion uses a different denominator."
+}

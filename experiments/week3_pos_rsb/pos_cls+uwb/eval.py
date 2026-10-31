@@ -38,6 +38,11 @@ from dataset import (  # noqa: E402
     resolve_path,
     set_seed,
 )
+from dataset.live import (  # noqa: E402
+    LiveRmsPosDataset,
+    build_live_index,
+    load_live_clips,
+)
 from dataset.pos_dataset import (  # noqa: E402
     AmassRmsPosDataset,
     ImuposerRmsPosDataset,
@@ -197,6 +202,101 @@ def list_imuposer_motions(raw_dir: Path) -> List[Dict[str, str]]:
             motion = parts[1].strip() if len(parts) >= 3 else fpath.stem
             items.append({"pid": pid_path.name, "motion": motion, "file": fpath.name})
     return items
+
+
+def _subset_pred(pred: Dict[str, np.ndarray], idxs: np.ndarray) -> Dict[str, np.ndarray]:
+    return {
+        "yw": pred["yw"][idxs],
+        "yp": pred["yp"][idxs],
+        "pw": pred["pw"][idxs],
+        "pp": pred["pp"][idxs],
+        "n": int(len(idxs)),
+    }
+
+
+def live_group_breakdown(
+    meta: List[dict],
+    pred: Dict[str, np.ndarray],
+    key: str,
+    fps: float,
+    k_frames: int,
+) -> Dict[str, Any]:
+    buckets: Dict[str, List[int]] = defaultdict(list)
+    for i, m in enumerate(meta):
+        buckets[str(m.get(key, "unknown"))].append(i)
+    out: Dict[str, Any] = {}
+    for name, idxs in sorted(buckets.items(), key=lambda kv: -len(kv[1])):
+        ii = np.asarray(idxs, dtype=np.int64)
+        sub = _subset_pred(pred, ii)
+        metrics = metrics_from_pred(sub)
+        sub_meta = [meta[i] for i in ii]
+        attach_seq_stats(metrics, sub_meta, sub, "test", fps, k_frames)
+        out[name] = metrics
+    return out
+
+
+def live_clip_breakdown(
+    meta: List[dict],
+    pred: Dict[str, np.ndarray],
+    fps: float,
+    k_frames: int,
+) -> Dict[str, Any]:
+    buckets: Dict[int, List[int]] = defaultdict(list)
+    for i, m in enumerate(meta):
+        buckets[int(m["seq"])].append(i)
+    out: Dict[str, Any] = {}
+    for seq, idxs in sorted(buckets.items()):
+        ii = np.asarray(idxs, dtype=np.int64)
+        sub = _subset_pred(pred, ii)
+        metrics = metrics_from_pred(sub)
+        sub_meta = [meta[i] for i in ii]
+        attach_seq_stats(metrics, sub_meta, sub, "test", fps, k_frames)
+        head = sub_meta[0]
+        metrics["action"] = head["action"]
+        metrics["pocket"] = head["pocket"]
+        metrics["repeat"] = head["repeat"]
+        metrics["combo"] = combo_label(head["y_watch"], head["y_phone"])
+        out[str(seq)] = metrics
+    return out
+
+
+def eval_live_windows(
+    model,
+    clips,
+    index: torch.Tensor,
+    meta: List[dict],
+    cfg: dict,
+    stats: dict,
+    device,
+    batch_size: int,
+    num_workers: int,
+    window_len: int,
+    k_frames: int,
+) -> Tuple[Dict[str, Any], Dict[str, np.ndarray]]:
+    ds = LiveRmsPosDataset(
+        clips,
+        index,
+        window_len=window_len,
+        acc_scale=cfg["data"]["acc_scale"],
+        mean=stats["mean"],
+        std=stats["std"],
+        use_uwb=use_uwb_from_cfg(cfg["data"]),
+    )
+    pred = run_loader(model, make_loader(ds, batch_size, num_workers), device)
+    metrics = metrics_from_pred(pred)
+    attach_seq_stats(metrics, meta, pred, "test", cfg["data"]["fps"], k_frames)
+    fps = float(cfg["data"]["fps"])
+    combo_meta = []
+    for m in meta:
+        mm = dict(m)
+        mm["_combo"] = combo_label(m["y_watch"], m["y_phone"])
+        combo_meta.append(mm)
+    metrics["by_combo"] = live_group_breakdown(
+        combo_meta, pred, "_combo", fps, k_frames
+    )
+    metrics["by_action"] = live_group_breakdown(meta, pred, "action", fps, k_frames)
+    metrics["by_clip"] = live_clip_breakdown(meta, pred, fps, k_frames)
+    return metrics, pred
 
 
 def motion_type_breakdown(
@@ -470,6 +570,29 @@ def _print_split_details(metrics: Dict[str, Any]) -> None:
                 f"joint={m['joint_acc']:.3f} "
                 f"w={m['watch_acc']:.3f} p={m['phone_acc']:.3f}"
             )
+    if "by_combo" in metrics:
+        print("  by_combo:")
+        for name, m in metrics["by_combo"].items():
+            print(
+                f"    {name:<8} n={m['n']:<5} "
+                f"joint={m['joint_acc']:.3f} "
+                f"w={m['watch_acc']:.3f} p={m['phone_acc']:.3f} "
+                f"seq={m.get('seq_joint_acc', float('nan')):.3f}"
+            )
+    if "by_action" in metrics:
+        print("  by_action:")
+        ranked = sorted(
+            metrics["by_action"].items(),
+            key=lambda kv: kv[1]["joint_acc"],
+            reverse=True,
+        )
+        for name, m in ranked:
+            print(
+                f"    {name:<22} n={m['n']:<5} "
+                f"joint={m['joint_acc']:.3f} "
+                f"w={m['watch_acc']:.3f} p={m['phone_acc']:.3f} "
+                f"seq={m.get('seq_joint_acc', float('nan')):.3f}"
+            )
     if "window_ablation" in metrics:
         print("  window_ablation joint_acc:")
         for wlen, m in metrics["window_ablation"].items():
@@ -509,9 +632,19 @@ def main():
     parser.add_argument("--checkpoint", type=str, default=None)
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--log-dir", type=str, default=None)
-    parser.add_argument("--split", choices=["val", "test", "both"], default="both")
+    parser.add_argument(
+        "--split",
+        choices=["val", "test", "both", "live"],
+        default="both",
+    )
     parser.add_argument("--combos", type=str, default="lw_lp,lw_rp,rw_lp,rw_rp")
     parser.add_argument("--k-frames", type=int, default=30)
+    parser.add_argument(
+        "--live-dir",
+        type=str,
+        default=None,
+        help="eval_labels root (default: data.live_eval_dir)",
+    )
     parser.add_argument(
         "--no-ablation",
         action="store_true",
@@ -567,18 +700,28 @@ def main():
     k_frames = int(args.k_frames)
     do_ablation = not args.no_ablation
 
-    protocol = (
-        "Input a_M+R_MS+uwb_m; R_MS=R_MB@R_BS independent per device; "
-        "a_M unchanged; R_BS unknown / window-constant; "
-        "UWB = SMPL IMU-vert Euclidean distance (m), independent of R_BS; "
-        + offset_protocol_text(cfg["data"])
-    )
+    if args.split == "live":
+        protocol = (
+            "Recorded Apple Watch+iPhone: schema v3 reads stored a_M/R_MS "
+            "directly; legacy schema computes a_M=R_MI@R_IS@a_S and "
+            "R_MS=R_MI@R_IS; "
+            "no synthetic R_BS inject (real mount already in R_MS); "
+            "UWB = recorded watch–phone distance_m (phone channel, watch fallback); "
+            "windows with missing IMU/UWB dropped."
+        )
+    else:
+        protocol = (
+            "Input a_M+R_MS+uwb_m; R_MS=R_MB@R_BS independent per device; "
+            "a_M unchanged; R_BS unknown / window-constant; "
+            "UWB = SMPL IMU-vert Euclidean distance (m), independent of R_BS; "
+            + offset_protocol_text(cfg["data"])
+        )
     all_metrics: Dict[str, Any] = {"protocol": protocol}
     table_rows: List[Dict[str, Any]] = []
 
     pack = None
     val_ids = None
-    if args.split in ("val", "both") or do_ablation:
+    if args.split in ("val", "both") or (do_ablation and args.split != "live"):
         pack = load_amass_rms_pack(cfg)
         if idx_pt.exists():
             payload = torch.load(idx_pt, map_location="cpu")
@@ -718,8 +861,82 @@ def main():
                 print(f"saved {out_path}")
             _print_split_details(metrics)
 
+    if args.split == "live":
+        live_root = resolve_path(
+            args.live_dir
+            or cfg["data"].get("live_eval_dir")
+            or "experiments/week3_pos_rsb/pos_cls+uwb/dataset/eval_labels"
+        )
+        if not live_root.exists():
+            raise FileNotFoundError(live_root)
+        clips = load_live_clips(live_root, skip_trial=True)
+        index, meta, coverage = build_live_index(
+            clips,
+            int(cfg["data"]["window_len"]),
+            int(cfg["data"]["test_stride"]),
+        )
+        print(f"\n======== Evaluating split=live dir={live_root} ========")
+        print(
+            f"  clips={coverage['n_clips']} "
+            f"windows kept={coverage['n_windows_kept']}/"
+            f"{coverage['n_windows_possible']} "
+            f"(dropped {coverage['n_windows_dropped']} incomplete)"
+        )
+        if index.shape[0] == 0:
+            raise RuntimeError("no complete live windows (need 90 consecutive valid frames)")
+        metrics, pred = eval_live_windows(
+            model,
+            clips,
+            index,
+            meta,
+            cfg,
+            stats,
+            device,
+            batch_size,
+            num_workers,
+            int(cfg["data"]["window_len"]),
+            k_frames,
+        )
+        metrics["split"] = "Live"
+        metrics["combo"] = "recorded"
+        metrics["coverage"] = coverage
+        metrics["live_dir"] = str(live_root)
+        all_metrics["live"] = metrics
+        table_rows.append(
+            {
+                "split": "Live all",
+                "combo": "mix",
+                "watch_acc": metrics["watch_acc"],
+                "phone_acc": metrics["phone_acc"],
+                "joint_acc": metrics["joint_acc"],
+                "seq_joint_acc": metrics.get("seq_joint_acc", float("nan")),
+            }
+        )
+        for name, m in metrics.get("by_combo", {}).items():
+            table_rows.append(
+                {
+                    "split": "Live",
+                    "combo": name,
+                    "watch_acc": m["watch_acc"],
+                    "phone_acc": m["phone_acc"],
+                    "joint_acc": m["joint_acc"],
+                    "seq_joint_acc": m.get("seq_joint_acc", float("nan")),
+                }
+            )
+        out_path = log_dir / "metrics_live.json"
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(metrics, f, indent=2)
+        print(f"saved {out_path}")
+        _print_split_details(metrics)
+
     print_main_table(table_rows)
     summary = {"protocol": protocol, "table": table_rows, "details": all_metrics}
+    if args.split == "live":
+        summary_path = log_dir / "metrics_live_summary.json"
+        with open(summary_path, "w", encoding="utf-8") as f:
+            json.dump(summary, f, indent=2)
+        print(f"\nsaved summary {summary_path}")
+        return
     summary_path = log_dir / "metrics_summary.json"
     with open(summary_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)

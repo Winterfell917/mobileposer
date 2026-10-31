@@ -1,0 +1,163 @@
+{
+  "definitions": {
+    "recovery_rate": "fully fixed / IMU-only joint-wrong windows",
+    "regression_rate": "new joint errors / IMU-only joint-correct windows",
+    "partial_recovery": "both wrong -> exactly one wrong; still joint-wrong",
+    "interval": "union of consecutive regressed 3-second windows, not exact physical error duration"
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "n_windows": 2959,
+      "original_wrong": 1908,
+      "original_correct": 1051,
+      "original_wrong_outcomes": {
+        "fully_fixed": 637,
+        "partially_fixed": 209,
+        "same_error_state": 922,
+        "switched_wrong_head": 75,
+        "worsened_to_both": 65
+      },
+      "original_correct_outcomes": {
+        "retained_correct": 790,
+        "new_phone_only": 163,
+        "new_watch_only": 67,
+        "new_both_wrong": 31
+      },
+      "recovery_rate_pct": 33.38574423480084,
+      "regression_rate_pct": 24.83349191246432,
+      "new_errors": 261,
+      "net_correct_gain": 376,
+      "net_joint_gain_pp": 12.70699560662386,
+      "matrix": [
+        [
+          790,
+          163,
+          67,
+          31
+        ],
+        [
+          371,
+          607,
+          12,
+          53
+        ],
+        [
+          226,
+          63,
+          220,
+          12
+        ],
+        [
+          40,
+          193,
+          16,
+          95
+        ]
+      ],
+      "clips_with_regressions": 21
+    },
+    {
+      "seed": 43,
+      "n_windows": 2959,
+      "original_wrong": 2195,
+      "original_correct": 764,
+      "original_wrong_outcomes": {
+        "fully_fixed": 860,
+        "partially_fixed": 168,
+        "same_error_state": 1012,
+        "switched_wrong_head": 81,
+        "worsened_to_both": 74
+      },
+      "original_correct_outcomes": {
+        "retained_correct": 518,
+        "new_phone_only": 153,
+        "new_watch_only": 33,
+        "new_both_wrong": 60
+      },
+      "recovery_rate_pct": 39.17995444191344,
+      "regression_rate_pct": 32.19895287958115,
+      "new_errors": 246,
+      "net_correct_gain": 614,
+      "net_joint_gain_pp": 20.75025346400811,
+      "matrix": [
+        [
+          518,
+          153,
+          33,
+          60
+        ],
+        [
+          479,
+          647,
+          3,
+          29
+        ],
+        [
+          284,
+          78,
+          255,
+          45
+        ],
+        [
+          97,
+          157,
+          11,
+          110
+        ]
+      ],
+      "clips_with_regressions": 18
+    },
+    {
+      "seed": 44,
+      "n_windows": 2959,
+      "original_wrong": 2002,
+      "original_correct": 957,
+      "original_wrong_outcomes": {
+        "fully_fixed": 554,
+        "partially_fixed": 253,
+        "same_error_state": 1109,
+        "switched_wrong_head": 55,
+        "worsened_to_both": 31
+      },
+      "original_correct_outcomes": {
+        "retained_correct": 700,
+        "new_phone_only": 183,
+        "new_watch_only": 62,
+        "new_both_wrong": 12
+      },
+      "recovery_rate_pct": 27.672327672327672,
+      "regression_rate_pct": 26.854754440961337,
+      "new_errors": 257,
+      "net_correct_gain": 297,
+      "net_joint_gain_pp": 10.037174721189592,
+      "matrix": [
+        [
+          700,
+          183,
+          62,
+          12
+        ],
+        [
+          369,
+          741,
+          11,
+          29
+        ],
+        [
+          148,
+          44,
+          222,
+          2
+        ],
+        [
+          37,
+          228,
+          25,
+          146
+        ]
+      ],
+      "clips_with_regressions": 20
+    }
+  ]
+}

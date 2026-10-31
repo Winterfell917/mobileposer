@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Train pos_cls+uwb step-1: position from a_M + R_MS + UWB meters (unknown R_BS)."""
+"""Train position classification from a_M + R_MS + UWB meters.
+
+``data.source`` selects synthetic AMASS windows or recorded real-UWB windows.
+"""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +19,7 @@ if str(_EXP_DIR) not in sys.path:
     sys.path.insert(0, str(_EXP_DIR))
 
 from dataset import load_config, load_norm_stats, resolve_path, set_seed  # noqa: E402
+from dataset.live import load_real_uwb_pack, make_real_uwb_loaders  # noqa: E402
 from dataset.pos_dataset import load_amass_rms_pack, make_amass_rms_loaders  # noqa: E402
 from dataset.uwb import use_uwb_from_cfg  # noqa: E402
 from models import PosClassifier  # noqa: E402
@@ -66,13 +70,22 @@ def main():
     cfg = load_config(resolve_path(args.config))
     set_seed(cfg["experiment"]["seed"])
 
+    data_source = str(cfg["data"].get("source", "amass")).strip().lower()
+    if data_source not in {"amass", "real_uwb"}:
+        raise ValueError(f"unsupported data.source={data_source!r}")
+    if data_source == "real_uwb" and args.yaw_align:
+        raise ValueError("--yaw-align is not supported for recorded real-UWB data")
+
     data_dir = resolve_path(cfg["data"]["out_dir"])
     stats_pt = data_dir / "norm_stats.pt"
-    idx_pt = data_dir / "amass_index.pt"
+    idx_name = "real_uwb_index.pt" if data_source == "real_uwb" else "amass_index.pt"
+    idx_pt = data_dir / idx_name
     for p in (idx_pt, stats_pt):
         if not p.exists():
             raise FileNotFoundError(
-                f"Missing {p}. Run dataset/build_amass.py first."
+                f"Missing {p}. Run dataset/"
+                f"{'build_real_uwb.py' if data_source == 'real_uwb' else 'build_amass.py'} "
+                "first."
             )
 
     ckpt_dir = resolve_path(cfg["train"]["ckpt_dir"])
@@ -85,24 +98,37 @@ def main():
     )
     device = torch.device(device_name)
     stats = load_norm_stats(stats_pt)
-    pack = load_amass_rms_pack(cfg)
-    train_loader, val_loader = make_amass_rms_loaders(
-        cfg, stats, pack, yaw_align=bool(args.yaw_align)
-    )
+    if data_source == "real_uwb":
+        pack = load_real_uwb_pack(cfg)
+        train_loader, val_loader = make_real_uwb_loaders(cfg, stats, pack)
+        data_protocol = (
+            "recorded true mount; no synthetic R_BS; "
+            + ("recorded UWB" if use_uwb_from_cfg(cfg["data"]) else "IMU only")
+        )
+    else:
+        pack = load_amass_rms_pack(cfg)
+        train_loader, val_loader = make_amass_rms_loaders(
+            cfg, stats, pack, yaw_align=bool(args.yaw_align)
+        )
+        data_protocol = (
+            "synthetic AMASS; R_BS unknown/window-constant; synthetic UWB"
+        )
     n_in = int(cfg["data"]["input_dim"])
     use_uwb = use_uwb_from_cfg(cfg["data"])
     stats_dim = int(stats["mean"].shape[0])
     if stats_dim != n_in:
+        builder = "build_real_uwb.py" if data_source == "real_uwb" else "build_amass.py"
         raise RuntimeError(
             f"norm_stats dim={stats_dim} != config input_dim={n_in}. "
-            "Re-run dataset/build_amass.py with this config."
+            f"Re-run dataset/{builder} with this config."
         )
     print(
-        f"[week3 pos_cls+uwb] train_windows={len(train_loader.dataset)} "
+        f"[week3 pos_cls+uwb] source={data_source} "
+        f"train_windows={len(train_loader.dataset)} "
         f"val_windows={len(val_loader.dataset)} "
-        f"input=a_M+R_MS+uwb_m ({n_in}) use_uwb={use_uwb} "
-        f"R_BS unknown / window-constant "
-        f"yaw_align={bool(args.yaw_align)}"
+        f"input={'a_M+R_MS+uwb_m' if use_uwb else 'a_M+R_MS'} "
+        f"({n_in}) use_uwb={use_uwb} "
+        f"protocol={data_protocol} yaw_align={bool(args.yaw_align)}"
     )
 
     model = PosClassifier(

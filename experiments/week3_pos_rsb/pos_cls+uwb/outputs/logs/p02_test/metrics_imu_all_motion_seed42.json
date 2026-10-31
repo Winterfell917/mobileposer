@@ -1,0 +1,7449 @@
+{
+  "n": 3080,
+  "watch_acc": 0.7064935064935065,
+  "phone_acc": 0.535064935064935,
+  "joint_acc": 0.3577922077922078,
+  "cm_watch": [
+    [
+      999,
+      506
+    ],
+    [
+      398,
+      1177
+    ]
+  ],
+  "cm_phone": [
+    [
+      619,
+      991
+    ],
+    [
+      441,
+      1029
+    ]
+  ],
+  "cm_joint4": [
+    [
+      198,
+      314,
+      213,
+      115
+    ],
+    [
+      199,
+      288,
+      40,
+      138
+    ],
+    [
+      35,
+      170,
+      173,
+      392
+    ],
+    [
+      33,
+      160,
+      169,
+      443
+    ]
+  ],
+  "loss": 5.594538676274287,
+  "seq_joint_acc": 0.36363636363636365,
+  "n_seq": 88,
+  "init_done": {
+    "k_frames": 30,
+    "n_seq": 88,
+    "init_rate": 1.0,
+    "init_correct_rate": 0.3977272727272727,
+    "never_init": 0,
+    "latency_frames_mean": 31.53409090909091,
+    "latency_frames_median": 30.0,
+    "latency_sec_mean": 1.0511363636363635,
+    "latency_sec_median": 1.0
+  },
+  "by_combo": {
+    "LW+LP": {
+      "n": 840,
+      "watch_acc": 0.6095238095238096,
+      "phone_acc": 0.48928571428571427,
+      "joint_acc": 0.2357142857142857,
+      "cm_watch": [
+        [
+          512,
+          328
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          411,
+          429
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          198,
+          314,
+          213,
+          115
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.20833333333333334,
+      "n_seq": 24,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 24,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.25,
+        "never_init": 0,
+        "latency_frames_mean": 31.875,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0625,
+        "latency_sec_median": 1.0
+      }
+    },
+    "RW+RP": {
+      "n": 805,
+      "watch_acc": 0.760248447204969,
+      "phone_acc": 0.7490683229813665,
+      "joint_acc": 0.5503105590062112,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          193,
+          612
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          202,
+          603
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          33,
+          160,
+          169,
+          443
+        ]
+      ],
+      "seq_joint_acc": 0.6086956521739131,
+      "n_seq": 23,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 23,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.5652173913043478,
+        "never_init": 0,
+        "latency_frames_mean": 31.956521739130434,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.065217391304348,
+        "latency_sec_median": 1.0
+      }
+    },
+    "RW+LP": {
+      "n": 770,
+      "watch_acc": 0.7337662337662337,
+      "phone_acc": 0.2701298701298701,
+      "joint_acc": 0.22467532467532467,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          205,
+          565
+        ]
+      ],
+      "cm_phone": [
+        [
+          208,
+          562
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          170,
+          173,
+          392
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.22727272727272727,
+      "n_seq": 22,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 22,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.22727272727272727,
+        "never_init": 0,
+        "latency_frames_mean": 31.363636363636363,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0454545454545454,
+        "latency_sec_median": 1.0
+      }
+    },
+    "LW+RP": {
+      "n": 665,
+      "watch_acc": 0.7323308270676692,
+      "phone_acc": 0.6406015037593985,
+      "joint_acc": 0.4330827067669173,
+      "cm_watch": [
+        [
+          487,
+          178
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          239,
+          426
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          199,
+          288,
+          40,
+          138
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.42105263157894735,
+      "n_seq": 19,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 19,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.5789473684210527,
+        "never_init": 0,
+        "latency_frames_mean": 30.789473684210527,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0263157894736843,
+        "latency_sec_median": 1.0
+      }
+    }
+  },
+  "by_action": {
+    "BendingPickingUp": {
+      "n": 280,
+      "watch_acc": 0.7392857142857143,
+      "phone_acc": 0.35,
+      "joint_acc": 0.225,
+      "cm_watch": [
+        [
+          137,
+          3
+        ],
+        [
+          70,
+          70
+        ]
+      ],
+      "cm_phone": [
+        [
+          8,
+          132
+        ],
+        [
+          50,
+          90
+        ]
+      ],
+      "cm_joint4": [
+        [
+          8,
+          59,
+          0,
+          3
+        ],
+        [
+          50,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          35
+        ],
+        [
+          0,
+          35,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 0.25,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.375,
+        "never_init": 0,
+        "latency_frames_mean": 31.875,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0625,
+        "latency_sec_median": 1.0
+      }
+    },
+    "Boxing": {
+      "n": 280,
+      "watch_acc": 0.5357142857142857,
+      "phone_acc": 0.7535714285714286,
+      "joint_acc": 0.4,
+      "cm_watch": [
+        [
+          12,
+          128
+        ],
+        [
+          2,
+          138
+        ]
+      ],
+      "cm_phone": [
+        [
+          102,
+          38
+        ],
+        [
+          31,
+          109
+        ]
+      ],
+      "cm_joint4": [
+        [
+          12,
+          0,
+          58,
+          0
+        ],
+        [
+          0,
+          0,
+          31,
+          39
+        ],
+        [
+          0,
+          0,
+          32,
+          38
+        ],
+        [
+          0,
+          2,
+          0,
+          68
+        ]
+      ],
+      "seq_joint_acc": 0.375,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.375,
+        "never_init": 0,
+        "latency_frames_mean": 31.875,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0625,
+        "latency_sec_median": 1.0
+      }
+    },
+    "Clapping": {
+      "n": 280,
+      "watch_acc": 0.42857142857142855,
+      "phone_acc": 0.40714285714285714,
+      "joint_acc": 0.21785714285714286,
+      "cm_watch": [
+        [
+          67,
+          73
+        ],
+        [
+          87,
+          53
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          105
+        ],
+        [
+          61,
+          79
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          35,
+          35
+        ],
+        [
+          52,
+          15,
+          0,
+          3
+        ],
+        [
+          0,
+          70,
+          0,
+          0
+        ],
+        [
+          2,
+          15,
+          7,
+          46
+        ]
+      ],
+      "seq_joint_acc": 0.25,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.375,
+        "never_init": 0,
+        "latency_frames_mean": 35.625,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.1875,
+        "latency_sec_median": 1.0
+      }
+    },
+    "Jogging": {
+      "n": 280,
+      "watch_acc": 0.7035714285714286,
+      "phone_acc": 0.5035714285714286,
+      "joint_acc": 0.30714285714285716,
+      "cm_watch": [
+        [
+          57,
+          83
+        ],
+        [
+          0,
+          140
+        ]
+      ],
+      "cm_phone": [
+        [
+          9,
+          131
+        ],
+        [
+          8,
+          132
+        ]
+      ],
+      "cm_joint4": [
+        [
+          3,
+          35,
+          4,
+          28
+        ],
+        [
+          2,
+          17,
+          0,
+          51
+        ],
+        [
+          0,
+          0,
+          2,
+          68
+        ],
+        [
+          0,
+          0,
+          6,
+          64
+        ]
+      ],
+      "seq_joint_acc": 0.25,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.5,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      }
+    },
+    "Sitting": {
+      "n": 280,
+      "watch_acc": 0.625,
+      "phone_acc": 0.8571428571428571,
+      "joint_acc": 0.48214285714285715,
+      "cm_watch": [
+        [
+          140,
+          0
+        ],
+        [
+          105,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          135,
+          5
+        ],
+        [
+          35,
+          105
+        ]
+      ],
+      "cm_joint4": [
+        [
+          65,
+          5,
+          0,
+          0
+        ],
+        [
+          35,
+          35,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          70,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.5,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.375,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      }
+    },
+    "Standing": {
+      "n": 280,
+      "watch_acc": 0.8392857142857143,
+      "phone_acc": 0.3357142857142857,
+      "joint_acc": 0.20714285714285716,
+      "cm_watch": [
+        [
+          95,
+          45
+        ],
+        [
+          0,
+          140
+        ]
+      ],
+      "cm_phone": [
+        [
+          36,
+          104
+        ],
+        [
+          82,
+          58
+        ]
+      ],
+      "cm_joint4": [
+        [
+          35,
+          35,
+          0,
+          0
+        ],
+        [
+          23,
+          2,
+          9,
+          36
+        ],
+        [
+          0,
+          0,
+          1,
+          69
+        ],
+        [
+          0,
+          0,
+          50,
+          20
+        ]
+      ],
+      "seq_joint_acc": 0.25,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.25,
+        "never_init": 0,
+        "latency_frames_mean": 31.875,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0625,
+        "latency_sec_median": 1.0
+      }
+    },
+    "Walking": {
+      "n": 280,
+      "watch_acc": 0.9678571428571429,
+      "phone_acc": 0.4,
+      "joint_acc": 0.3678571428571429,
+      "cm_watch": [
+        [
+          131,
+          9
+        ],
+        [
+          0,
+          140
+        ]
+      ],
+      "cm_phone": [
+        [
+          8,
+          132
+        ],
+        [
+          36,
+          104
+        ]
+      ],
+      "cm_joint4": [
+        [
+          4,
+          66,
+          0,
+          0
+        ],
+        [
+          0,
+          61,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          4,
+          66
+        ],
+        [
+          0,
+          0,
+          36,
+          34
+        ]
+      ],
+      "seq_joint_acc": 0.375,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.25,
+        "never_init": 0,
+        "latency_frames_mean": 31.875,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0625,
+        "latency_sec_median": 1.0
+      }
+    },
+    "Waving": {
+      "n": 280,
+      "watch_acc": 0.5714285714285714,
+      "phone_acc": 0.475,
+      "joint_acc": 0.3892857142857143,
+      "cm_watch": [
+        [
+          118,
+          22
+        ],
+        [
+          98,
+          42
+        ]
+      ],
+      "cm_phone": [
+        [
+          61,
+          79
+        ],
+        [
+          68,
+          72
+        ]
+      ],
+      "cm_joint4": [
+        [
+          39,
+          9,
+          22,
+          0
+        ],
+        [
+          2,
+          68,
+          0,
+          0
+        ],
+        [
+          0,
+          65,
+          0,
+          5
+        ],
+        [
+          31,
+          2,
+          35,
+          2
+        ]
+      ],
+      "seq_joint_acc": 0.375,
+      "n_seq": 8,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 8,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.5,
+        "never_init": 0,
+        "latency_frames_mean": 31.875,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0625,
+        "latency_sec_median": 1.0
+      }
+    },
+    "ArmCrossing": {
+      "n": 245,
+      "watch_acc": 0.5714285714285714,
+      "phone_acc": 0.8571428571428571,
+      "joint_acc": 0.42857142857142855,
+      "cm_watch": [
+        [
+          70,
+          70
+        ],
+        [
+          35,
+          70
+        ]
+      ],
+      "cm_phone": [
+        [
+          105,
+          0
+        ],
+        [
+          35,
+          105
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          70,
+          0
+        ],
+        [
+          35,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 0.42857142857142855,
+      "n_seq": 7,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 7,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.42857142857142855,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      }
+    },
+    "Kicking": {
+      "n": 210,
+      "watch_acc": 0.9761904761904762,
+      "phone_acc": 0.35714285714285715,
+      "joint_acc": 0.3333333333333333,
+      "cm_watch": [
+        [
+          65,
+          5
+        ],
+        [
+          0,
+          140
+        ]
+      ],
+      "cm_phone": [
+        [
+          5,
+          135
+        ],
+        [
+          0,
+          70
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          65,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          70
+        ],
+        [
+          0,
+          0,
+          0,
+          70
+        ]
+      ],
+      "seq_joint_acc": 0.3333333333333333,
+      "n_seq": 6,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 6,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.3333333333333333,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      }
+    },
+    "SitDownStandUp": {
+      "n": 210,
+      "watch_acc": 0.9809523809523809,
+      "phone_acc": 0.6523809523809524,
+      "joint_acc": 0.6333333333333333,
+      "cm_watch": [
+        [
+          101,
+          4
+        ],
+        [
+          0,
+          105
+        ]
+      ],
+      "cm_phone": [
+        [
+          67,
+          73
+        ],
+        [
+          0,
+          70
+        ]
+      ],
+      "cm_joint4": [
+        [
+          31,
+          35,
+          4,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          38
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 0.6666666666666666,
+      "n_seq": 6,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 6,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.6666666666666666,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      }
+    },
+    "JumpingJacks": {
+      "n": 175,
+      "watch_acc": 0.6285714285714286,
+      "phone_acc": 0.4742857142857143,
+      "joint_acc": 0.38285714285714284,
+      "cm_watch": [
+        [
+          6,
+          64
+        ],
+        [
+          1,
+          104
+        ]
+      ],
+      "cm_phone": [
+        [
+          48,
+          57
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          1,
+          5,
+          15,
+          49
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          3
+        ],
+        [
+          0,
+          1,
+          35,
+          34
+        ]
+      ],
+      "seq_joint_acc": 0.4,
+      "n_seq": 5,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 5,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.4,
+        "never_init": 0,
+        "latency_frames_mean": 33.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.1,
+        "latency_sec_median": 1.0
+      }
+    }
+  },
+  "by_clip": {
+    "0": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "ArmCrossing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "1": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "ArmCrossing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "2": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "ArmCrossing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "3": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "ArmCrossing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "4": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "ArmCrossing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "5": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "ArmCrossing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "6": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "ArmCrossing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "7": {
+      "n": 35,
+      "watch_acc": 0.9142857142857143,
+      "phone_acc": 0.02857142857142857,
+      "joint_acc": 0.02857142857142857,
+      "cm_watch": [
+        [
+          32,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          1,
+          34
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          1,
+          31,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "BendingPickingUp",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "8": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.2,
+      "joint_acc": 0.2,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          7,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          7,
+          28,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "BendingPickingUp",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "9": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "BendingPickingUp",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "10": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.5714285714285714,
+      "joint_acc": 0.5714285714285714,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          20
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "BendingPickingUp",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "11": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "BendingPickingUp",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "12": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "BendingPickingUp",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "13": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "BendingPickingUp",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "14": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "BendingPickingUp",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "15": {
+      "n": 35,
+      "watch_acc": 0.34285714285714286,
+      "phone_acc": 1.0,
+      "joint_acc": 0.34285714285714286,
+      "cm_watch": [
+        [
+          12,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          12,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Boxing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "16": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Boxing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "17": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 0.5714285714285714,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          20
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Boxing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "18": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 0.5428571428571428,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          16,
+          19
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Boxing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "19": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.9142857142857143,
+      "joint_acc": 0.9142857142857143,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          32,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Boxing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "20": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Boxing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "21": {
+      "n": 35,
+      "watch_acc": 0.9428571428571428,
+      "phone_acc": 1.0,
+      "joint_acc": 0.9428571428571428,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          33
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          33
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Boxing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "22": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Boxing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "23": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Clapping",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "24": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Clapping",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "25": {
+      "n": 35,
+      "watch_acc": 0.9142857142857143,
+      "phone_acc": 0.5142857142857142,
+      "joint_acc": 0.42857142857142855,
+      "cm_watch": [
+        [
+          32,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          15,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Clapping",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "26": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Clapping",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "27": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Clapping",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "28": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Clapping",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "29": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.8285714285714286,
+      "joint_acc": 0.8285714285714286,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          29
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          29
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Clapping",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "30": {
+      "n": 35,
+      "watch_acc": 0.5142857142857142,
+      "phone_acc": 0.9142857142857143,
+      "joint_acc": 0.4857142857142857,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          32
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          15,
+          1,
+          17
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 60.0,
+        "latency_frames_median": 60.0,
+        "latency_sec_mean": 2.0,
+        "latency_sec_median": 2.0
+      },
+      "action": "Clapping",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "31": {
+      "n": 35,
+      "watch_acc": 0.08571428571428572,
+      "phone_acc": 0.11428571428571428,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          3,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          4,
+          31
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          3,
+          4,
+          28
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Jogging",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "32": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.08571428571428572,
+      "joint_acc": 0.08571428571428572,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          3,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          3,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Jogging",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "33": {
+      "n": 35,
+      "watch_acc": 0.08571428571428572,
+      "phone_acc": 0.9428571428571428,
+      "joint_acc": 0.02857142857142857,
+      "cm_watch": [
+        [
+          3,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          33
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          32
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Jogging",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "34": {
+      "n": 35,
+      "watch_acc": 0.45714285714285713,
+      "phone_acc": 1.0,
+      "joint_acc": 0.45714285714285713,
+      "cm_watch": [
+        [
+          16,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Jogging",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "35": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.05714285714285714,
+      "joint_acc": 0.05714285714285714,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          2,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          33
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Jogging",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "36": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Jogging",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "37": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.8285714285714286,
+      "joint_acc": 0.8285714285714286,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          29
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          29
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Jogging",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "38": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Jogging",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "39": {
+      "n": 35,
+      "watch_acc": 0.05714285714285714,
+      "phone_acc": 0.11428571428571428,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          2,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          4,
+          31
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          2,
+          4,
+          29
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "JumpingJacks",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "40": {
+      "n": 35,
+      "watch_acc": 0.11428571428571428,
+      "phone_acc": 0.34285714285714286,
+      "joint_acc": 0.02857142857142857,
+      "cm_watch": [
+        [
+          4,
+          31
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          12,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          1,
+          3,
+          11,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "JumpingJacks",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "41": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.9142857142857143,
+      "joint_acc": 0.9142857142857143,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          32,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "JumpingJacks",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "42": {
+      "n": 35,
+      "watch_acc": 0.9714285714285714,
+      "phone_acc": 1.0,
+      "joint_acc": 0.9714285714285714,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          34
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          34
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "JumpingJacks",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "43": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "JumpingJacks",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "44": {
+      "n": 35,
+      "watch_acc": 0.8571428571428571,
+      "phone_acc": 0.14285714285714285,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          30,
+          5
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          5,
+          30
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          30,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Kicking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "45": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Kicking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "46": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Kicking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "47": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Kicking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "48": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Kicking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "49": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Kicking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "50": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "SitDownStandUp",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "51": {
+      "n": 35,
+      "watch_acc": 0.8857142857142857,
+      "phone_acc": 1.0,
+      "joint_acc": 0.8857142857142857,
+      "cm_watch": [
+        [
+          31,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          31,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "SitDownStandUp",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "52": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "SitDownStandUp",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "53": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.08571428571428572,
+      "joint_acc": 0.08571428571428572,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          3,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          32
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "SitDownStandUp",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "54": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.8285714285714286,
+      "joint_acc": 0.8285714285714286,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          29,
+          6
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          29,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "SitDownStandUp",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "55": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "SitDownStandUp",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "56": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.8571428571428571,
+      "joint_acc": 0.8571428571428571,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          30,
+          5
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          30,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Sitting",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "57": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Sitting",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "58": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Sitting",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "59": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Sitting",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "60": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Sitting",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "61": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Sitting",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "62": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Sitting",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "63": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Sitting",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "64": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Standing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "65": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Standing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "66": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 1.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Standing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "67": {
+      "n": 35,
+      "watch_acc": 0.7142857142857143,
+      "phone_acc": 0.08571428571428572,
+      "joint_acc": 0.05714285714285714,
+      "cm_watch": [
+        [
+          25,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          3
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          2,
+          9,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Standing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "68": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.02857142857142857,
+      "joint_acc": 0.02857142857142857,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          1,
+          34
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          34
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Standing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "69": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Standing",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "70": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Standing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "71": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.5714285714285714,
+      "joint_acc": 0.5714285714285714,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          20
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          20
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Standing",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "72": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.05714285714285714,
+      "joint_acc": 0.05714285714285714,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          2,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          2,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Walking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "73": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.05714285714285714,
+      "joint_acc": 0.05714285714285714,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          2,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          2,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Walking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "74": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Walking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "75": {
+      "n": 35,
+      "watch_acc": 0.7428571428571429,
+      "phone_acc": 1.0,
+      "joint_acc": 0.7428571428571429,
+      "cm_watch": [
+        [
+          26,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          26,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Walking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "76": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Walking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "77": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.11428571428571428,
+      "joint_acc": 0.11428571428571428,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          4,
+          31
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Walking",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "78": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.3142857142857143,
+      "joint_acc": 0.3142857142857143,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          24,
+          11
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          24,
+          11
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Walking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "79": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.6571428571428571,
+      "joint_acc": 0.6571428571428571,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          23
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          23
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Walking",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "80": {
+      "n": 35,
+      "watch_acc": 0.37142857142857144,
+      "phone_acc": 1.0,
+      "joint_acc": 0.37142857142857144,
+      "cm_watch": [
+        [
+          13,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          13,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Waving",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "81": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.7428571428571429,
+      "joint_acc": 0.7428571428571429,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          26,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          26,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Waving",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "LW+LP"
+    },
+    "82": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 1.0,
+      "joint_acc": 1.0,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Waving",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "83": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.9428571428571428,
+      "joint_acc": 0.9428571428571428,
+      "cm_watch": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          33
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 1.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Waving",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "LW+RP"
+    },
+    "84": {
+      "n": 35,
+      "watch_acc": 0.14285714285714285,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          5
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          30,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 45.0,
+        "latency_frames_median": 45.0,
+        "latency_sec_mean": 1.5,
+        "latency_sec_median": 1.5
+      },
+      "action": "Waving",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "85": {
+      "n": 35,
+      "watch_acc": 0.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Waving",
+      "pocket": "lp",
+      "repeat": 1,
+      "combo": "RW+LP"
+    },
+    "86": {
+      "n": 35,
+      "watch_acc": 0.05714285714285714,
+      "phone_acc": 0.11428571428571428,
+      "joint_acc": 0.05714285714285714,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          33,
+          2
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          31,
+          4
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          2,
+          0,
+          2
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 1.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Waving",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    },
+    "87": {
+      "n": 35,
+      "watch_acc": 1.0,
+      "phone_acc": 0.0,
+      "joint_acc": 0.0,
+      "cm_watch": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "cm_phone": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "cm_joint4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0
+        ]
+      ],
+      "seq_joint_acc": 0.0,
+      "n_seq": 1,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 1,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.0,
+        "never_init": 0,
+        "latency_frames_mean": 30.0,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0,
+        "latency_sec_median": 1.0
+      },
+      "action": "Waving",
+      "pocket": "rp",
+      "repeat": 1,
+      "combo": "RW+RP"
+    }
+  },
+  "by_facing": {
+    "screen_in": {
+      "n": 1540,
+      "watch_acc": 0.675974025974026,
+      "phone_acc": 0.5097402597402597,
+      "joint_acc": 0.3194805194805195,
+      "cm_watch": [
+        [
+          442,
+          293
+        ],
+        [
+          206,
+          599
+        ]
+      ],
+      "cm_phone": [
+        [
+          291,
+          549
+        ],
+        [
+          206,
+          494
+        ]
+      ],
+      "cm_joint4": [
+        [
+          58,
+          174,
+          93,
+          95
+        ],
+        [
+          89,
+          121,
+          15,
+          90
+        ],
+        [
+          0,
+          65,
+          140,
+          215
+        ],
+        [
+          31,
+          110,
+          71,
+          173
+        ]
+      ],
+      "seq_joint_acc": 0.29545454545454547,
+      "n_seq": 44,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 44,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.3409090909090909,
+        "never_init": 0,
+        "latency_frames_mean": 31.704545454545453,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0568181818181819,
+        "latency_sec_median": 1.0
+      }
+    },
+    "screen_out": {
+      "n": 1540,
+      "watch_acc": 0.737012987012987,
+      "phone_acc": 0.5603896103896104,
+      "joint_acc": 0.3961038961038961,
+      "cm_watch": [
+        [
+          557,
+          213
+        ],
+        [
+          192,
+          578
+        ]
+      ],
+      "cm_phone": [
+        [
+          328,
+          442
+        ],
+        [
+          235,
+          535
+        ]
+      ],
+      "cm_joint4": [
+        [
+          140,
+          140,
+          120,
+          20
+        ],
+        [
+          110,
+          167,
+          25,
+          48
+        ],
+        [
+          35,
+          105,
+          33,
+          177
+        ],
+        [
+          2,
+          50,
+          98,
+          270
+        ]
+      ],
+      "seq_joint_acc": 0.4318181818181818,
+      "n_seq": 44,
+      "init_done": {
+        "k_frames": 30,
+        "n_seq": 44,
+        "init_rate": 1.0,
+        "init_correct_rate": 0.45454545454545453,
+        "never_init": 0,
+        "latency_frames_mean": 31.363636363636363,
+        "latency_frames_median": 30.0,
+        "latency_sec_mean": 1.0454545454545454,
+        "latency_sec_median": 1.0
+      }
+    }
+  },
+  "train_actions": [
+    "ArmCrossing",
+    "Boxing",
+    "Clapping",
+    "Jogging",
+    "JumpingJacks",
+    "Kicking",
+    "Sitting",
+    "Standing",
+    "Walking",
+    "Waving"
+  ],
+  "by_action_novelty": {
+    "seen": {
+      "n": 2590,
+      "watch_acc": 0.6806949806949807,
+      "phone_acc": 0.5455598455598456,
+      "joint_acc": 0.3498069498069498,
+      "cm_watch": [
+        [
+          761,
+          499
+        ],
+        [
+          328,
+          1002
+        ]
+      ],
+      "cm_phone": [
+        [
+          544,
+          786
+        ],
+        [
+          391,
+          869
+        ]
+      ],
+      "cm_joint4": [
+        [
+          159,
+          220,
+          209,
+          112
+        ],
+        [
+          149,
+          233,
+          40,
+          138
+        ],
+        [
+          35,
+          135,
+          141,
+          319
+        ],
+        [
+          33,
+          125,
+          169,
+          373
+        ]
+      ],
+      "seq_joint_acc": 0.35135135135135137,
+      "n_seq": 74
+    },
+    "unseen": {
+      "n": 490,
+      "watch_acc": 0.8428571428571429,
+      "phone_acc": 0.47959183673469385,
+      "joint_acc": 0.4,
+      "cm_watch": [
+        [
+          238,
+          7
+        ],
+        [
+          70,
+          175
+        ]
+      ],
+      "cm_phone": [
+        [
+          75,
+          205
+        ],
+        [
+          50,
+          160
+        ]
+      ],
+      "cm_joint4": [
+        [
+          39,
+          94,
+          4,
+          3
+        ],
+        [
+          50,
+          55,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          32,
+          73
+        ],
+        [
+          0,
+          35,
+          0,
+          70
+        ]
+      ],
+      "seq_joint_acc": 0.42857142857142855,
+      "n_seq": 14
+    }
+  },
+  "subject": "p02",
+  "split": "independent_external_test",
+  "seed": 42,
+  "mode": "imu",
+  "checkpoint": "/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_imu/best_joint_acc.pt",
+  "checkpoint_epoch": 31,
+  "selected_on_this_test": false,
+  "training_index": "/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/pos_cls+uwb/outputs/data/real_imu/real_uwb_index.pt",
+  "training_clip_count": 152,
+  "training_p02_clip_count": 0,
+  "window_policy": "motion_valid_only; UWB validity is not required"
+}

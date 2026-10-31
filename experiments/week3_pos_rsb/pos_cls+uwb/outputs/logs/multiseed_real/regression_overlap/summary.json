@@ -1,0 +1,232 @@
+{
+  "protocol": "same group-3 window key = relative clip path + start frame; GPU inference",
+  "n_validation_windows": 2535,
+  "kinds": {
+    "joint": {
+      "per_seed": {
+        "42": 80,
+        "43": 49,
+        "44": 102
+      },
+      "pair_intersection": {
+        "42_43": 3,
+        "42_44": 4,
+        "43_44": 5
+      },
+      "exactly_one_seed": 210,
+      "exactly_two_seeds": 9,
+      "all_three_seeds": 1,
+      "repeated_clip_count": 4,
+      "repeated_clips": [
+        {
+          "clip": "Jogging/rw_lp/g03_screen_out",
+          "n_repeated_windows": 4,
+          "starts": [
+            180,
+            195,
+            210,
+            225
+          ],
+          "action": "Jogging",
+          "combo": "RW+LP"
+        },
+        {
+          "clip": "Clapping/lw_lp/g03_screen_out",
+          "n_repeated_windows": 2,
+          "starts": [
+            255,
+            270
+          ],
+          "action": "Clapping",
+          "combo": "LW+LP"
+        },
+        {
+          "clip": "Kicking/lw_lp/g03_screen_in",
+          "n_repeated_windows": 2,
+          "starts": [
+            120,
+            135
+          ],
+          "action": "Kicking",
+          "combo": "LW+LP"
+        },
+        {
+          "clip": "Sitting/lw_rp/g03_screen_in",
+          "n_repeated_windows": 2,
+          "starts": [
+            75,
+            90
+          ],
+          "action": "Sitting",
+          "combo": "LW+RP"
+        }
+      ]
+    },
+    "phone": {
+      "per_seed": {
+        "42": 69,
+        "43": 36,
+        "44": 68
+      },
+      "pair_intersection": {
+        "42_43": 3,
+        "42_44": 6,
+        "43_44": 1
+      },
+      "exactly_one_seed": 156,
+      "exactly_two_seeds": 7,
+      "all_three_seeds": 1,
+      "repeated_clip_count": 3,
+      "repeated_clips": [
+        {
+          "clip": "Jogging/rw_lp/g03_screen_out",
+          "n_repeated_windows": 4,
+          "starts": [
+            180,
+            195,
+            210,
+            225
+          ],
+          "action": "Jogging",
+          "combo": "RW+LP"
+        },
+        {
+          "clip": "Clapping/lw_lp/g03_screen_in",
+          "n_repeated_windows": 2,
+          "starts": [
+            60,
+            75
+          ],
+          "action": "Clapping",
+          "combo": "LW+LP"
+        },
+        {
+          "clip": "Sitting/lw_rp/g03_screen_in",
+          "n_repeated_windows": 2,
+          "starts": [
+            75,
+            90
+          ],
+          "action": "Sitting",
+          "combo": "LW+RP"
+        }
+      ]
+    },
+    "watch": {
+      "per_seed": {
+        "42": 33,
+        "43": 65,
+        "44": 47
+      },
+      "pair_intersection": {
+        "42_43": 25,
+        "42_44": 0,
+        "43_44": 11
+      },
+      "exactly_one_seed": 73,
+      "exactly_two_seeds": 36,
+      "all_three_seeds": 0,
+      "repeated_clip_count": 4,
+      "repeated_clips": [
+        {
+          "clip": "Standing/rw_rp/g03_screen_out",
+          "n_repeated_windows": 23,
+          "starts": [
+            180,
+            195,
+            210,
+            225,
+            240,
+            255,
+            270,
+            285,
+            300,
+            315,
+            330,
+            345,
+            360,
+            375,
+            390,
+            405,
+            420,
+            435,
+            450,
+            465,
+            480,
+            495,
+            510
+          ],
+          "action": "Standing",
+          "combo": "RW+RP"
+        },
+        {
+          "clip": "Kicking/lw_lp/g03_screen_in",
+          "n_repeated_windows": 7,
+          "starts": [
+            120,
+            135,
+            150,
+            165,
+            180,
+            315,
+            375
+          ],
+          "action": "Kicking",
+          "combo": "LW+LP"
+        },
+        {
+          "clip": "Kicking/rw_lp/g03_screen_out",
+          "n_repeated_windows": 4,
+          "starts": [
+            45,
+            210,
+            225,
+            240
+          ],
+          "action": "Kicking",
+          "combo": "RW+LP"
+        },
+        {
+          "clip": "Clapping/lw_lp/g03_screen_out",
+          "n_repeated_windows": 2,
+          "starts": [
+            255,
+            270
+          ],
+          "action": "Clapping",
+          "combo": "LW+LP"
+        }
+      ]
+    },
+    "rwlp_to_rwrp": {
+      "per_seed": {
+        "42": 36,
+        "43": 3,
+        "44": 12
+      },
+      "pair_intersection": {
+        "42_43": 1,
+        "42_44": 4,
+        "43_44": 1
+      },
+      "exactly_one_seed": 42,
+      "exactly_two_seeds": 3,
+      "all_three_seeds": 1,
+      "repeated_clip_count": 1,
+      "repeated_clips": [
+        {
+          "clip": "Jogging/rw_lp/g03_screen_out",
+          "n_repeated_windows": 4,
+          "starts": [
+            180,
+            195,
+            210,
+            225
+          ],
+          "action": "Jogging",
+          "combo": "RW+LP"
+        }
+      ]
+    }
+  }
+}

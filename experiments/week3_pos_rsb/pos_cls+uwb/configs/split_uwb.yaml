@@ -16,6 +16,7 @@ imu_slots:
 data:
   processed_amass_dir: data/processed
   processed_imuposer_file: data/processed/eval/imuposer_full.pt
+  live_eval_dir: experiments/week3_pos_rsb/pos_cls+uwb/dataset/eval_labels
   out_dir: experiments/week3_pos_rsb/pos_cls+uwb/outputs/data/split_uwb
   fps: 30
   window_len: 90

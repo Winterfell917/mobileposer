@@ -1,0 +1,11 @@
+clip,start_frame,end_frame_exclusive,action,true_combo,phone_facing,joint_seed42,joint_seed43,joint_seed44,joint_seed_count,phone_seed42,phone_seed43,phone_seed44,phone_seed_count,watch_seed42,watch_seed43,watch_seed44,watch_seed_count,rwlp_to_rwrp_seed42,rwlp_to_rwrp_seed43,rwlp_to_rwrp_seed44,rwlp_to_rwrp_seed_count,imu_seed42,uwb_seed42,imu_seed43,uwb_seed43,imu_seed44,uwb_seed44
+Clapping/lw_lp/g03_screen_out,255,345,Clapping,LW+LP,screen_out,0,1,1,2,0,0,0,0,0,1,1,2,0,0,0,0,LW+LP,LW+LP,LW+LP,RW+LP,LW+LP,RW+LP
+Clapping/lw_lp/g03_screen_out,270,360,Clapping,LW+LP,screen_out,0,1,1,2,0,0,0,0,0,1,1,2,0,0,0,0,LW+LP,LW+LP,LW+LP,RW+LP,LW+LP,RW+LP
+Jogging/rw_lp/g03_screen_out,180,270,Jogging,RW+LP,screen_out,1,1,1,3,1,1,1,3,0,0,0,0,1,1,1,3,RW+LP,RW+RP,RW+LP,RW+RP,RW+LP,RW+RP
+Jogging/rw_lp/g03_screen_out,195,285,Jogging,RW+LP,screen_out,1,0,1,2,1,0,1,2,0,0,0,0,1,0,1,2,RW+LP,RW+RP,RW+RP,RW+LP,RW+LP,RW+RP
+Jogging/rw_lp/g03_screen_out,210,300,Jogging,RW+LP,screen_out,1,0,1,2,1,0,1,2,0,0,0,0,1,0,1,2,RW+LP,RW+RP,RW+RP,RW+RP,RW+LP,RW+RP
+Jogging/rw_lp/g03_screen_out,225,315,Jogging,RW+LP,screen_out,1,0,1,2,1,0,1,2,0,0,0,0,1,0,1,2,RW+LP,RW+RP,RW+RP,RW+LP,RW+LP,RW+RP
+Kicking/lw_lp/g03_screen_in,120,210,Kicking,LW+LP,screen_in,0,1,1,2,0,0,0,0,0,1,1,2,0,0,0,0,RW+LP,LW+LP,LW+LP,RW+LP,LW+LP,RW+LP
+Kicking/lw_lp/g03_screen_in,135,225,Kicking,LW+LP,screen_in,0,1,1,2,0,0,0,0,0,1,1,2,0,0,0,0,RW+LP,LW+LP,LW+LP,RW+LP,LW+LP,RW+LP
+Sitting/lw_rp/g03_screen_in,75,165,Sitting,LW+RP,screen_in,1,1,0,2,1,1,0,2,0,0,0,0,0,0,0,0,LW+RP,LW+LP,LW+RP,LW+LP,LW+LP,LW+LP
+Sitting/lw_rp/g03_screen_in,90,180,Sitting,LW+RP,screen_in,1,1,0,2,1,1,0,2,0,0,0,0,0,0,0,0,LW+RP,LW+LP,LW+RP,LW+LP,LW+LP,LW+LP

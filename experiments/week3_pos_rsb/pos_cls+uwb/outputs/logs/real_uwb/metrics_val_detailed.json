@@ -1,0 +1,942 @@
+{
+  "checkpoint_epoch": 55,
+  "overall": {
+    "n": 2535,
+    "watch": 0.9558185338973999,
+    "phone": 0.9009861946105957,
+    "joint": 0.8804733753204346,
+    "loss": 0.9306371308877859,
+    "seq_joint": 0.9102564102564102,
+    "n_clips": 78
+  },
+  "by_combo": {
+    "LW+LP": {
+      "n": 612,
+      "watch": 0.9166666865348816,
+      "phone": 0.8921568393707275,
+      "joint": 0.8758170008659363
+    },
+    "LW+RP": {
+      "n": 680,
+      "watch": 1.0,
+      "phone": 0.9426470398902893,
+      "joint": 0.9426470398902893
+    },
+    "RW+LP": {
+      "n": 590,
+      "watch": 0.9711864590644836,
+      "phone": 0.8186440467834473,
+      "joint": 0.806779682636261
+    },
+    "RW+RP": {
+      "n": 653,
+      "watch": 0.9326186776161194,
+      "phone": 0.9402756690979004,
+      "joint": 0.8866768479347229
+    }
+  },
+  "by_action": {
+    "ArmCrossing": {
+      "n": 186,
+      "watch": 1.0,
+      "phone": 0.9516128897666931,
+      "joint": 0.9516128897666931
+    },
+    "Boxing": {
+      "n": 259,
+      "watch": 0.9729729890823364,
+      "phone": 1.0,
+      "joint": 0.9729729890823364
+    },
+    "Clapping": {
+      "n": 272,
+      "watch": 0.875,
+      "phone": 0.8639705777168274,
+      "joint": 0.845588207244873
+    },
+    "Jogging": {
+      "n": 238,
+      "watch": 1.0,
+      "phone": 0.9747899174690247,
+      "joint": 0.9747899174690247
+    },
+    "JumpingJacks": {
+      "n": 272,
+      "watch": 0.9779411554336548,
+      "phone": 0.9963235259056091,
+      "joint": 0.9742646813392639
+    },
+    "Kicking": {
+      "n": 272,
+      "watch": 0.9448529481887817,
+      "phone": 0.8272058963775635,
+      "joint": 0.8161764740943909
+    },
+    "Sitting": {
+      "n": 256,
+      "watch": 1.0,
+      "phone": 0.8515625,
+      "joint": 0.8515625
+    },
+    "Standing": {
+      "n": 238,
+      "watch": 0.9033613204956055,
+      "phone": 0.8361344337463379,
+      "joint": 0.7773109078407288
+    },
+    "Walking": {
+      "n": 270,
+      "watch": 1.0,
+      "phone": 0.8518518805503845,
+      "joint": 0.8518518805503845
+    },
+    "Waving": {
+      "n": 272,
+      "watch": 0.9007353186607361,
+      "phone": 0.875,
+      "joint": 0.8125
+    }
+  },
+  "by_facing": {
+    "screen_in": {
+      "n": 1270,
+      "watch": 0.9377952814102173,
+      "phone": 0.891338586807251,
+      "joint": 0.869291365146637
+    },
+    "screen_out": {
+      "n": 1265,
+      "watch": 0.9739130139350891,
+      "phone": 0.9106719493865967,
+      "joint": 0.8916996121406555
+    }
+  },
+  "confusion_watch": [
+    [
+      1241,
+      51
+    ],
+    [
+      61,
+      1182
+    ]
+  ],
+  "confusion_phone": [
+    [
+      1029,
+      173
+    ],
+    [
+      78,
+      1255
+    ]
+  ],
+  "confusion_joint": [
+    [
+      536,
+      25,
+      10,
+      41
+    ],
+    [
+      39,
+      641,
+      0,
+      0
+    ],
+    [
+      7,
+      10,
+      476,
+      97
+    ],
+    [
+      9,
+      35,
+      30,
+      579
+    ]
+  ],
+  "seq_rows": [
+    {
+      "seq": 4,
+      "action": "ArmCrossing",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 5,
+      "action": "ArmCrossing",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 22,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 10,
+      "action": "ArmCrossing",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 11,
+      "action": "ArmCrossing",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 16,
+      "action": "ArmCrossing",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 16,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 17,
+      "action": "ArmCrossing",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 3,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 22,
+      "action": "ArmCrossing",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 9,
+      "gt": 3,
+      "pred": 2,
+      "correct": false
+    },
+    {
+      "seq": 23,
+      "action": "ArmCrossing",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 28,
+      "action": "Boxing",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 28,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 29,
+      "action": "Boxing",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 34,
+      "action": "Boxing",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 35,
+      "action": "Boxing",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 40,
+      "action": "Boxing",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 27,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 41,
+      "action": "Boxing",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 46,
+      "action": "Boxing",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 47,
+      "action": "Boxing",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 52,
+      "action": "Clapping",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 3,
+      "correct": false
+    },
+    {
+      "seq": 53,
+      "action": "Clapping",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 58,
+      "action": "Clapping",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 59,
+      "action": "Clapping",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 64,
+      "action": "Clapping",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 65,
+      "action": "Clapping",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 70,
+      "action": "Clapping",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 71,
+      "action": "Clapping",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 76,
+      "action": "Jogging",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 82,
+      "action": "Jogging",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 83,
+      "action": "Jogging",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 88,
+      "action": "Jogging",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 89,
+      "action": "Jogging",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 94,
+      "action": "Jogging",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 95,
+      "action": "Jogging",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 100,
+      "action": "JumpingJacks",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 101,
+      "action": "JumpingJacks",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 106,
+      "action": "JumpingJacks",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 107,
+      "action": "JumpingJacks",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 112,
+      "action": "JumpingJacks",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 113,
+      "action": "JumpingJacks",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 118,
+      "action": "JumpingJacks",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 119,
+      "action": "JumpingJacks",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 124,
+      "action": "Kicking",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 125,
+      "action": "Kicking",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 130,
+      "action": "Kicking",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 131,
+      "action": "Kicking",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 136,
+      "action": "Kicking",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 137,
+      "action": "Kicking",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 142,
+      "action": "Kicking",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 143,
+      "action": "Kicking",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 148,
+      "action": "Sitting",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 149,
+      "action": "Sitting",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 18,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 154,
+      "action": "Sitting",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 155,
+      "action": "Sitting",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 0,
+      "correct": false
+    },
+    {
+      "seq": 160,
+      "action": "Sitting",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 161,
+      "action": "Sitting",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 166,
+      "action": "Sitting",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 167,
+      "action": "Sitting",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 169,
+      "action": "Standing",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 170,
+      "action": "Standing",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 173,
+      "action": "Standing",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 174,
+      "action": "Standing",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 177,
+      "action": "Standing",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 3,
+      "correct": false
+    },
+    {
+      "seq": 181,
+      "action": "Standing",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 182,
+      "action": "Standing",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 1,
+      "correct": false
+    },
+    {
+      "seq": 187,
+      "action": "Walking",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 188,
+      "action": "Walking",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 193,
+      "action": "Walking",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 194,
+      "action": "Walking",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 199,
+      "action": "Walking",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 200,
+      "action": "Walking",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 3,
+      "correct": false
+    },
+    {
+      "seq": 205,
+      "action": "Walking",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 206,
+      "action": "Walking",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 32,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 211,
+      "action": "Waving",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 212,
+      "action": "Waving",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 0,
+      "pred": 0,
+      "correct": true
+    },
+    {
+      "seq": 217,
+      "action": "Waving",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 218,
+      "action": "Waving",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 1,
+      "pred": 1,
+      "correct": true
+    },
+    {
+      "seq": 223,
+      "action": "Waving",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 2,
+      "pred": 3,
+      "correct": false
+    },
+    {
+      "seq": 224,
+      "action": "Waving",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 2,
+      "pred": 2,
+      "correct": true
+    },
+    {
+      "seq": 229,
+      "action": "Waving",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    },
+    {
+      "seq": 230,
+      "action": "Waving",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n": 34,
+      "gt": 3,
+      "pred": 3,
+      "correct": true
+    }
+  ]
+}

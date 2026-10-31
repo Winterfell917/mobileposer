@@ -1,0 +1,4866 @@
+{
+  "n_clips": 88,
+  "schema_counts": {
+    "3": 88
+  },
+  "n_errors": 0,
+  "errors": [],
+  "warning_counts": {
+    "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified": 88
+  },
+  "time_offset_method_counts": {
+    "apple_watch:inherited_from_iphone": 88,
+    "iphone:auto_live_udp_median": 88
+  },
+  "uwb_valid_age_max_s": 0.49407005310058594,
+  "watch_native_max_gap_s": 0.02223944664001465,
+  "phone_native_max_gap_s": 0.010030984878540039,
+  "saved_vs_offline_r_mi_max_deg": 0.02797645516693592,
+  "claims": {
+    "verified": "Saved rotations are SO(3), v3 R_MI is shared where metadata exists; 30 Hz grid and valid UWB sample ages checked.",
+    "metadata_only": "v3 R_MI comes from iPhone and is applied to both devices; time offset estimates and sample-gap summaries come from importer metadata/quality.json.",
+    "not_verified": "v3 labels.pt lacks per-frame native IMU timestamps and original motion samples; physical axes and residual cross-device lag cannot be independently proven from these exports."
+  },
+  "clips": [
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/ArmCrossing/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 203,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.18102383613586426,
+        "uwb_valid_age_min_s": 1.3589859008789062e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "0A397A18-E43F-4994-B580-3DE38D1F2CC4"
+          ],
+          "iphone": [
+            "0A397A18-E43F-4994-B580-3DE38D1F2CC4"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.937282372956915,
+            "max_timestamp_gap_s": 0.020033836364746094,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.83573742535943,
+            "max_timestamp_gap_s": 0.010020732879638672,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/ArmCrossing/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 5.960464477539062e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 203,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.1773991584777832,
+        "uwb_valid_age_min_s": 0.00046634674072265625,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "B69A4240-2170-4C38-8890-2EA2D692B66F"
+          ],
+          "iphone": [
+            "B69A4240-2170-4C38-8890-2EA2D692B66F"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.93773018649967,
+            "max_timestamp_gap_s": 0.020218610763549805,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.81728091510149,
+            "max_timestamp_gap_s": 0.010023117065429688,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/ArmCrossing/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 204,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.19472908973693848,
+        "uwb_valid_age_min_s": 4.2438507080078125e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "F8DBB4BF-39CE-4017-A640-274B8E87B43D"
+          ],
+          "iphone": [
+            "F8DBB4BF-39CE-4017-A640-274B8E87B43D"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938140258432355,
+            "max_timestamp_gap_s": 0.02008962631225586,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81336404174942,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/ArmCrossing/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.30086398124694824,
+        "uwb_valid_age_min_s": 0.00025153160095214844,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "031CC222-A2BC-420E-98F2-DDF757030740"
+          ],
+          "iphone": [
+            "031CC222-A2BC-420E-98F2-DDF757030740"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93677480459605,
+            "max_timestamp_gap_s": 0.020289182662963867,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82882663807456,
+            "max_timestamp_gap_s": 0.010019302368164062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/ArmCrossing/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.0728836059570312e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 308
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.20632100105285645,
+        "uwb_valid_age_min_s": 1.6689300537109375e-06,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "1ED7D7D0-8DE7-4F51-8CDB-D492B53C06AD"
+          ],
+          "iphone": [
+            "1ED7D7D0-8DE7-4F51-8CDB-D492B53C06AD"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93807412871182,
+            "max_timestamp_gap_s": 0.02009296417236328,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.8154471890379,
+            "max_timestamp_gap_s": 0.010022640228271484,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/ArmCrossing/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.1324882507324219e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 192,
+        "walk_sample_count": 307
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2742493152618408,
+        "uwb_valid_age_min_s": 8.344650268554688e-06,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "005E6EA0-0FCE-48B1-B437-1474E39A6970"
+          ],
+          "iphone": [
+            "005E6EA0-0FCE-48B1-B437-1474E39A6970"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93905656033393,
+            "max_timestamp_gap_s": 0.020081043243408203,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81809104232448,
+            "max_timestamp_gap_s": 0.01002359390258789,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/ArmCrossing/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0728836059570312e-06,
+        "determinant_error_max": 1.1324882507324219e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 205,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.29865455627441406,
+        "uwb_valid_age_min_s": 3.504753112792969e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "B4C48007-8F41-42D5-866A-85D2985A80D1"
+          ],
+          "iphone": [
+            "B4C48007-8F41-42D5-866A-85D2985A80D1"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.93953101718037,
+            "max_timestamp_gap_s": 0.021265745162963867,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81365139511175,
+            "max_timestamp_gap_s": 0.010022878646850586,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/BendingPickingUp/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.940696716308594e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.18489313125610352,
+        "uwb_valid_age_min_s": 0.0005426406860351562,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "7735041E-783A-4477-9F26-2C6B8388C79C"
+          ],
+          "iphone": [
+            "7735041E-783A-4477-9F26-2C6B8388C79C"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9385376362071,
+            "max_timestamp_gap_s": 0.020031213760375977,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.84525686086904,
+            "max_timestamp_gap_s": 0.010018110275268555,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/BendingPickingUp/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 6.556510925292969e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 203,
+        "walk_sample_count": 307
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3008692264556885,
+        "uwb_valid_age_min_s": 4.601478576660156e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "3CE07E22-7080-4ABD-9012-CFFAE0091730"
+          ],
+          "iphone": [
+            "3CE07E22-7080-4ABD-9012-CFFAE0091730"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938313030600824,
+            "max_timestamp_gap_s": 0.020449399948120117,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81716807008881,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/BendingPickingUp/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 6.556510925292969e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 203,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.26392292976379395,
+        "uwb_valid_age_min_s": 0.0002415180206298828,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "344658CE-EE60-4770-B462-7B82ACF3067B"
+          ],
+          "iphone": [
+            "344658CE-EE60-4770-B462-7B82ACF3067B"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938964809473866,
+            "max_timestamp_gap_s": 0.020046710968017578,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81438803172206,
+            "max_timestamp_gap_s": 0.01002359390258789,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/BendingPickingUp/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 7.748603820800781e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 198,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.29793691635131836,
+        "uwb_valid_age_min_s": 0.0003914833068847656,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "2AA2BBE2-6C3D-454F-A193-032CCE0FBFDF"
+          ],
+          "iphone": [
+            "2AA2BBE2-6C3D-454F-A193-032CCE0FBFDF"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93784476121855,
+            "max_timestamp_gap_s": 0.020473957061767578,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82105752747066,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/BendingPickingUp/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2407691478729248,
+        "uwb_valid_age_min_s": 0.00011658668518066406,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "7A8A0DCB-F457-4A93-A612-3BE61F84F916"
+          ],
+          "iphone": [
+            "7A8A0DCB-F457-4A93-A612-3BE61F84F916"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93857874461372,
+            "max_timestamp_gap_s": 0.020031213760375977,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81510833618569,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/BendingPickingUp/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 198,
+        "walk_sample_count": 306
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2853817939758301,
+        "uwb_valid_age_min_s": 5.9604644775390625e-06,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "A4C4C915-19E4-470D-B234-179BC77B32AA"
+          ],
+          "iphone": [
+            "A4C4C915-19E4-470D-B234-179BC77B32AA"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93908039178132,
+            "max_timestamp_gap_s": 0.02007436752319336,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81559475880752,
+            "max_timestamp_gap_s": 0.010024547576904297,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/BendingPickingUp/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 7.748603820800781e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 194,
+        "walk_sample_count": 313
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.29427552223205566,
+        "uwb_valid_age_min_s": 4.696846008300781e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "9BF08053-5018-4FBA-AB18-B52658942823"
+          ],
+          "iphone": [
+            "9BF08053-5018-4FBA-AB18-B52658942823"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.93926097954738,
+            "max_timestamp_gap_s": 0.020090103149414062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.81536581691702,
+            "max_timestamp_gap_s": 0.010021686553955078,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/BendingPickingUp/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 206,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.23778200149536133,
+        "uwb_valid_age_min_s": 0.0005893707275390625,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "68E24681-33DD-4B69-952B-ECAC92C48B9F"
+          ],
+          "iphone": [
+            "68E24681-33DD-4B69-952B-ECAC92C48B9F"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.94023386102671,
+            "max_timestamp_gap_s": 0.02223944664001465,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81174261674744,
+            "max_timestamp_gap_s": 0.01002049446105957,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Boxing/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 195,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.21493768692016602,
+        "uwb_valid_age_min_s": 2.765655517578125e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "93802CBB-5C14-4251-BC75-B7C3E2C4CDA9"
+          ],
+          "iphone": [
+            "93802CBB-5C14-4251-BC75-B7C3E2C4CDA9"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9377041629656,
+            "max_timestamp_gap_s": 0.02003335952758789,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82501870624161,
+            "max_timestamp_gap_s": 0.010019302368164062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Boxing/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 5.960464477539062e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3098447322845459,
+        "uwb_valid_age_min_s": 7.915496826171875e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "D848BAFF-5140-4FC3-85C9-5FC73CC5748F"
+          ],
+          "iphone": [
+            "D848BAFF-5140-4FC3-85C9-5FC73CC5748F"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93847150543412,
+            "max_timestamp_gap_s": 0.020084619522094727,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81631687627393,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Boxing/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 5.960464477539062e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 197,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2114088535308838,
+        "uwb_valid_age_min_s": 0.0003147125244140625,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "7367D28A-F5BE-4F3D-9350-91EAAB2740CB"
+          ],
+          "iphone": [
+            "7367D28A-F5BE-4F3D-9350-91EAAB2740CB"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93870802801477,
+            "max_timestamp_gap_s": 0.020097732543945312,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81677057223851,
+            "max_timestamp_gap_s": 0.010024309158325195,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Boxing/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.364418029785156e-07,
+        "determinant_error_max": 5.364418029785156e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 205,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.48224854469299316,
+        "uwb_valid_age_min_s": 0.0001304149627685547,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "E97B0683-AA84-481C-9A20-5E2C20113382"
+          ],
+          "iphone": [
+            "E97B0683-AA84-481C-9A20-5E2C20113382"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93726926660186,
+            "max_timestamp_gap_s": 0.020081520080566406,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.82268035230491,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Boxing/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1324882507324219e-06,
+        "determinant_error_max": 1.1920928955078125e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.20668768882751465,
+        "uwb_valid_age_min_s": 0.00011038780212402344,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "6CA53564-51CF-4492-9BE5-2F5283E92FE2"
+          ],
+          "iphone": [
+            "6CA53564-51CF-4492-9BE5-2F5283E92FE2"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.938517166584724,
+            "max_timestamp_gap_s": 0.020244598388671875,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81704915864458,
+            "max_timestamp_gap_s": 0.01002359390258789,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Boxing/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3155553340911865,
+        "uwb_valid_age_min_s": 7.152557373046875e-06,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "9C94A906-5C59-4626-808B-001AC36ECF28"
+          ],
+          "iphone": [
+            "9C94A906-5C59-4626-808B-001AC36ECF28"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938785479220826,
+            "max_timestamp_gap_s": 0.020032882690429688,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81665503460256,
+            "max_timestamp_gap_s": 0.01002049446105957,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Boxing/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 203,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.27576303482055664,
+        "uwb_valid_age_min_s": 0.00041937828063964844,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "BC464D74-DFA9-4A94-8638-6E0053953FC4"
+          ],
+          "iphone": [
+            "BC464D74-DFA9-4A94-8638-6E0053953FC4"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93944322837706,
+            "max_timestamp_gap_s": 0.020223379135131836,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81595535451589,
+            "max_timestamp_gap_s": 0.010023117065429688,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Boxing/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.1920928955078125e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.294950008392334,
+        "uwb_valid_age_min_s": 9.298324584960938e-06,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "B8656E08-DCA2-4ED4-AC72-538119B5A4AB"
+          ],
+          "iphone": [
+            "B8656E08-DCA2-4ED4-AC72-538119B5A4AB"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.94043405533039,
+            "max_timestamp_gap_s": 0.0201723575592041,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81572566783936,
+            "max_timestamp_gap_s": 0.010023832321166992,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Clapping/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.21210479736328125,
+        "uwb_valid_age_min_s": 2.2411346435546875e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "8CD54FA0-3EE3-446D-9E6C-42F17DF83E8E"
+          ],
+          "iphone": [
+            "8CD54FA0-3EE3-446D-9E6C-42F17DF83E8E"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93726211768382,
+            "max_timestamp_gap_s": 0.02007770538330078,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82749936408169,
+            "max_timestamp_gap_s": 0.010020732879638672,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Clapping/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 200,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.19044828414916992,
+        "uwb_valid_age_min_s": 3.695487976074219e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "34920E26-802A-4061-A2F9-9FA0DC34B427"
+          ],
+          "iphone": [
+            "34920E26-802A-4061-A2F9-9FA0DC34B427"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93756714000627,
+            "max_timestamp_gap_s": 0.020101308822631836,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81793570214317,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Clapping/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 4.76837158203125e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 195,
+        "walk_sample_count": 310
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.19842004776000977,
+        "uwb_valid_age_min_s": 0.00021195411682128906,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "25A585A9-84E8-4994-B8E6-0067481020E2"
+          ],
+          "iphone": [
+            "25A585A9-84E8-4994-B8E6-0067481020E2"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.937843569704604,
+            "max_timestamp_gap_s": 0.020092487335205078,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81572272335174,
+            "max_timestamp_gap_s": 0.010027408599853516,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Clapping/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 4.76837158203125e-07,
+        "determinant_error_max": 5.364418029785156e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3052632808685303,
+        "uwb_valid_age_min_s": 1.6450881958007812e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "4EB7A6AF-50B0-4F21-99B3-B1F72273B824"
+          ],
+          "iphone": [
+            "4EB7A6AF-50B0-4F21-99B3-B1F72273B824"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93662944654351,
+            "max_timestamp_gap_s": 0.020125389099121094,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.82612797091669,
+            "max_timestamp_gap_s": 0.010019302368164062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Clapping/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.748603820800781e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 197,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2176811695098877,
+        "uwb_valid_age_min_s": 1.1920928955078125e-06,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "6540A8FD-4345-43E8-B899-2C62C607183B"
+          ],
+          "iphone": [
+            "6540A8FD-4345-43E8-B899-2C62C607183B"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9379627213805,
+            "max_timestamp_gap_s": 0.021337509155273438,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81588703748035,
+            "max_timestamp_gap_s": 0.010020732879638672,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Clapping/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 196,
+        "walk_sample_count": 306
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2226581573486328,
+        "uwb_valid_age_min_s": 2.1219253540039062e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "87A9BD81-E66F-4B68-A1DA-07060E53C681"
+          ],
+          "iphone": [
+            "87A9BD81-E66F-4B68-A1DA-07060E53C681"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93869134624799,
+            "max_timestamp_gap_s": 0.02009868621826172,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82138959739224,
+            "max_timestamp_gap_s": 0.010023355484008789,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Clapping/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 203,
+        "walk_sample_count": 312
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.27736473083496094,
+        "uwb_valid_age_min_s": 4.1484832763671875e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "5D9A8753-9EC4-4D6D-884D-AEE17F2C0720"
+          ],
+          "iphone": [
+            "5D9A8753-9EC4-4D6D-884D-AEE17F2C0720"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93908694543333,
+            "max_timestamp_gap_s": 0.02014446258544922,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81578993239883,
+            "max_timestamp_gap_s": 0.010022878646850586,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Clapping/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0728836059570312e-06,
+        "determinant_error_max": 1.2516975402832031e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 204,
+        "walk_sample_count": 306
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.19342422485351562,
+        "uwb_valid_age_min_s": 5.8650970458984375e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "03925DC2-2BE2-4194-A61E-41D95E5E11F0"
+          ],
+          "iphone": [
+            "03925DC2-2BE2-4194-A61E-41D95E5E11F0"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.93950239024585,
+            "max_timestamp_gap_s": 0.020081520080566406,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81411056849278,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Jogging/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.3709068298339844e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.48433971405029297,
+        "uwb_valid_age_min_s": 1.6689300537109375e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "5AFE31EC-C76B-4AFA-9079-9C0299E0BF6B"
+          ],
+          "iphone": [
+            "5AFE31EC-C76B-4AFA-9079-9C0299E0BF6B"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.939263955519515,
+            "max_timestamp_gap_s": 0.02179861068725586,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1999,
+            "estimated_rate_hz": 99.85513629636915,
+            "max_timestamp_gap_s": 0.010028839111328125,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Jogging/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 1.0728836059570312e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.16628766059875488,
+        "uwb_valid_age_min_s": 0.00023984909057617188,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "EB2FA0CD-525A-42A1-9640-92A0B2C6CACC"
+          ],
+          "iphone": [
+            "EB2FA0CD-525A-42A1-9640-92A0B2C6CACC"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938168855122505,
+            "max_timestamp_gap_s": 0.020102739334106445,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82630068148805,
+            "max_timestamp_gap_s": 0.010019302368164062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Jogging/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.3113021850585938e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 204,
+        "walk_sample_count": 307
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.4903738498687744,
+        "uwb_valid_age_min_s": 5.364418029785156e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "76233D36-2197-4347-944F-FF8EBFAEE788"
+          ],
+          "iphone": [
+            "76233D36-2197-4347-944F-FF8EBFAEE788"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93836903287061,
+            "max_timestamp_gap_s": 0.020107507705688477,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81847840727791,
+            "max_timestamp_gap_s": 0.010023117065429688,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Jogging/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.3113021850585938e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.49236631393432617,
+        "uwb_valid_age_min_s": 7.295608520507812e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "FC7FB32F-CAB7-4592-890F-A824A948647B"
+          ],
+          "iphone": [
+            "FC7FB32F-CAB7-4592-890F-A824A948647B"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9371048420048,
+            "max_timestamp_gap_s": 0.020107269287109375,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.84129997621983,
+            "max_timestamp_gap_s": 0.01001882553100586,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Jogging/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0728836059570312e-06,
+        "determinant_error_max": 1.1920928955078125e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 197,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.34428977966308594,
+        "uwb_valid_age_min_s": 0.0005834102630615234,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "FBB0D6A2-CC79-440B-A528-390108007A0D"
+          ],
+          "iphone": [
+            "FBB0D6A2-CC79-440B-A528-390108007A0D"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93824630465613,
+            "max_timestamp_gap_s": 0.020519733428955078,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82115512485277,
+            "max_timestamp_gap_s": 0.010021209716796875,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Jogging/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.3113021850585938e-06,
+        "determinant_error_max": 1.1920928955078125e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 204,
+        "walk_sample_count": 306
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.49407005310058594,
+        "uwb_valid_age_min_s": 0.0002129077911376953,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "947F69EB-B92F-4356-BB8E-8D9915409EA2"
+          ],
+          "iphone": [
+            "947F69EB-B92F-4356-BB8E-8D9915409EA2"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93876105227606,
+            "max_timestamp_gap_s": 0.020388364791870117,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81783811105636,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Jogging/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 197,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2972409725189209,
+        "uwb_valid_age_min_s": 0.00013971328735351562,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "C7E07AB2-0DF4-4ECC-AF2A-40DEF22FDCF0"
+          ],
+          "iphone": [
+            "C7E07AB2-0DF4-4ECC-AF2A-40DEF22FDCF0"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.939318713470016,
+            "max_timestamp_gap_s": 0.020053386688232422,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81946267046258,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Jogging/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.1920928955078125e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 312
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.20502066612243652,
+        "uwb_valid_age_min_s": 2.9802322387695312e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "23AF8A6C-6300-4639-AC75-F684E5872744"
+          ],
+          "iphone": [
+            "23AF8A6C-6300-4639-AC75-F684E5872744"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.939879910582306,
+            "max_timestamp_gap_s": 0.020046710968017578,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.8141857233309,
+            "max_timestamp_gap_s": 0.010024547576904297,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/JumpingJacks/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0728836059570312e-06,
+        "determinant_error_max": 1.0728836059570312e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 205,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.4561314582824707,
+        "uwb_valid_age_min_s": 4.792213439941406e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "2D5ABCB3-2BA4-45A5-9215-FD3B25A2DEA6"
+          ],
+          "iphone": [
+            "2D5ABCB3-2BA4-45A5-9215-FD3B25A2DEA6"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93731335164166,
+            "max_timestamp_gap_s": 0.020076274871826172,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82508060215439,
+            "max_timestamp_gap_s": 0.010019302368164062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/JumpingJacks/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.430511474609375e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 198,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3238828182220459,
+        "uwb_valid_age_min_s": 0.00013065338134765625,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "68A5DD3F-DC06-4D86-AAF7-402299FE1CF1"
+          ],
+          "iphone": [
+            "68A5DD3F-DC06-4D86-AAF7-402299FE1CF1"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9380526812725,
+            "max_timestamp_gap_s": 0.02003312110900879,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82008870527174,
+            "max_timestamp_gap_s": 0.01002049446105957,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/JumpingJacks/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.43665552139282227,
+        "uwb_valid_age_min_s": 0.00017571449279785156,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "A1CBDBAA-52AA-4B1D-95EB-438CA11FE56C"
+          ],
+          "iphone": [
+            "A1CBDBAA-52AA-4B1D-95EB-438CA11FE56C"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.9381676313896,
+            "max_timestamp_gap_s": 0.021553993225097656,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81612553755384,
+            "max_timestamp_gap_s": 0.010029792785644531,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/JumpingJacks/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.5497207641601562e-06,
+        "determinant_error_max": 1.5497207641601562e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 308
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.30333733558654785,
+        "uwb_valid_age_min_s": 4.1961669921875e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "1CA6B3F5-3C1A-44B4-AF44-078BDA7063F5"
+          ],
+          "iphone": [
+            "1CA6B3F5-3C1A-44B4-AF44-078BDA7063F5"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93906549712404,
+            "max_timestamp_gap_s": 0.02010655403137207,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81327058561851,
+            "max_timestamp_gap_s": 0.010023832321166992,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/JumpingJacks/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 208,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.31569552421569824,
+        "uwb_valid_age_min_s": 0.0002567768096923828,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "CBBF4947-894D-4FFB-B123-B3DE1211A8CE"
+          ],
+          "iphone": [
+            "CBBF4947-894D-4FFB-B123-B3DE1211A8CE"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.939823944365195,
+            "max_timestamp_gap_s": 0.020504474639892578,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81340624866729,
+            "max_timestamp_gap_s": 0.01002049446105957,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Kicking/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.36410951614379883,
+        "uwb_valid_age_min_s": 1.239776611328125e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "546B6F97-046C-4148-8005-790C5B982D44"
+          ],
+          "iphone": [
+            "546B6F97-046C-4148-8005-790C5B982D44"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93804851093922,
+            "max_timestamp_gap_s": 0.02039647102355957,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.83654695372408,
+            "max_timestamp_gap_s": 0.01002049446105957,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Kicking/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.3113021850585938e-06,
+        "determinant_error_max": 1.430511474609375e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.29746055603027344,
+        "uwb_valid_age_min_s": 0.00027370452880859375,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "D1BC88EE-31C6-4055-931B-ACC293080FC0"
+          ],
+          "iphone": [
+            "D1BC88EE-31C6-4055-931B-ACC293080FC0"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93811404482849,
+            "max_timestamp_gap_s": 0.020064592361450195,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82218705031339,
+            "max_timestamp_gap_s": 0.010023355484008789,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Kicking/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0728836059570312e-06,
+        "determinant_error_max": 1.1920928955078125e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3369622230529785,
+        "uwb_valid_age_min_s": 1.9073486328125e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "8A415F0D-A4A3-438A-8B9D-5C715712302F"
+          ],
+          "iphone": [
+            "8A415F0D-A4A3-438A-8B9D-5C715712302F"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.93830247409323,
+            "max_timestamp_gap_s": 0.02010202407836914,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.82052377655674,
+            "max_timestamp_gap_s": 0.010022640228271484,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Kicking/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 197,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.45105719566345215,
+        "uwb_valid_age_min_s": 2.3603439331054688e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "6FC69828-0202-4682-9A59-03909F721A5A"
+          ],
+          "iphone": [
+            "6FC69828-0202-4682-9A59-03909F721A5A"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.94005319584851,
+            "max_timestamp_gap_s": 0.02044057846069336,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.82864811891854,
+            "max_timestamp_gap_s": 0.010019302368164062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Kicking/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 210,
+        "walk_sample_count": 307
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2671217918395996,
+        "uwb_valid_age_min_s": 4.7206878662109375e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "9C3CECD2-6D32-40E1-B9A2-697318419173"
+          ],
+          "iphone": [
+            "9C3CECD2-6D32-40E1-B9A2-697318419173"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93944322837706,
+            "max_timestamp_gap_s": 0.02031230926513672,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81136264317314,
+            "max_timestamp_gap_s": 0.010030984878540039,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Kicking/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 192,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.1746809482574463,
+        "uwb_valid_age_min_s": 0.00010061264038085938,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "0C701382-8CBC-4970-A975-466070E79D82"
+          ],
+          "iphone": [
+            "0C701382-8CBC-4970-A975-466070E79D82"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.940037243183596,
+            "max_timestamp_gap_s": 0.02003169059753418,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81287787887196,
+            "max_timestamp_gap_s": 0.010023832321166992,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/SitDownStandUp/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.748603820800781e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 200,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.19659042358398438,
+        "uwb_valid_age_min_s": 0.0004897117614746094,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "8637305F-F612-43C7-93DE-331BBA9B25F5"
+          ],
+          "iphone": [
+            "8637305F-F612-43C7-93DE-331BBA9B25F5"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93802825504461,
+            "max_timestamp_gap_s": 0.020117759704589844,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.83102772897422,
+            "max_timestamp_gap_s": 0.010019063949584961,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/SitDownStandUp/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 196,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.19460821151733398,
+        "uwb_valid_age_min_s": 0.00018835067749023438,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "9CCDF8D5-20B5-4A99-8A8B-976E99C3E627"
+          ],
+          "iphone": [
+            "9CCDF8D5-20B5-4A99-8A8B-976E99C3E627"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938495932095634,
+            "max_timestamp_gap_s": 0.020098209381103516,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81929485638257,
+            "max_timestamp_gap_s": 0.010023117065429688,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/SitDownStandUp/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.21222734451293945,
+        "uwb_valid_age_min_s": 6.318092346191406e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "F2347361-8F68-4066-B803-84C2A332DFA0"
+          ],
+          "iphone": [
+            "F2347361-8F68-4066-B803-84C2A332DFA0"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93760943831783,
+            "max_timestamp_gap_s": 0.020142555236816406,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81908062646204,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/SitDownStandUp/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 1.0728836059570312e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 200,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2245330810546875,
+        "uwb_valid_age_min_s": 5.1021575927734375e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "C36CF664-732D-4BA4-8885-9547CCA8BB1B"
+          ],
+          "iphone": [
+            "C36CF664-732D-4BA4-8885-9547CCA8BB1B"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938494144778126,
+            "max_timestamp_gap_s": 0.020049571990966797,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.8144248988834,
+            "max_timestamp_gap_s": 0.010020732879638672,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/SitDownStandUp/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 8.940696716308594e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.25296854972839355,
+        "uwb_valid_age_min_s": 0.00011563301086425781,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "28B3C46B-04C9-4897-9425-F57A22CCA463"
+          ],
+          "iphone": [
+            "28B3C46B-04C9-4897-9425-F57A22CCA463"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.93912129730666,
+            "max_timestamp_gap_s": 0.020032405853271484,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81459510115994,
+            "max_timestamp_gap_s": 0.010024547576904297,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/SitDownStandUp/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.430511474609375e-06,
+        "determinant_error_max": 1.430511474609375e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 309
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2344834804534912,
+        "uwb_valid_age_min_s": 0.00012040138244628906,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "4346F36D-EA51-414F-BCA5-1036651206CC"
+          ],
+          "iphone": [
+            "4346F36D-EA51-414F-BCA5-1036651206CC"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.94027497222598,
+            "max_timestamp_gap_s": 0.02008962631225586,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81204249479877,
+            "max_timestamp_gap_s": 0.010024547576904297,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Sitting/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 198,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.20209026336669922,
+        "uwb_valid_age_min_s": 0.00023508071899414062,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "F024155F-5313-4ED6-A1DE-14D47A9F8AA8"
+          ],
+          "iphone": [
+            "F024155F-5313-4ED6-A1DE-14D47A9F8AA8"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9376594814832,
+            "max_timestamp_gap_s": 0.020698070526123047,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.84099377632253,
+            "max_timestamp_gap_s": 0.010018348693847656,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Sitting/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.940696716308594e-07,
+        "determinant_error_max": 1.0132789611816406e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.24341320991516113,
+        "uwb_valid_age_min_s": 0.00011181831359863281,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "68A32FF8-9E1C-4EE2-8D8C-3620E2FAD0AF"
+          ],
+          "iphone": [
+            "68A32FF8-9E1C-4EE2-8D8C-3620E2FAD0AF"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.937733950664956,
+            "max_timestamp_gap_s": 0.020076274871826172,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.8214313396978,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Sitting/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 206,
+        "walk_sample_count": 306
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2668800354003906,
+        "uwb_valid_age_min_s": 0.000118255615234375,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "49D8CF22-9530-4027-97AC-4C4FD5C8FF81"
+          ],
+          "iphone": [
+            "49D8CF22-9530-4027-97AC-4C4FD5C8FF81"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9383392444136,
+            "max_timestamp_gap_s": 0.020033836364746094,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81774885108307,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Sitting/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.18956804275512695,
+        "uwb_valid_age_min_s": 0.0001220703125,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "8B0CB253-16D6-4FB1-8C8B-7CAB34B74A45"
+          ],
+          "iphone": [
+            "8B0CB253-16D6-4FB1-8C8B-7CAB34B74A45"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93697020527874,
+            "max_timestamp_gap_s": 0.020034313201904297,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.8295682603478,
+            "max_timestamp_gap_s": 0.010019302368164062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Sitting/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.1324882507324219e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.32618069648742676,
+        "uwb_valid_age_min_s": 0.00012159347534179688,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "373B5375-1CC9-4F4D-A900-BC70BA3F3387"
+          ],
+          "iphone": [
+            "373B5375-1CC9-4F4D-A900-BC70BA3F3387"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93841431139333,
+            "max_timestamp_gap_s": 0.020532846450805664,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81551502347459,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Sitting/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 206,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2313845157623291,
+        "uwb_valid_age_min_s": 7.414817810058594e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "F770D57B-AE8D-48BB-B83B-F18B2BDFDFAD"
+          ],
+          "iphone": [
+            "F770D57B-AE8D-48BB-B83B-F18B2BDFDFAD"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.939661886145814,
+            "max_timestamp_gap_s": 0.020088672637939453,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82197399821104,
+            "max_timestamp_gap_s": 0.01002192497253418,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Sitting/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0132789611816406e-06,
+        "determinant_error_max": 1.0132789611816406e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 198,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.27912306785583496,
+        "uwb_valid_age_min_s": 5.817413330078125e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "415028A2-B09F-4A82-8F0C-75D6BEDD4E1D"
+          ],
+          "iphone": [
+            "415028A2-B09F-4A82-8F0C-75D6BEDD4E1D"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.939328240182434,
+            "max_timestamp_gap_s": 0.0201113224029541,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.8165657320044,
+            "max_timestamp_gap_s": 0.010022640228271484,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Sitting/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 204,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.1687335968017578,
+        "uwb_valid_age_min_s": 3.790855407714844e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "D592AEC8-DB5E-4BC7-B203-9BE033A83C63"
+          ],
+          "iphone": [
+            "D592AEC8-DB5E-4BC7-B203-9BE033A83C63"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.939839435279474,
+            "max_timestamp_gap_s": 0.020056724548339844,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81278897373848,
+            "max_timestamp_gap_s": 0.010024547576904297,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Standing/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.17186903953552246,
+        "uwb_valid_age_min_s": 0.0002162456512451172,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "B475D20C-912C-4D51-B58C-9C113F5F9798"
+          ],
+          "iphone": [
+            "B475D20C-912C-4D51-B58C-9C113F5F9798"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.93818439400975,
+            "max_timestamp_gap_s": 0.020030975341796875,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.83839357779534,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Standing/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 1.0728836059570312e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.29904651641845703,
+        "uwb_valid_age_min_s": 2.1457672119140625e-06,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "9E8D9392-B68A-4339-A8FF-85ED0590FD1A"
+          ],
+          "iphone": [
+            "9E8D9392-B68A-4339-A8FF-85ED0590FD1A"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938821226012344,
+            "max_timestamp_gap_s": 0.02008795738220215,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.82140278873659,
+            "max_timestamp_gap_s": 0.010022163391113281,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Standing/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 198,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.21737885475158691,
+        "uwb_valid_age_min_s": 4.124641418457031e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "A0B0EA4F-2448-421F-836B-9800F0C94125"
+          ],
+          "iphone": [
+            "A0B0EA4F-2448-421F-836B-9800F0C94125"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938808118849515,
+            "max_timestamp_gap_s": 0.02003002166748047,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81404508324391,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Standing/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 5.960464477539062e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.02797645516693592,
+        "online_saved_vs_offline_exact_deg": 0.02797645516693592,
+        "npose_sample_count": 198,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2007608413696289,
+        "uwb_valid_age_min_s": 0.00015306472778320312,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "E7FDC0D6-B06F-4704-8ABE-C8EC018CDA7F"
+          ],
+          "iphone": [
+            "E7FDC0D6-B06F-4704-8ABE-C8EC018CDA7F"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93756118250336,
+            "max_timestamp_gap_s": 0.02010035514831543,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81911752154947,
+            "max_timestamp_gap_s": 0.010022878646850586,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Standing/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0728836059570312e-06,
+        "determinant_error_max": 1.0728836059570312e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.20866727828979492,
+        "uwb_valid_age_min_s": 1.3113021850585938e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "821867F7-4E8D-4D68-BF15-91A58A66F0F9"
+          ],
+          "iphone": [
+            "821867F7-4E8D-4D68-BF15-91A58A66F0F9"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93878190454449,
+            "max_timestamp_gap_s": 0.02011275291442871,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81610017038065,
+            "max_timestamp_gap_s": 0.010022640228271484,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Standing/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 203,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.24424266815185547,
+        "uwb_valid_age_min_s": 3.814697265625e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "ECA37BD1-B919-47EA-8E2D-CB94E840E21A"
+          ],
+          "iphone": [
+            "ECA37BD1-B919-47EA-8E2D-CB94E840E21A"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93919239988868,
+            "max_timestamp_gap_s": 0.02010631561279297,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.8155893673552,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Standing/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0728836059570312e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 207,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.28983402252197266,
+        "uwb_valid_age_min_s": 0.00011777877807617188,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "2EB7CE35-0D55-454D-9922-B4AD1DD9CE95"
+          ],
+          "iphone": [
+            "2EB7CE35-0D55-454D-9922-B4AD1DD9CE95"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93933598548461,
+            "max_timestamp_gap_s": 0.02008533477783203,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81374266157297,
+            "max_timestamp_gap_s": 0.010023832321166992,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Standing/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 207,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.16916203498840332,
+        "uwb_valid_age_min_s": 0.00029349327087402344,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "5729384E-1A8D-4D5E-BA2D-3D19AD06C8CF"
+          ],
+          "iphone": [
+            "5729384E-1A8D-4D5E-BA2D-3D19AD06C8CF"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.94054371610516,
+            "max_timestamp_gap_s": 0.02010345458984375,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81317235167617,
+            "max_timestamp_gap_s": 0.010022640228271484,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Walking/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.3113021850585938e-06,
+        "determinant_error_max": 1.3113021850585938e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.17193198204040527,
+        "uwb_valid_age_min_s": 3.933906555175781e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "81EE4064-4D74-4EC7-A2CD-17FA121C6FBF"
+          ],
+          "iphone": [
+            "81EE4064-4D74-4EC7-A2CD-17FA121C6FBF"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9400026862681,
+            "max_timestamp_gap_s": 0.020898818969726562,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.86362846873654,
+            "max_timestamp_gap_s": 0.01001596450805664,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Walking/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.3113021850585938e-06,
+        "determinant_error_max": 1.1920928955078125e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 200,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2934706211090088,
+        "uwb_valid_age_min_s": 6.842613220214844e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "4CF7B5A0-9D20-4AEA-B6A6-4AEBAE5CEF70"
+          ],
+          "iphone": [
+            "4CF7B5A0-9D20-4AEA-B6A6-4AEBAE5CEF70"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.938252740605705,
+            "max_timestamp_gap_s": 0.02009415626525879,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.83196062017583,
+            "max_timestamp_gap_s": 0.010019302368164062,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Walking/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 1.0132789611816406e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 200,
+        "walk_sample_count": 298
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.42995285987854004,
+        "uwb_valid_age_min_s": 0.00010037422180175781,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "4A006E09-63C3-417E-93CC-119D8121AFD4"
+          ],
+          "iphone": [
+            "4A006E09-63C3-417E-93CC-119D8121AFD4"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93856682912657,
+            "max_timestamp_gap_s": 0.020267009735107422,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.8223120254335,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Walking/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 302
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2989187240600586,
+        "uwb_valid_age_min_s": 0.00020575523376464844,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "C6E1641E-729B-4EC1-9B40-4EB799934CA4"
+          ],
+          "iphone": [
+            "C6E1641E-729B-4EC1-9B40-4EB799934CA4"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.937182883979276,
+            "max_timestamp_gap_s": 0.021095752716064453,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.8535365206838,
+            "max_timestamp_gap_s": 0.010017156600952148,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Walking/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.2516975402832031e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 202,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3368349075317383,
+        "uwb_valid_age_min_s": 0.0001697540283203125,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "68EC3DD8-8483-45BA-BFA0-11036BD84AD6"
+          ],
+          "iphone": [
+            "68EC3DD8-8483-45BA-BFA0-11036BD84AD6"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938334478263776,
+            "max_timestamp_gap_s": 0.02008676528930664,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82708988039538,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Walking/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0728836059570312e-06,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 204,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3226766586303711,
+        "uwb_valid_age_min_s": 4.673004150390625e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "C5845696-9F5B-4E22-8633-33CBA9415E49"
+          ],
+          "iphone": [
+            "C5845696-9F5B-4E22-8633-33CBA9415E49"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 998,
+            "estimated_rate_hz": 49.93872231891247,
+            "max_timestamp_gap_s": 0.020045757293701172,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82075759524693,
+            "max_timestamp_gap_s": 0.010027408599853516,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Walking/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1324882507324219e-06,
+        "determinant_error_max": 1.3709068298339844e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 209,
+        "walk_sample_count": 309
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2605881690979004,
+        "uwb_valid_age_min_s": 1.5020370483398438e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "50A2E821-2462-4818-855D-5A657E67D75A"
+          ],
+          "iphone": [
+            "50A2E821-2462-4818-855D-5A657E67D75A"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.939450973714905,
+            "max_timestamp_gap_s": 0.020035266876220703,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.82226441582704,
+            "max_timestamp_gap_s": 0.010019779205322266,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Walking/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.1920928955078125e-06,
+        "determinant_error_max": 1.0728836059570312e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 196,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.16616034507751465,
+        "uwb_valid_age_min_s": 1.7404556274414062e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "C61713C1-524B-4A31-B1E7-ADBA7E70FC7D"
+          ],
+          "iphone": [
+            "C61713C1-524B-4A31-B1E7-ADBA7E70FC7D"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.93939966022551,
+            "max_timestamp_gap_s": 0.020086050033569336,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.81612827888029,
+            "max_timestamp_gap_s": 0.010024785995483398,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Waving/lw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 7.152557373046875e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 203,
+        "walk_sample_count": 301
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.1730644702911377,
+        "uwb_valid_age_min_s": 7.748603820800781e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "09239FDE-334F-40B2-89CA-7CA77D92A6EF"
+          ],
+          "iphone": [
+            "09239FDE-334F-40B2-89CA-7CA77D92A6EF"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93858231926097,
+            "max_timestamp_gap_s": 0.020104169845581055,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.8506287412987,
+            "max_timestamp_gap_s": 0.010017156600952148,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Waving/lw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 9.5367431640625e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 201,
+        "walk_sample_count": 306
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.42205214500427246,
+        "uwb_valid_age_min_s": 1.5974044799804688e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "64203CA6-06F1-4B29-8667-27C3438BC6B0"
+          ],
+          "iphone": [
+            "64203CA6-06F1-4B29-8667-27C3438BC6B0"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93856146715922,
+            "max_timestamp_gap_s": 0.020236968994140625,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81424165556878,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Waving/lw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 7.152557373046875e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 198,
+        "walk_sample_count": 303
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.47860074043273926,
+        "uwb_valid_age_min_s": 1.3589859008789062e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "3ACBA822-EA81-47D9-A147-DB80892D2224"
+          ],
+          "iphone": [
+            "3ACBA822-EA81-47D9-A147-DB80892D2224"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.9383404359512,
+            "max_timestamp_gap_s": 0.020265817642211914,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81410223400178,
+            "max_timestamp_gap_s": 0.010024547576904297,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Waving/lw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 9.5367431640625e-07,
+        "determinant_error_max": 1.0728836059570312e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 198,
+        "walk_sample_count": 305
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.4907534122467041,
+        "uwb_valid_age_min_s": 0.0007691383361816406,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "8E3E1FA7-DC8A-420A-A429-9FDB95FB16BF"
+          ],
+          "iphone": [
+            "8E3E1FA7-DC8A-420A-A429-9FDB95FB16BF"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93728118146981,
+            "max_timestamp_gap_s": 0.020206451416015625,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1996,
+            "estimated_rate_hz": 99.81999387573916,
+            "max_timestamp_gap_s": 0.010020017623901367,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Waving/rw_lp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 1.0132789611816406e-06,
+        "determinant_error_max": 1.0132789611816406e-06,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 306
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2834467887878418,
+        "uwb_valid_age_min_s": 0.00029659271240234375,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "20331D51-2DF9-4A73-97A8-CF94F6BD1715"
+          ],
+          "iphone": [
+            "20331D51-2DF9-4A73-97A8-CF94F6BD1715"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.938660365853536,
+            "max_timestamp_gap_s": 0.020819902420043945,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.817565571105,
+            "max_timestamp_gap_s": 0.010020256042480469,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Waving/rw_lp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 6.556510925292969e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 311
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.46974658966064453,
+        "uwb_valid_age_min_s": 4.410743713378906e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "6B16A66D-CE15-406C-9DB3-BBD342B27EFE"
+          ],
+          "iphone": [
+            "6B16A66D-CE15-406C-9DB3-BBD342B27EFE"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.93908873279327,
+            "max_timestamp_gap_s": 0.020042896270751953,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81638735874539,
+            "max_timestamp_gap_s": 0.010022163391113281,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Waving/rw_rp/g01_screen_in",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.940696716308594e-07,
+        "determinant_error_max": 7.748603820800781e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 199,
+        "walk_sample_count": 306
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.2916219234466553,
+        "uwb_valid_age_min_s": 0.00011086463928222656,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "2FEBFD8C-F548-4AEB-BF56-CBFA196AA909"
+          ],
+          "iphone": [
+            "2FEBFD8C-F548-4AEB-BF56-CBFA196AA909"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 1000,
+            "estimated_rate_hz": 49.93931930866579,
+            "max_timestamp_gap_s": 0.020071983337402344,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1998,
+            "estimated_rate_hz": 99.81440234810057,
+            "max_timestamp_gap_s": 0.010023832321166992,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    },
+    {
+      "path": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02/Waving/rw_rp/g01_screen_out",
+      "schema_version": 3,
+      "frames": 600,
+      "matrix": {
+        "orthogonality_max": 8.344650268554688e-07,
+        "determinant_error_max": 8.344650268554688e-07,
+        "shared_r_mi_max_abs_diff": 0.0
+      },
+      "calibration": {
+        "offline_exact_vs_trace_replay_deg": 0.0,
+        "online_saved_vs_offline_exact_deg": 0.0,
+        "npose_sample_count": 200,
+        "walk_sample_count": 304
+      },
+      "timing": {
+        "per_frame_imu_timestamps_saved": false,
+        "uwb_valid_age_max_s": 0.3096475601196289,
+        "uwb_valid_age_min_s": 1.9073486328125e-05,
+        "time_offset_methods": {
+          "apple_watch": "inherited_from_iphone",
+          "iphone": "auto_live_udp_median"
+        },
+        "session_ids": {
+          "apple_watch": [
+            "F63077C8-4B02-40BF-97E5-B96FA9F9E5EA"
+          ],
+          "iphone": [
+            "F63077C8-4B02-40BF-97E5-B96FA9F9E5EA"
+          ]
+        },
+        "per_source": {
+          "apple_watch": {
+            "action_sample_count": 999,
+            "estimated_rate_hz": 49.940421543139394,
+            "max_timestamp_gap_s": 0.02010202407836914,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          },
+          "iphone": {
+            "action_sample_count": 1997,
+            "estimated_rate_hz": 99.81473790816939,
+            "max_timestamp_gap_s": 0.0100250244140625,
+            "valid_output_frame_count": 600,
+            "invalid_output_frame_count": 0,
+            "output_frame_count": 600
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "v3 saves common grid, not per-frame IMU timestamps; residual cross-device lag unverified"
+      ]
+    }
+  ]
+}

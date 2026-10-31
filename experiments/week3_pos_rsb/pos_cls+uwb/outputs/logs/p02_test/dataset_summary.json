@@ -1,0 +1,865 @@
+{
+  "subject": "p02",
+  "root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/p02/test_p02",
+  "n_clips": 88,
+  "n_clips_with_valid_windows": 88,
+  "n_windows_possible": 3080,
+  "n_windows_valid": 2959,
+  "n_windows_dropped": 121,
+  "n_motion_only_windows_valid": 3080,
+  "n_motion_only_clips_valid": 88,
+  "n_clips_zero_uwb_valid_frames": 0,
+  "window_len": 90,
+  "stride": 15,
+  "fps": 30,
+  "valid_window_combo_counts": {
+    "LW+LP": 812,
+    "LW+RP": 617,
+    "RW+LP": 748,
+    "RW+RP": 782
+  },
+  "motion_only_window_combo_counts": {
+    "LW+LP": 840,
+    "LW+RP": 665,
+    "RW+LP": 770,
+    "RW+RP": 805
+  },
+  "all_clip_combo_counts": {
+    "LW+LP": 24,
+    "LW+RP": 19,
+    "RW+LP": 22,
+    "RW+RP": 23
+  },
+  "valid_clip_combo_counts": {
+    "LW+LP": 24,
+    "LW+RP": 19,
+    "RW+LP": 22,
+    "RW+RP": 23
+  },
+  "all_clip_action_counts": {
+    "ArmCrossing": 7,
+    "BendingPickingUp": 8,
+    "Boxing": 8,
+    "Clapping": 8,
+    "Jogging": 8,
+    "JumpingJacks": 5,
+    "Kicking": 6,
+    "SitDownStandUp": 6,
+    "Sitting": 8,
+    "Standing": 8,
+    "Walking": 8,
+    "Waving": 8
+  },
+  "valid_window_action_counts": {
+    "ArmCrossing": 238,
+    "BendingPickingUp": 272,
+    "Boxing": 266,
+    "Clapping": 272,
+    "Jogging": 257,
+    "JumpingJacks": 170,
+    "Kicking": 204,
+    "SitDownStandUp": 204,
+    "Sitting": 272,
+    "Standing": 272,
+    "Walking": 272,
+    "Waving": 260
+  },
+  "valid_window_facing_counts": {
+    "screen_in": 1486,
+    "screen_out": 1473
+  },
+  "clips": [
+    {
+      "path": "ArmCrossing/lw_lp/g01_screen_in",
+      "action": "ArmCrossing",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "ArmCrossing/lw_lp/g01_screen_out",
+      "action": "ArmCrossing",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "ArmCrossing/lw_rp/g01_screen_in",
+      "action": "ArmCrossing",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "ArmCrossing/lw_rp/g01_screen_out",
+      "action": "ArmCrossing",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "ArmCrossing/rw_lp/g01_screen_in",
+      "action": "ArmCrossing",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "ArmCrossing/rw_rp/g01_screen_in",
+      "action": "ArmCrossing",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "ArmCrossing/rw_rp/g01_screen_out",
+      "action": "ArmCrossing",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "BendingPickingUp/lw_lp/g01_screen_in",
+      "action": "BendingPickingUp",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "BendingPickingUp/lw_lp/g01_screen_out",
+      "action": "BendingPickingUp",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "BendingPickingUp/lw_rp/g01_screen_in",
+      "action": "BendingPickingUp",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "BendingPickingUp/lw_rp/g01_screen_out",
+      "action": "BendingPickingUp",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "BendingPickingUp/rw_lp/g01_screen_in",
+      "action": "BendingPickingUp",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "BendingPickingUp/rw_lp/g01_screen_out",
+      "action": "BendingPickingUp",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "BendingPickingUp/rw_rp/g01_screen_in",
+      "action": "BendingPickingUp",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "BendingPickingUp/rw_rp/g01_screen_out",
+      "action": "BendingPickingUp",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Boxing/lw_lp/g01_screen_in",
+      "action": "Boxing",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Boxing/lw_lp/g01_screen_out",
+      "action": "Boxing",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Boxing/lw_rp/g01_screen_in",
+      "action": "Boxing",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Boxing/lw_rp/g01_screen_out",
+      "action": "Boxing",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 28,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Boxing/rw_lp/g01_screen_in",
+      "action": "Boxing",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Boxing/rw_lp/g01_screen_out",
+      "action": "Boxing",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Boxing/rw_rp/g01_screen_in",
+      "action": "Boxing",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Boxing/rw_rp/g01_screen_out",
+      "action": "Boxing",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Clapping/lw_lp/g01_screen_in",
+      "action": "Clapping",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Clapping/lw_lp/g01_screen_out",
+      "action": "Clapping",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Clapping/lw_rp/g01_screen_in",
+      "action": "Clapping",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Clapping/lw_rp/g01_screen_out",
+      "action": "Clapping",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Clapping/rw_lp/g01_screen_in",
+      "action": "Clapping",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Clapping/rw_lp/g01_screen_out",
+      "action": "Clapping",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Clapping/rw_rp/g01_screen_in",
+      "action": "Clapping",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Clapping/rw_rp/g01_screen_out",
+      "action": "Clapping",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Jogging/lw_lp/g01_screen_in",
+      "action": "Jogging",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 30,
+      "n_uwb_valid_frames": 595,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Jogging/lw_lp/g01_screen_out",
+      "action": "Jogging",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Jogging/lw_rp/g01_screen_in",
+      "action": "Jogging",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Jogging/lw_rp/g01_screen_out",
+      "action": "Jogging",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 23,
+      "n_uwb_valid_frames": 594,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Jogging/rw_lp/g01_screen_in",
+      "action": "Jogging",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Jogging/rw_lp/g01_screen_out",
+      "action": "Jogging",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Jogging/rw_rp/g01_screen_in",
+      "action": "Jogging",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Jogging/rw_rp/g01_screen_out",
+      "action": "Jogging",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "JumpingJacks/lw_lp/g01_screen_in",
+      "action": "JumpingJacks",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "JumpingJacks/lw_lp/g01_screen_out",
+      "action": "JumpingJacks",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "JumpingJacks/rw_lp/g01_screen_in",
+      "action": "JumpingJacks",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "JumpingJacks/rw_rp/g01_screen_in",
+      "action": "JumpingJacks",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "JumpingJacks/rw_rp/g01_screen_out",
+      "action": "JumpingJacks",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Kicking/lw_lp/g01_screen_in",
+      "action": "Kicking",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Kicking/lw_lp/g01_screen_out",
+      "action": "Kicking",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Kicking/rw_lp/g01_screen_in",
+      "action": "Kicking",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Kicking/rw_lp/g01_screen_out",
+      "action": "Kicking",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Kicking/rw_rp/g01_screen_in",
+      "action": "Kicking",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Kicking/rw_rp/g01_screen_out",
+      "action": "Kicking",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "SitDownStandUp/lw_lp/g01_screen_in",
+      "action": "SitDownStandUp",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "SitDownStandUp/lw_lp/g01_screen_out",
+      "action": "SitDownStandUp",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "SitDownStandUp/lw_rp/g01_screen_out",
+      "action": "SitDownStandUp",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "SitDownStandUp/rw_lp/g01_screen_in",
+      "action": "SitDownStandUp",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "SitDownStandUp/rw_lp/g01_screen_out",
+      "action": "SitDownStandUp",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "SitDownStandUp/rw_rp/g01_screen_out",
+      "action": "SitDownStandUp",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Sitting/lw_lp/g01_screen_in",
+      "action": "Sitting",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Sitting/lw_lp/g01_screen_out",
+      "action": "Sitting",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Sitting/lw_rp/g01_screen_in",
+      "action": "Sitting",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Sitting/lw_rp/g01_screen_out",
+      "action": "Sitting",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Sitting/rw_lp/g01_screen_in",
+      "action": "Sitting",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Sitting/rw_lp/g01_screen_out",
+      "action": "Sitting",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Sitting/rw_rp/g01_screen_in",
+      "action": "Sitting",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Sitting/rw_rp/g01_screen_out",
+      "action": "Sitting",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Standing/lw_lp/g01_screen_in",
+      "action": "Standing",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Standing/lw_lp/g01_screen_out",
+      "action": "Standing",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Standing/lw_rp/g01_screen_in",
+      "action": "Standing",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Standing/lw_rp/g01_screen_out",
+      "action": "Standing",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Standing/rw_lp/g01_screen_in",
+      "action": "Standing",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 595,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Standing/rw_lp/g01_screen_out",
+      "action": "Standing",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Standing/rw_rp/g01_screen_in",
+      "action": "Standing",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Standing/rw_rp/g01_screen_out",
+      "action": "Standing",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Walking/lw_lp/g01_screen_in",
+      "action": "Walking",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Walking/lw_lp/g01_screen_out",
+      "action": "Walking",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Walking/lw_rp/g01_screen_in",
+      "action": "Walking",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Walking/lw_rp/g01_screen_out",
+      "action": "Walking",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Walking/rw_lp/g01_screen_in",
+      "action": "Walking",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Walking/rw_lp/g01_screen_out",
+      "action": "Walking",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Walking/rw_rp/g01_screen_in",
+      "action": "Walking",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Walking/rw_rp/g01_screen_out",
+      "action": "Walking",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Waving/lw_lp/g01_screen_in",
+      "action": "Waving",
+      "combo": "LW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Waving/lw_lp/g01_screen_out",
+      "action": "Waving",
+      "combo": "LW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Waving/lw_rp/g01_screen_in",
+      "action": "Waving",
+      "combo": "LW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 28,
+      "n_uwb_valid_frames": 593,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Waving/lw_rp/g01_screen_out",
+      "action": "Waving",
+      "combo": "LW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 28,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Waving/rw_lp/g01_screen_in",
+      "action": "Waving",
+      "combo": "RW+LP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 596,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Waving/rw_lp/g01_screen_out",
+      "action": "Waving",
+      "combo": "RW+LP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 597,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Waving/rw_rp/g01_screen_in",
+      "action": "Waving",
+      "combo": "RW+RP",
+      "facing": "screen_in",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 598,
+      "n_windows_possible": 35
+    },
+    {
+      "path": "Waving/rw_rp/g01_screen_out",
+      "action": "Waving",
+      "combo": "RW+RP",
+      "facing": "screen_out",
+      "n_windows_valid": 34,
+      "n_uwb_valid_frames": 599,
+      "n_windows_possible": 35
+    }
+  ]
+}
