@@ -1,0 +1,20 @@
+# Repository instructions
+
+- The active research code is `mobileposer_research/position`; keep historical
+  `experiments/week*` entry points compatible and thin.
+- Resolve repository-relative paths through `mobileposer_research.common.paths`.
+  Do not add personal absolute paths or new `sys.path`/`parents[N]` hacks.
+- Never rebuild an old split by scanning all of `data/raw/real_uwb`. Use the
+  frozen subject root and `registry/splits` manifest.
+- Do not overwrite runs, checkpoints, caches, metrics, or report assets. New
+  experiments need a unique run ID and an experiment-registry entry.
+- Preserve feature order, labels, coordinate conventions, units, and checkpoint
+  parameter names unless the task explicitly changes the protocol. Record such
+  changes in docs and an ADR.
+- Large data, checkpoints, processed caches, and generated run outputs stay out
+  of Git. Preserve already tracked historical artifacts unless removal is an
+  explicit, separately reviewed task.
+- Before handing off changes, run `python tools/validate_project_layout.py`,
+  `python tools/validate_docs.py`, and relevant dry-run/inference checks.
+- The working tree may contain user changes. Do not reset, delete, or reformat
+  unrelated files.

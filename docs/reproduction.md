@@ -25,3 +25,11 @@ python -m mobileposer_research.position.evaluate_real \
 
 旧命令仍由兼容包装器转发到同一实现。实验、checkpoint、指标和 split 的完整对应关系
 见 `registry/experiments/position.yaml`。不要用文件名“更新”与否替代登记关系。
+
+p02 外部测试的新默认输出为 `analyses/position-p02-external-test/`：
+
+```bash
+python -m mobileposer_research.position.evaluate_p02 --device cuda:3
+```
+
+若要复核历史报告而不覆盖原目录，显式指定一个新的 `--output-dir`。

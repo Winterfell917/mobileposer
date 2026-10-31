@@ -18,9 +18,8 @@ from mobileposer_research.position.evaluate import eval_live_windows, live_group
 from mobileposer_research.position.evaluate_real import audit_clips
 from mobileposer_research.position.models import PosClassifier
 
-ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA = Path("data/raw/real_uwb/p02/test_p02")
-DEFAULT_OUT = ROOT / "outputs/logs/p02_test"
+DEFAULT_OUT = Path("analyses/position-p02-external-test")
 COMBOS = ("LW+LP", "LW+RP", "RW+LP", "RW+RP")
 ERROR_STATES = ("correct", "phone_only", "watch_only", "both_wrong")
 
@@ -310,7 +309,7 @@ def main() -> None:
         writer = csv.DictWriter(file, fieldnames=list(error_rows[0]))
         writer.writeheader()
         writer.writerows(error_rows)
-    from analyze_p02_transitions import write_report
+    from mobileposer_research.position.analysis.p02_transitions import write_report
     write_report(out)
     print("audit errors", audit["n_errors"])
     print("valid windows", len(index), "of", coverage["n_windows_possible"])

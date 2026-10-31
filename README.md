@@ -6,12 +6,16 @@
 
 项目入口：
 
+- 开发文档总入口：[`docs/README.md`](docs/README.md)
 - 当前真实位置分类代码：`mobileposer_research/position/`
 - 可运行配置：`configs/position/`
 - 数据、划分与实验登记：`registry/`
 - 研究地图与复现说明：`docs/project_map.md`、`docs/reproduction.md`
 - 历史实验兼容入口：`experiments/`
 - 日期化汇报归档：`reports/`
+
+首次开发请先阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)，其中说明当前主线、数据与实验
+边界以及提交前检查。
 
 新训练请使用：
 

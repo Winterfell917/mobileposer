@@ -1,0 +1,50 @@
+# 开发文档索引
+
+这套文档服务于当前“无预校准设备位置识别”研究，也保留原 MobilePoser 和历史实验的
+维护入口。第一次接触项目时，建议按下面顺序阅读。
+
+## 第一次开始开发
+
+1. [项目现状与边界](current_status.md)
+2. [快速开始与环境配置](getting_started.md)
+3. [系统架构](architecture.md)
+4. [接口与数据契约](interfaces.md)
+5. [文件管理规范](file_management.md)
+6. [开发与实验工作流](development_workflow.md)
+
+## 按工作内容查阅
+
+| 要做的事 | 文档 |
+|---|---|
+| 理解各目录和研究任务 | [项目地图](project_map.md) |
+| 查询所有主要模块职责 | [模块参考](module_reference.md) |
+| 维护原 MobilePoser | [原项目维护说明](upstream_mobileposer.md) |
+| 配置环境或换服务器 | [环境与依赖](environment.md) |
+| 增加受试者或录制数据 | [数据接入流程](data_onboarding.md) |
+| 理解坐标、标签、单位 | [数据协议](data_protocol.md) |
+| 新建/续训/评估实验 | [实验管理](experiment_management.md) |
+| 查配置字段 | [配置参考](configuration.md) |
+| 调用 Python 模块或读取产物 | [接口与数据契约](interfaces.md) |
+| 写代码、命名和处理路径 | [编码规范](coding_standards.md) |
+| 做测试和提交前验收 | [测试与质量保证](testing.md) |
+| 提交 Git 或发布可复现版本 | [Git 工作流](git_workflow.md) |
+| 生成周报/PPT | [汇报材料工作流](reporting.md) |
+| 定位常见报错 | [故障排查](troubleshooting.md) |
+| 查询缩写和符号 | [术语表](glossary.md) |
+| 处理隐私、共享和数据保留 | [数据治理](data_governance.md) |
+| 备份或灾难恢复 | [备份与恢复](backup_recovery.md) |
+| 复现已有结果 | [复现说明](reproduction.md) |
+| 记录重要技术决策 | [ADR 说明](adr/README.md) |
+
+## 机器可读登记表
+
+- 数据版本：`registry/datasets/`
+- 固定划分：`registry/splits/`
+- 实验身份：`registry/experiments/`
+- 旧新路径：`registry/migration/path_map.csv`
+- 全文件清单：`registry/migration/inventory_2026-10-31.csv`
+
+本轮文档审计的覆盖范围和限制见 [文档审计记录](documentation_audit_2026-10-31.md)。
+
+文档描述当前约定，登记表描述具体对象。两者冲突时，不要自行猜测：先核对代码和登记
+文件，再通过 ADR 或提交更新文档。
