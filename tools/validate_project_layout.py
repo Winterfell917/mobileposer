@@ -26,6 +26,13 @@ def main() -> None:
 
     for path in (ROOT / "configs/position").glob("*.yaml"):
         cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if cfg.get("protocol_id") == "real_uwb_uniform_yaw_eval_views_v1":
+            expected_roots = {"p01_g3": "data/raw/real_uwb/p01",
+                              "p02_external": "data/raw/real_uwb/p02/test_p02"}
+            for key, raw_root in expected_roots.items():
+                if cfg["datasets"][key]["raw_root"] != raw_root:
+                    raise AssertionError(f"{path}: unsafe held-out raw root for {key}")
+            continue
         if cfg["data"].get("source") == "real_uwb":
             if cfg["data"].get("subject_id") != "p01":
                 raise AssertionError(f"{path}: real-data subject is not frozen to p01")

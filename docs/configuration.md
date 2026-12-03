@@ -25,6 +25,7 @@
 | `acc_scale` | 输入构建时的加速度缩放，当前 30.0 |
 | `input_dim` | IMU-only 24，IMU+UWB 25 |
 | `use_uwb` | 是否把 UWB 放入网络输入 |
+| `heading_aug` | `none`（默认）或 `uniform_yaw`；后者仅增强真实训练窗口，共同旋转两台设备的模型坐标 IMU |
 | `skip_trial` | 是否忽略 `_trial` 目录 |
 | `train_groups/val_groups` | 人类可读分组约束；冻结清单是最终身份来源 |
 
@@ -65,6 +66,8 @@
 - `real_uwb*.yaml`：p01 IMU+UWB 历史实验。
 - `*_cv_g1/g2.yaml`：group 1/2 验证折；无后缀配置是 group 3 验证折。
 - `real_uwb_fresh_seed42.yaml`：新 run 目录示例。
+- `real_uwb_p01_g12_g3_yaw_s42_v1.yaml`：p01 group 1/2 训练窗口共同随机 yaw，group 3 验证保持原样的独立实验。
+- `real_uwb_uniform_yaw_eval_views_v1.yaml`：冻结 checkpoint 的 group 3/p02 共同 yaw 评测视图、缓存和结果目录；不属于训练配置。
 - `split_uwb.yaml`：合成 AMASS/UWB 历史协议，不属于真实数据主结论。
 
 ## 修改配置的判断规则

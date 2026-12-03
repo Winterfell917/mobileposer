@@ -1,0 +1,4 @@
+﻿dataset,condition,value,windows,clips,baseline_joint,yaw_joint,delta_pp,fixed_windows,regressed_windows
+p02_external,action,ArmCrossing,238,7,0.773109243697479,0.004201680672268907,-76.89075630252101,0,183
+p02_external,action,Waving,260,8,0.5346153846153846,0.3269230769230769,-20.769230769230766,40,94
+p02_external,action,JumpingJacks,170,5,0.3,0.9,60.00000000000001,102,0

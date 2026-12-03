@@ -24,6 +24,7 @@ import torch
 from mobileposer_research.position.data import feat_dim_for_mode, load_config, resolve_path, set_seed
 from mobileposer_research.position.data.live import (
     build_live_index,
+    check_heading_aug,
     compute_live_norm_stats,
     load_live_clips,
 )
@@ -66,6 +67,9 @@ def main() -> None:
     data_cfg = cfg["data"]
     if str(data_cfg.get("source", "")).lower() != "real_uwb":
         raise ValueError("build_real_uwb.py requires data.source: real_uwb")
+    out_dir = resolve_path(data_cfg["out_dir"])
+    if not args.dry_run and out_dir.exists() and any(out_dir.iterdir()):
+        raise FileExistsError(f"refusing to overwrite populated data cache: {out_dir}")
 
     raw_root = resolve_path(data_cfg["raw_real_uwb_dir"])
     if not raw_root.exists():
@@ -123,6 +127,7 @@ def main() -> None:
         )
 
     use_uwb = bool(data_cfg.get("use_uwb", True))
+    heading_aug = check_heading_aug(str(data_cfg.get("heading_aug", "none")))
     dim = feat_dim_for_mode(args.feat_mode, use_uwb=use_uwb)
     if int(data_cfg["input_dim"]) != dim:
         raise ValueError(
@@ -150,6 +155,7 @@ def main() -> None:
         acc_scale=float(data_cfg["acc_scale"]),
         use_uwb=use_uwb,
         feat_mode=args.feat_mode,
+        heading_aug=heading_aug,
     )
     print(
         f"norm dim={dim}; UWB mean/std="
@@ -160,12 +166,12 @@ def main() -> None:
     if args.dry_run:
         return
 
-    out_dir = resolve_path(data_cfg["out_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
     clip_dirs = [Path(c["path"]).relative_to(raw_root).as_posix() for c in clips]
     payload = {
         "schema_version": 1,
         "source": "real_uwb",
+        "heading_aug": heading_aug,
         "raw_root": str(raw_root),
         "clip_dirs": clip_dirs,
         "train_groups": sorted(train_groups),
@@ -183,6 +189,9 @@ def main() -> None:
         "protocol": (
             "Recorded model-frame a_M + R_MS + recorded watch-phone UWB meters; "
             "no synthetic R_BS; clips split by capture group; only fully valid windows."
+            + (" Train windows use a fresh shared uniform world-Y yaw per read; "
+               "normalization uses exact four-angle uniform-yaw moments; "
+               "validation is unrotated." if heading_aug == "uniform_yaw" else "")
         ),
     }
     index_path = out_dir / "real_uwb_index.pt"
@@ -195,6 +204,7 @@ def main() -> None:
             "feat_mode": args.feat_mode,
             "use_uwb": use_uwb,
             "source": "real_uwb",
+            "heading_aug": heading_aug,
             "protocol": payload["protocol"],
         },
         stats_path,

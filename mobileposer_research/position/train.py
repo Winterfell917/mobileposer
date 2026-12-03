@@ -135,6 +135,7 @@ def main():
                     "split_manifest": cfg["data"].get("split_manifest"),
                     "data_dir": str(data_dir),
                     "normalization": str(stats_pt),
+                    "heading_aug": cfg["data"].get("heading_aug", "none"),
                     "checkpoint_dir": str(ckpt_dir),
                     "log_dir": str(log_dir),
                     "git_commit": commit,
@@ -150,12 +151,17 @@ def main():
     )
     device = torch.device(device_name)
     stats = load_norm_stats(stats_pt)
+    if data_source == "real_uwb" and str(stats.get("heading_aug", "none")) != str(
+        cfg["data"].get("heading_aug", "none")
+    ):
+        raise ValueError("normalization heading_aug does not match config")
     if data_source == "real_uwb":
         pack = load_real_uwb_pack(cfg)
         train_loader, val_loader = make_real_uwb_loaders(cfg, stats, pack)
         data_protocol = (
             "recorded true mount; no synthetic R_BS; "
             + ("recorded UWB" if use_uwb_from_cfg(cfg["data"]) else "IMU only")
+            + f"; train heading_aug={cfg['data'].get('heading_aug', 'none')}"
         )
     else:
         pack = load_amass_rms_pack(cfg)

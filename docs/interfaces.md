@@ -13,8 +13,11 @@
 | 合成/历史协议评估 | `python -m mobileposer_research.position.evaluate` |
 | 构建真实索引 | `python -m mobileposer_research.position.data.build_real_uwb` |
 | 多 seed 汇总 | `python -m mobileposer_research.position.analysis.multiseed` |
+| 构建冻结 yaw 评测视图 | `python -m mobileposer_research.position.data.heading_eval_views` |
+| 评估冻结 yaw 视图 | `python -m mobileposer_research.position.analysis.evaluate_heading_eval_views` |
 
 `experiments/week3_pos_rsb/pos_cls+uwb/` 下的同名脚本是兼容包装器，不应再承载新实现。
+`evaluate_real` 可用 `--output-dir` 为不同外部测试指定独立结果目录。
 
 ## 原始真实片段
 
@@ -69,6 +72,18 @@ ori-only: [B,T,18] 或加 UWB 后 [B,T,19]
 
 归一化使用训练窗口统计的逐通道 `(x-mean)/std`。IMU-only 与 IMU+UWB 必须引用与自身
 输入维度匹配的 `norm_stats.pt`。
+
+可选 `data.heading_aug: uniform_yaw` 是单独的数据处理版本：仅在真实 p01 训练窗口读取时，
+对两台设备全部帧的 `a_M` 和 `R_MS` 左乘同一个绕模型 Y 轴的随机旋转；UWB 和标签不变。
+验证与外部测试不旋转。该版本的 `norm_stats.pt` 只用训练窗口的均匀 yaw 分布一、二阶矩，
+不能与无增强版本互换。缓存保留原窗口索引；增强窗口不作为独立录制存盘。
+
+`real_uwb_uniform_yaw_eval_views_v1.yaml` 单独定义评测派生视图：group 3 和 p02 的固定
+原窗口各有 5 组 seed 42–46 的逐窗口角度，存于各自 `data/processed/position/<dataset_id>/view_index.pt`
+及 `manifest.json`。`view_index.pt` 内为 `clip_dirs`、`index[N,2]`、
+`angles_rad[5,N]` 和 `manifest`；该缓存不含新训练统计或预生成特征。评测结果写入
+训练 run 下对应 `evaluations/<dataset_id>/`，跨 checkpoint 比较写入 `analyses/`。
+原始 group 3 与 p02 指标和数据路径不变；派生视图只用于冻结模型的数学扰动诊断。
 
 ## `PosClassifier`
 

@@ -8,6 +8,27 @@ datasets:
     protocol: recorded Apple Watch + iPhone, exported model-frame IMU and UWB
     files_manifest: registry/datasets/real_uwb_file_manifest.csv
     warning: labels.pt is a capture-side export, not the complete native sensor stream
+  real_uwb_p01_g12_g3_uniform_yaw_v1:
+    status: processed_training_view
+    source_dataset: real_uwb_p01_v1
+    split: registry/splits/p01_g12_train_g3_val.json
+    cache: data/processed/position/real_uwb_p01_g12_g3_uniform_yaw_v1
+    train_windows: 4975
+    val_windows: 2535
+    protocol: shared random world-Y yaw on p01 group 1/2 IMU windows only; recorded UWB and labels unchanged
+    note: window index and training-only normalization are cached; augmented IMU windows are generated at training time
+  real_uwb_p01_g3_uniform_yaw_eval_v1:
+    status: derived_validation_stress_view
+    source_dataset: real_uwb_p01_v1
+    split: registry/splits/p01_g12_train_g3_val.json
+    cache: data/processed/position/real_uwb_p01_g3_uniform_yaw_eval_v1
+    window_len: 90
+    stride: 15
+    clips_with_valid_windows: 78
+    valid_windows: 2535
+    view_seeds: [42, 43, 44, 45, 46]
+    protocol: frozen independent uniform world-Y yaw per validation window and view; shared by both IMUs; UWB and labels unchanged
+    note: derived mathematical stress-test views, not new recordings or checkpoint-selection validation
   real_uwb_p02_eval_v1:
     status: external_subject_test
     root: data/raw/real_uwb/p02/test_p02
@@ -17,6 +38,17 @@ datasets:
     window_len: 90
     stride: 15
     files_manifest: registry/datasets/real_uwb_file_manifest.csv
+  real_uwb_p02_uniform_yaw_eval_v1:
+    status: derived_external_test_stress_view
+    source_dataset: real_uwb_p02_eval_v1
+    cache: data/processed/position/real_uwb_p02_uniform_yaw_eval_v1
+    window_len: 90
+    stride: 15
+    clips: 88
+    valid_windows: 2959
+    view_seeds: [42, 43, 44, 45, 46]
+    protocol: frozen independent uniform world-Y yaw per p02 window and view; shared by both IMUs; UWB and labels unchanged
+    note: derived mathematical stress-test views, not new recordings or external generalization benchmark
   legacy_position_eval_v1:
     status: historical
     root: data/raw/real_uwb/legacy_eval

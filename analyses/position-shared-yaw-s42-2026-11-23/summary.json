@@ -1,0 +1,454 @@
+{
+  "models": {
+    "baseline": {
+      "path": "/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_uwb/best_joint_acc.pt",
+      "epoch": 55
+    },
+    "yaw_aug": {
+      "path": "/home/caolindong/projects/mobileposer/runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/checkpoints/best_joint_acc.pt",
+      "epoch": 29
+    }
+  },
+  "datasets": {
+    "p01_g3": {
+      "n_windows": 2535,
+      "n_clips": 78,
+      "metrics": {
+        "baseline": {
+          "n": 2535,
+          "watch_acc": 0.955818540433925,
+          "phone_acc": 0.9009861932938856,
+          "joint_acc": 0.8804733727810651,
+          "cm_watch": [
+            [
+              1241,
+              51
+            ],
+            [
+              61,
+              1182
+            ]
+          ],
+          "cm_phone": [
+            [
+              1029,
+              173
+            ],
+            [
+              78,
+              1255
+            ]
+          ],
+          "cm_joint4": [
+            [
+              536,
+              25,
+              10,
+              41
+            ],
+            [
+              39,
+              641,
+              0,
+              0
+            ],
+            [
+              7,
+              10,
+              476,
+              97
+            ],
+            [
+              9,
+              35,
+              30,
+              579
+            ]
+          ]
+        },
+        "yaw_aug": {
+          "n": 2535,
+          "watch_acc": 0.9873767258382643,
+          "phone_acc": 0.9763313609467456,
+          "joint_acc": 0.9637080867850099,
+          "cm_watch": [
+            [
+              1292,
+              0
+            ],
+            [
+              32,
+              1211
+            ]
+          ],
+          "cm_phone": [
+            [
+              1170,
+              32
+            ],
+            [
+              28,
+              1305
+            ]
+          ],
+          "cm_joint4": [
+            [
+              611,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              680,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              549,
+              31
+            ],
+            [
+              0,
+              22,
+              28,
+              603
+            ]
+          ]
+        }
+      },
+      "paired": {
+        "states": [
+          "correct",
+          "phone_only",
+          "watch_only",
+          "both_wrong"
+        ],
+        "matrix": [
+          [
+            2220,
+            5,
+            7,
+            0
+          ],
+          [
+            157,
+            33,
+            1,
+            0
+          ],
+          [
+            20,
+            16,
+            16,
+            0
+          ],
+          [
+            46,
+            6,
+            8,
+            0
+          ]
+        ],
+        "fixed_joint_errors": 223,
+        "new_joint_errors": 12,
+        "net_joint_errors_removed": 211
+      },
+      "fixed_yaw": {
+        "baseline": [
+          {
+            "yaw_deg": 90,
+            "n_windows": 2535,
+            "watch_flip_rate": 0.1601577909270217,
+            "phone_flip_rate": 0.316370808678501,
+            "joint_flip_rate": 0.41775147928994083,
+            "joint_acc": 0.6205128205128205,
+            "mean_abs_phone_probability_change": 0.3214570879936218
+          },
+          {
+            "yaw_deg": 180,
+            "n_windows": 2535,
+            "watch_flip_rate": 0.15502958579881657,
+            "phone_flip_rate": 0.45759368836291914,
+            "joint_flip_rate": 0.514792899408284,
+            "joint_acc": 0.4962524654832347,
+            "mean_abs_phone_probability_change": 0.457240492105484
+          },
+          {
+            "yaw_deg": 270,
+            "n_windows": 2535,
+            "watch_flip_rate": 0.19960552268244575,
+            "phone_flip_rate": 0.31597633136094677,
+            "joint_flip_rate": 0.4240631163708087,
+            "joint_acc": 0.5818540433925049,
+            "mean_abs_phone_probability_change": 0.31526312232017517
+          }
+        ],
+        "yaw_aug": [
+          {
+            "yaw_deg": 90,
+            "n_windows": 2535,
+            "watch_flip_rate": 0.0015779092702169625,
+            "phone_flip_rate": 0.021696252465483234,
+            "joint_flip_rate": 0.023274161735700197,
+            "joint_acc": 0.9428007889546351,
+            "mean_abs_phone_probability_change": 0.02499290555715561
+          },
+          {
+            "yaw_deg": 180,
+            "n_windows": 2535,
+            "watch_flip_rate": 0.0039447731755424065,
+            "phone_flip_rate": 0.021301775147928994,
+            "joint_flip_rate": 0.0252465483234714,
+            "joint_acc": 0.9431952662721893,
+            "mean_abs_phone_probability_change": 0.024308942258358
+          },
+          {
+            "yaw_deg": 270,
+            "n_windows": 2535,
+            "watch_flip_rate": 0.009072978303747535,
+            "phone_flip_rate": 0.01972386587771203,
+            "joint_flip_rate": 0.028402366863905324,
+            "joint_acc": 0.9428007889546351,
+            "mean_abs_phone_probability_change": 0.020602470263838768
+          }
+        ]
+      }
+    },
+    "p02_external": {
+      "n_windows": 2959,
+      "n_clips": 88,
+      "metrics": {
+        "baseline": {
+          "n": 2959,
+          "watch_acc": 0.828996282527881,
+          "phone_acc": 0.5887124028387969,
+          "joint_acc": 0.4822575194322406,
+          "cm_watch": [
+            [
+              1119,
+              310
+            ],
+            [
+              196,
+              1334
+            ]
+          ],
+          "cm_phone": [
+            [
+              663,
+              897
+            ],
+            [
+              320,
+              1079
+            ]
+          ],
+          "cm_joint4": [
+            [
+              288,
+              355,
+              102,
+              67
+            ],
+            [
+              167,
+              309,
+              38,
+              103
+            ],
+            [
+              34,
+              75,
+              239,
+              400
+            ],
+            [
+              11,
+              76,
+              104,
+              591
+            ]
+          ]
+        },
+        "yaw_aug": {
+          "n": 2959,
+          "watch_acc": 0.8523149712740791,
+          "phone_acc": 0.5880364988171679,
+          "joint_acc": 0.5069280162216965,
+          "cm_watch": [
+            [
+              1168,
+              261
+            ],
+            [
+              176,
+              1354
+            ]
+          ],
+          "cm_phone": [
+            [
+              842,
+              718
+            ],
+            [
+              501,
+              898
+            ]
+          ],
+          "cm_joint4": [
+            [
+              403,
+              310,
+              84,
+              15
+            ],
+            [
+              216,
+              239,
+              54,
+              108
+            ],
+            [
+              16,
+              86,
+              339,
+              307
+            ],
+            [
+              42,
+              32,
+              189,
+              519
+            ]
+          ]
+        }
+      },
+      "paired": {
+        "states": [
+          "correct",
+          "phone_only",
+          "watch_only",
+          "both_wrong"
+        ],
+        "matrix": [
+          [
+            886,
+            413,
+            59,
+            69
+          ],
+          [
+            431,
+            488,
+            18,
+            89
+          ],
+          [
+            125,
+            15,
+            143,
+            32
+          ],
+          [
+            58,
+            106,
+            20,
+            7
+          ]
+        ],
+        "fixed_joint_errors": 614,
+        "new_joint_errors": 541,
+        "net_joint_errors_removed": 73
+      },
+      "fixed_yaw": {
+        "baseline": [
+          {
+            "yaw_deg": 90,
+            "n_windows": 2959,
+            "watch_flip_rate": 0.2000675904021629,
+            "phone_flip_rate": 0.3589050354849611,
+            "joint_flip_rate": 0.48428523149712743,
+            "joint_acc": 0.4349442379182156,
+            "mean_abs_phone_probability_change": 0.3540528416633606
+          },
+          {
+            "yaw_deg": 180,
+            "n_windows": 2959,
+            "watch_flip_rate": 0.2456911118621156,
+            "phone_flip_rate": 0.44508279824264957,
+            "joint_flip_rate": 0.5876985468063535,
+            "joint_acc": 0.4258195336262251,
+            "mean_abs_phone_probability_change": 0.44173216819763184
+          },
+          {
+            "yaw_deg": 270,
+            "n_windows": 2959,
+            "watch_flip_rate": 0.23555255153768165,
+            "phone_flip_rate": 0.39743156471781005,
+            "joint_flip_rate": 0.5363298411625549,
+            "joint_acc": 0.4332544778641433,
+            "mean_abs_phone_probability_change": 0.38884979486465454
+          }
+        ],
+        "yaw_aug": [
+          {
+            "yaw_deg": 90,
+            "n_windows": 2959,
+            "watch_flip_rate": 0.06894221020615073,
+            "phone_flip_rate": 0.08651571476850287,
+            "joint_flip_rate": 0.14633322068266305,
+            "joint_acc": 0.5170665765461304,
+            "mean_abs_phone_probability_change": 0.09813374280929565
+          },
+          {
+            "yaw_deg": 180,
+            "n_windows": 2959,
+            "watch_flip_rate": 0.08009462656302806,
+            "phone_flip_rate": 0.10848259547144305,
+            "joint_flip_rate": 0.17877661372085163,
+            "joint_acc": 0.5366677931733694,
+            "mean_abs_phone_probability_change": 0.1098933145403862
+          },
+          {
+            "yaw_deg": 270,
+            "n_windows": 2959,
+            "watch_flip_rate": 0.06319702602230483,
+            "phone_flip_rate": 0.09023318688746199,
+            "joint_flip_rate": 0.14329165258533288,
+            "joint_acc": 0.5359918891517405,
+            "mean_abs_phone_probability_change": 0.08773113787174225
+          }
+        ]
+      }
+    }
+  },
+  "controlled_retest": {
+    "n_clips": 24,
+    "n_windows": 816,
+    "by_subject": {
+      "p01": {
+        "baseline": {
+          "joint_acc": 0.6102941176470588,
+          "mean_phone_acc_yaw_range": 0.5196078431372548
+        },
+        "yaw_aug": {
+          "joint_acc": 0.7426470588235293,
+          "mean_phone_acc_yaw_range": 0.4705882352941177
+        }
+      },
+      "p02": {
+        "baseline": {
+          "joint_acc": 0.2769607843137255,
+          "mean_phone_acc_yaw_range": 0.6372549019607844
+        },
+        "yaw_aug": {
+          "joint_acc": 0.5024509803921569,
+          "mean_phone_acc_yaw_range": 0.3627450980392157
+        }
+      }
+    }
+  }
+}

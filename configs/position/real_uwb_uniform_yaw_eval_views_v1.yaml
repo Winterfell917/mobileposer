@@ -1,0 +1,20 @@
+protocol_id: real_uwb_uniform_yaw_eval_views_v1
+view_seeds: [42, 43, 44, 45, 46]
+source_model_config: configs/position/real_uwb_p01_g12_g3_yaw_s42_v1.yaml
+baseline_model_config: configs/position/real_uwb.yaml
+analysis_dir: analyses/position-uniform-yaw-eval-views-2026-11-23-v1
+datasets:
+  p01_g3:
+    dataset_id: real_uwb_p01_g3_uniform_yaw_eval_v1
+    source_dataset: real_uwb_p01_v1
+    raw_root: data/raw/real_uwb/p01
+    cache_dir: data/processed/position/real_uwb_p01_g3_uniform_yaw_eval_v1
+    evaluation_dir: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/evaluations/real_uwb_p01_g3_uniform_yaw_eval_v1
+    expected_windows: 2535
+  p02_external:
+    dataset_id: real_uwb_p02_uniform_yaw_eval_v1
+    source_dataset: real_uwb_p02_eval_v1
+    raw_root: data/raw/real_uwb/p02/test_p02
+    cache_dir: data/processed/position/real_uwb_p02_uniform_yaw_eval_v1
+    evaluation_dir: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/evaluations/real_uwb_p02_uniform_yaw_eval_v1
+    expected_windows: 2959

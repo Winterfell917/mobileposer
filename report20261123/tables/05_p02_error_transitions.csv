@@ -1,0 +1,5 @@
+﻿original_state,correct,phone_only,watch_only,both_wrong
+correct,886,413,59,69
+phone_only,431,488,18,89
+watch_only,125,15,143,32
+both_wrong,58,106,20,7

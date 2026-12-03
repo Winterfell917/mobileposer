@@ -1,0 +1,2008 @@
+{
+  "protocol_id": "real_uwb_uniform_yaw_eval_views_v1",
+  "interpretation": "frozen-checkpoint mathematical yaw stress test; no retraining or model selection; views are not independent recordings",
+  "models": {
+    "baseline": {
+      "path": "/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_uwb/best_joint_acc.pt",
+      "epoch": 55,
+      "sha256": "85983dc4b4f372e1b6e19b49c8e22d38f75cda28b6bb8ed05700f3dbc14289e9",
+      "train_norm_stats": "/home/caolindong/projects/mobileposer/experiments/week3_pos_rsb/pos_cls+uwb/outputs/data/real_uwb/norm_stats.pt"
+    },
+    "yaw_model": {
+      "path": "/home/caolindong/projects/mobileposer/runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/checkpoints/best_joint_acc.pt",
+      "epoch": 29,
+      "sha256": "8d42878de005de18efead6f9d4bf80a5c121711d375b8da049cd316e33539f64",
+      "train_norm_stats": "/home/caolindong/projects/mobileposer/data/processed/position/real_uwb_p01_g12_g3_uniform_yaw_v1/norm_stats.pt"
+    }
+  },
+  "datasets": {
+    "p01_g3": {
+      "dataset_id": "real_uwb_p01_g3_uniform_yaw_eval_v1",
+      "source_dataset": "real_uwb_p01_v1",
+      "cache_dir": "data/processed/position/real_uwb_p01_g3_uniform_yaw_eval_v1",
+      "window_identity_sha256": "23b69de5339815b3a99c9e226e5f015f08313c38566939ab29175e07c006d761",
+      "n_windows": 2535,
+      "n_clips": 78,
+      "unrotated": {
+        "baseline": {
+          "n": 2535,
+          "watch_acc": 0.955818540433925,
+          "phone_acc": 0.9009861932938856,
+          "joint_acc": 0.8804733727810651,
+          "cm_watch": [
+            [
+              1241,
+              51
+            ],
+            [
+              61,
+              1182
+            ]
+          ],
+          "cm_phone": [
+            [
+              1029,
+              173
+            ],
+            [
+              78,
+              1255
+            ]
+          ],
+          "cm_joint4": [
+            [
+              536,
+              25,
+              10,
+              41
+            ],
+            [
+              39,
+              641,
+              0,
+              0
+            ],
+            [
+              7,
+              10,
+              476,
+              97
+            ],
+            [
+              9,
+              35,
+              30,
+              579
+            ]
+          ],
+          "seq_joint_acc": 0.9102564102564102,
+          "n_seq": 78
+        },
+        "yaw_model": {
+          "n": 2535,
+          "watch_acc": 0.9873767258382643,
+          "phone_acc": 0.9763313609467456,
+          "joint_acc": 0.9637080867850099,
+          "cm_watch": [
+            [
+              1292,
+              0
+            ],
+            [
+              32,
+              1211
+            ]
+          ],
+          "cm_phone": [
+            [
+              1170,
+              32
+            ],
+            [
+              28,
+              1305
+            ]
+          ],
+          "cm_joint4": [
+            [
+              611,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              680,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              549,
+              31
+            ],
+            [
+              0,
+              22,
+              28,
+              603
+            ]
+          ],
+          "seq_joint_acc": 0.9487179487179487,
+          "n_seq": 78
+        }
+      },
+      "views": [
+        {
+          "view_seed": 42,
+          "metrics": {
+            "baseline": {
+              "n": 2535,
+              "watch_acc": 0.8844181459566075,
+              "phone_acc": 0.7013806706114398,
+              "joint_acc": 0.6260355029585799,
+              "cm_watch": [
+                [
+                  1166,
+                  126
+                ],
+                [
+                  167,
+                  1076
+                ]
+              ],
+              "cm_phone": [
+                [
+                  745,
+                  457
+                ],
+                [
+                  300,
+                  1033
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  379,
+                  141,
+                  60,
+                  32
+                ],
+                [
+                  160,
+                  486,
+                  1,
+                  33
+                ],
+                [
+                  27,
+                  34,
+                  279,
+                  250
+                ],
+                [
+                  35,
+                  71,
+                  104,
+                  443
+                ]
+              ],
+              "seq_joint_acc": 0.7307692307692307,
+              "n_seq": 78
+            },
+            "yaw_model": {
+              "n": 2535,
+              "watch_acc": 0.9873767258382643,
+              "phone_acc": 0.9593688362919132,
+              "joint_acc": 0.9467455621301775,
+              "cm_watch": [
+                [
+                  1292,
+                  0
+                ],
+                [
+                  32,
+                  1211
+                ]
+              ],
+              "cm_phone": [
+                [
+                  1153,
+                  49
+                ],
+                [
+                  54,
+                  1279
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  608,
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  680,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  536,
+                  45
+                ],
+                [
+                  0,
+                  23,
+                  54,
+                  576
+                ]
+              ],
+              "seq_joint_acc": 0.9487179487179487,
+              "n_seq": 78
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                1559,
+                27,
+                1,
+                0
+              ],
+              [
+                576,
+                61,
+                18,
+                0
+              ],
+              [
+                178,
+                4,
+                9,
+                0
+              ],
+              [
+                87,
+                11,
+                4,
+                0
+              ]
+            ],
+            "fixed_joint_errors": 841,
+            "new_joint_errors": 28,
+            "net_joint_errors_removed": 813
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.12978303747534517,
+              "phone_prediction_flip_rate": 0.29191321499013806,
+              "joint_prediction_flip_rate": 0.37041420118343193,
+              "joint_accuracy_delta_pp": -25.44378698224852
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.002366863905325444,
+              "phone_prediction_flip_rate": 0.01775147928994083,
+              "joint_prediction_flip_rate": 0.020118343195266272,
+              "joint_accuracy_delta_pp": -1.696252465483239
+            }
+          }
+        },
+        {
+          "view_seed": 43,
+          "metrics": {
+            "baseline": {
+              "n": 2535,
+              "watch_acc": 0.8769230769230769,
+              "phone_acc": 0.7001972386587771,
+              "joint_acc": 0.6272189349112426,
+              "cm_watch": [
+                [
+                  1156,
+                  136
+                ],
+                [
+                  176,
+                  1067
+                ]
+              ],
+              "cm_phone": [
+                [
+                  731,
+                  471
+                ],
+                [
+                  289,
+                  1044
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  369,
+                  144,
+                  59,
+                  40
+                ],
+                [
+                  136,
+                  507,
+                  3,
+                  34
+                ],
+                [
+                  28,
+                  33,
+                  275,
+                  254
+                ],
+                [
+                  51,
+                  64,
+                  99,
+                  439
+                ]
+              ],
+              "seq_joint_acc": 0.7692307692307693,
+              "n_seq": 78
+            },
+            "yaw_model": {
+              "n": 2535,
+              "watch_acc": 0.9857988165680474,
+              "phone_acc": 0.960552268244576,
+              "joint_acc": 0.9471400394477317,
+              "cm_watch": [
+                [
+                  1292,
+                  0
+                ],
+                [
+                  36,
+                  1207
+                ]
+              ],
+              "cm_phone": [
+                [
+                  1156,
+                  46
+                ],
+                [
+                  54,
+                  1279
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  610,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  679,
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  534,
+                  44
+                ],
+                [
+                  2,
+                  22,
+                  51,
+                  578
+                ]
+              ],
+              "seq_joint_acc": 0.9487179487179487,
+              "n_seq": 78
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                1557,
+                28,
+                5,
+                0
+              ],
+              [
+                550,
+                64,
+                18,
+                1
+              ],
+              [
+                175,
+                0,
+                10,
+                0
+              ],
+              [
+                119,
+                6,
+                1,
+                1
+              ]
+            ],
+            "fixed_joint_errors": 844,
+            "new_joint_errors": 33,
+            "net_joint_errors_removed": 811
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.1428007889546351,
+              "phone_prediction_flip_rate": 0.30729783037475344,
+              "joint_prediction_flip_rate": 0.3865877712031558,
+              "joint_accuracy_delta_pp": -25.325443786982248
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.0039447731755424065,
+              "phone_prediction_flip_rate": 0.016568047337278107,
+              "joint_prediction_flip_rate": 0.020512820512820513,
+              "joint_accuracy_delta_pp": -1.6568047337278125
+            }
+          }
+        },
+        {
+          "view_seed": 44,
+          "metrics": {
+            "baseline": {
+              "n": 2535,
+              "watch_acc": 0.8761341222879684,
+              "phone_acc": 0.7061143984220908,
+              "joint_acc": 0.6362919132149901,
+              "cm_watch": [
+                [
+                  1168,
+                  124
+                ],
+                [
+                  190,
+                  1053
+                ]
+              ],
+              "cm_phone": [
+                [
+                  751,
+                  451
+                ],
+                [
+                  294,
+                  1039
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  385,
+                  130,
+                  62,
+                  35
+                ],
+                [
+                  155,
+                  498,
+                  7,
+                  20
+                ],
+                [
+                  23,
+                  45,
+                  281,
+                  241
+                ],
+                [
+                  50,
+                  72,
+                  82,
+                  449
+                ]
+              ],
+              "seq_joint_acc": 0.7051282051282052,
+              "n_seq": 78
+            },
+            "yaw_model": {
+              "n": 2535,
+              "watch_acc": 0.9865877712031558,
+              "phone_acc": 0.9613412228796844,
+              "joint_acc": 0.9491124260355029,
+              "cm_watch": [
+                [
+                  1292,
+                  0
+                ],
+                [
+                  34,
+                  1209
+                ]
+              ],
+              "cm_phone": [
+                [
+                  1159,
+                  43
+                ],
+                [
+                  55,
+                  1278
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  609,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  680,
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  538,
+                  40
+                ],
+                [
+                  3,
+                  19,
+                  52,
+                  579
+                ]
+              ],
+              "seq_joint_acc": 0.9487179487179487,
+              "n_seq": 78
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                1581,
+                26,
+                6,
+                0
+              ],
+              [
+                531,
+                63,
+                11,
+                3
+              ],
+              [
+                164,
+                3,
+                10,
+                0
+              ],
+              [
+                130,
+                3,
+                4,
+                0
+              ]
+            ],
+            "fixed_joint_errors": 825,
+            "new_joint_errors": 32,
+            "net_joint_errors_removed": 793
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.14437869822485208,
+              "phone_prediction_flip_rate": 0.28954635108481264,
+              "joint_prediction_flip_rate": 0.3652859960552268,
+              "joint_accuracy_delta_pp": -24.418145956607496
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.0039447731755424065,
+              "phone_prediction_flip_rate": 0.016568047337278107,
+              "joint_prediction_flip_rate": 0.020512820512820513,
+              "joint_accuracy_delta_pp": -1.4595660749506911
+            }
+          }
+        },
+        {
+          "view_seed": 45,
+          "metrics": {
+            "baseline": {
+              "n": 2535,
+              "watch_acc": 0.8769230769230769,
+              "phone_acc": 0.6927021696252466,
+              "joint_acc": 0.6189349112426036,
+              "cm_watch": [
+                [
+                  1157,
+                  135
+                ],
+                [
+                  177,
+                  1066
+                ]
+              ],
+              "cm_phone": [
+                [
+                  727,
+                  475
+                ],
+                [
+                  304,
+                  1029
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  370,
+                  144,
+                  60,
+                  38
+                ],
+                [
+                  160,
+                  483,
+                  7,
+                  30
+                ],
+                [
+                  28,
+                  36,
+                  269,
+                  257
+                ],
+                [
+                  44,
+                  69,
+                  93,
+                  447
+                ]
+              ],
+              "seq_joint_acc": 0.7564102564102564,
+              "n_seq": 78
+            },
+            "yaw_model": {
+              "n": 2535,
+              "watch_acc": 0.9865877712031558,
+              "phone_acc": 0.960552268244576,
+              "joint_acc": 0.9479289940828403,
+              "cm_watch": [
+                [
+                  1292,
+                  0
+                ],
+                [
+                  34,
+                  1209
+                ]
+              ],
+              "cm_phone": [
+                [
+                  1159,
+                  43
+                ],
+                [
+                  57,
+                  1276
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  611,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  679,
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  536,
+                  42
+                ],
+                [
+                  2,
+                  20,
+                  54,
+                  577
+                ]
+              ],
+              "seq_joint_acc": 0.9487179487179487,
+              "n_seq": 78
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                1532,
+                33,
+                4,
+                0
+              ],
+              [
+                585,
+                53,
+                15,
+                1
+              ],
+              [
+                174,
+                4,
+                9,
+                0
+              ],
+              [
+                112,
+                8,
+                4,
+                1
+              ]
+            ],
+            "fixed_joint_errors": 871,
+            "new_joint_errors": 37,
+            "net_joint_errors_removed": 834
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.12938856015779093,
+              "phone_prediction_flip_rate": 0.3005917159763314,
+              "joint_prediction_flip_rate": 0.3826429980276134,
+              "joint_accuracy_delta_pp": -26.15384615384615
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.003155818540433925,
+              "phone_prediction_flip_rate": 0.015779092702169626,
+              "joint_prediction_flip_rate": 0.01893491124260355,
+              "joint_accuracy_delta_pp": -1.5779092702169595
+            }
+          }
+        },
+        {
+          "view_seed": 46,
+          "metrics": {
+            "baseline": {
+              "n": 2535,
+              "watch_acc": 0.8599605522682445,
+              "phone_acc": 0.6954635108481262,
+              "joint_acc": 0.6106508875739645,
+              "cm_watch": [
+                [
+                  1128,
+                  164
+                ],
+                [
+                  191,
+                  1052
+                ]
+              ],
+              "cm_phone": [
+                [
+                  725,
+                  477
+                ],
+                [
+                  295,
+                  1038
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  355,
+                  144,
+                  70,
+                  43
+                ],
+                [
+                  140,
+                  489,
+                  8,
+                  43
+                ],
+                [
+                  31,
+                  47,
+                  269,
+                  243
+                ],
+                [
+                  42,
+                  71,
+                  105,
+                  435
+                ]
+              ],
+              "seq_joint_acc": 0.7051282051282052,
+              "n_seq": 78
+            },
+            "yaw_model": {
+              "n": 2535,
+              "watch_acc": 0.9873767258382643,
+              "phone_acc": 0.960552268244576,
+              "joint_acc": 0.9479289940828403,
+              "cm_watch": [
+                [
+                  1292,
+                  0
+                ],
+                [
+                  32,
+                  1211
+                ]
+              ],
+              "cm_phone": [
+                [
+                  1155,
+                  47
+                ],
+                [
+                  53,
+                  1280
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  610,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  679,
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  0,
+                  537,
+                  45
+                ],
+                [
+                  0,
+                  24,
+                  52,
+                  577
+                ]
+              ],
+              "seq_joint_acc": 0.9487179487179487,
+              "n_seq": 78
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                1519,
+                23,
+                6,
+                0
+              ],
+              [
+                554,
+                66,
+                12,
+                0
+              ],
+              [
+                202,
+                1,
+                12,
+                0
+              ],
+              [
+                128,
+                10,
+                2,
+                0
+              ]
+            ],
+            "fixed_joint_errors": 884,
+            "new_joint_errors": 29,
+            "net_joint_errors_removed": 855
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.15660749506903354,
+              "phone_prediction_flip_rate": 0.29940828402366865,
+              "joint_prediction_flip_rate": 0.3905325443786982,
+              "joint_accuracy_delta_pp": -26.982248520710062
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.002366863905325444,
+              "phone_prediction_flip_rate": 0.016568047337278107,
+              "joint_prediction_flip_rate": 0.01854043392504931,
+              "joint_accuracy_delta_pp": -1.5779092702169595
+            }
+          }
+        }
+      ],
+      "across_views": {
+        "baseline": {
+          "watch_acc": {
+            "mean": 0.874871794871795,
+            "min": 0.8599605522682445,
+            "max": 0.8844181459566075,
+            "std_population": 0.008043468923665774
+          },
+          "phone_acc": {
+            "mean": 0.6991715976331361,
+            "min": 0.6927021696252466,
+            "max": 0.7061143984220908,
+            "std_population": 0.004684822986762474
+          },
+          "joint_acc": {
+            "mean": 0.6238264299802762,
+            "min": 0.6106508875739645,
+            "max": 0.6362919132149901,
+            "std_population": 0.008594175221236277
+          },
+          "seq_joint_acc": {
+            "mean": 0.7333333333333334,
+            "min": 0.7051282051282052,
+            "max": 0.7692307692307693,
+            "std_population": 0.026148818018424527
+          }
+        },
+        "yaw_model": {
+          "watch_acc": {
+            "mean": 0.9867455621301774,
+            "min": 0.9857988165680474,
+            "max": 0.9873767258382643,
+            "std_population": 0.0005903995876566383
+          },
+          "phone_acc": {
+            "mean": 0.960473372781065,
+            "min": 0.9593688362919132,
+            "max": 0.9613412228796844,
+            "std_population": 0.0006311637080867932
+          },
+          "joint_acc": {
+            "mean": 0.9477712031558185,
+            "min": 0.9467455621301775,
+            "max": 0.9491124260355029,
+            "std_population": 0.0008122785121094413
+          },
+          "seq_joint_acc": {
+            "mean": 0.9487179487179487,
+            "min": 0.9487179487179487,
+            "max": 0.9487179487179487,
+            "std_population": 0.0
+          }
+        }
+      }
+    },
+    "p02_external": {
+      "dataset_id": "real_uwb_p02_uniform_yaw_eval_v1",
+      "source_dataset": "real_uwb_p02_eval_v1",
+      "cache_dir": "data/processed/position/real_uwb_p02_uniform_yaw_eval_v1",
+      "window_identity_sha256": "3d3961d2834e3d218589681940f5e92f1cc5d50104f9b4382bc73c6f7ebd5961",
+      "n_windows": 2959,
+      "n_clips": 88,
+      "unrotated": {
+        "baseline": {
+          "n": 2959,
+          "watch_acc": 0.828996282527881,
+          "phone_acc": 0.5887124028387969,
+          "joint_acc": 0.4822575194322406,
+          "cm_watch": [
+            [
+              1119,
+              310
+            ],
+            [
+              196,
+              1334
+            ]
+          ],
+          "cm_phone": [
+            [
+              663,
+              897
+            ],
+            [
+              320,
+              1079
+            ]
+          ],
+          "cm_joint4": [
+            [
+              288,
+              355,
+              102,
+              67
+            ],
+            [
+              167,
+              309,
+              38,
+              103
+            ],
+            [
+              34,
+              75,
+              239,
+              400
+            ],
+            [
+              11,
+              76,
+              104,
+              591
+            ]
+          ],
+          "seq_joint_acc": 0.48863636363636365,
+          "n_seq": 88
+        },
+        "yaw_model": {
+          "n": 2959,
+          "watch_acc": 0.8523149712740791,
+          "phone_acc": 0.5880364988171679,
+          "joint_acc": 0.5069280162216965,
+          "cm_watch": [
+            [
+              1168,
+              261
+            ],
+            [
+              176,
+              1354
+            ]
+          ],
+          "cm_phone": [
+            [
+              842,
+              718
+            ],
+            [
+              501,
+              898
+            ]
+          ],
+          "cm_joint4": [
+            [
+              403,
+              310,
+              84,
+              15
+            ],
+            [
+              216,
+              239,
+              54,
+              108
+            ],
+            [
+              16,
+              86,
+              339,
+              307
+            ],
+            [
+              42,
+              32,
+              189,
+              519
+            ]
+          ],
+          "seq_joint_acc": 0.5113636363636364,
+          "n_seq": 88
+        }
+      },
+      "views": [
+        {
+          "view_seed": 42,
+          "metrics": {
+            "baseline": {
+              "n": 2959,
+              "watch_acc": 0.7948631294356201,
+              "phone_acc": 0.5795876985468064,
+              "joint_acc": 0.4616424467725583,
+              "cm_watch": [
+                [
+                  1127,
+                  302
+                ],
+                [
+                  305,
+                  1225
+                ]
+              ],
+              "cm_phone": [
+                [
+                  652,
+                  908
+                ],
+                [
+                  336,
+                  1063
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  290,
+                  414,
+                  70,
+                  38
+                ],
+                [
+                  100,
+                  323,
+                  62,
+                  132
+                ],
+                [
+                  61,
+                  141,
+                  231,
+                  315
+                ],
+                [
+                  17,
+                  86,
+                  157,
+                  522
+                ]
+              ],
+              "seq_joint_acc": 0.4659090909090909,
+              "n_seq": 88
+            },
+            "yaw_model": {
+              "n": 2959,
+              "watch_acc": 0.8472456911118621,
+              "phone_acc": 0.6194660358229132,
+              "joint_acc": 0.5282189929030078,
+              "cm_watch": [
+                [
+                  1145,
+                  284
+                ],
+                [
+                  168,
+                  1362
+                ]
+              ],
+              "cm_phone": [
+                [
+                  891,
+                  669
+                ],
+                [
+                  457,
+                  942
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  427,
+                  279,
+                  91,
+                  15
+                ],
+                [
+                  161,
+                  278,
+                  62,
+                  116
+                ],
+                [
+                  36,
+                  82,
+                  337,
+                  293
+                ],
+                [
+                  23,
+                  27,
+                  211,
+                  521
+                ]
+              ],
+              "seq_joint_acc": 0.5568181818181818,
+              "n_seq": 88
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                967,
+                289,
+                76,
+                34
+              ],
+              [
+                370,
+                512,
+                32,
+                72
+              ],
+              [
+                163,
+                27,
+                132,
+                27
+              ],
+              [
+                63,
+                116,
+                30,
+                49
+              ]
+            ],
+            "fixed_joint_errors": 596,
+            "new_joint_errors": 399,
+            "net_joint_errors_removed": 197
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.18080432578573843,
+              "phone_prediction_flip_rate": 0.3132815140250084,
+              "joint_prediction_flip_rate": 0.42615748563703953,
+              "joint_accuracy_delta_pp": -2.061507265968232
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.05846569787090233,
+              "phone_prediction_flip_rate": 0.07806691449814127,
+              "joint_prediction_flip_rate": 0.12740790807705304,
+              "joint_accuracy_delta_pp": 2.12909766813113
+            }
+          }
+        },
+        {
+          "view_seed": 43,
+          "metrics": {
+            "baseline": {
+              "n": 2959,
+              "watch_acc": 0.7813450490030416,
+              "phone_acc": 0.5765461304494762,
+              "joint_acc": 0.45522135856708346,
+              "cm_watch": [
+                [
+                  1115,
+                  314
+                ],
+                [
+                  333,
+                  1197
+                ]
+              ],
+              "cm_phone": [
+                [
+                  638,
+                  922
+                ],
+                [
+                  331,
+                  1068
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  286,
+                  421,
+                  65,
+                  40
+                ],
+                [
+                  89,
+                  319,
+                  64,
+                  145
+                ],
+                [
+                  68,
+                  165,
+                  219,
+                  296
+                ],
+                [
+                  19,
+                  81,
+                  159,
+                  523
+                ]
+              ],
+              "seq_joint_acc": 0.4659090909090909,
+              "n_seq": 88
+            },
+            "yaw_model": {
+              "n": 2959,
+              "watch_acc": 0.8523149712740791,
+              "phone_acc": 0.6150726596823252,
+              "joint_acc": 0.5285569449138222,
+              "cm_watch": [
+                [
+                  1161,
+                  268
+                ],
+                [
+                  169,
+                  1361
+                ]
+              ],
+              "cm_phone": [
+                [
+                  885,
+                  675
+                ],
+                [
+                  464,
+                  935
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  429,
+                  290,
+                  84,
+                  9
+                ],
+                [
+                  166,
+                  276,
+                  62,
+                  113
+                ],
+                [
+                  31,
+                  86,
+                  341,
+                  290
+                ],
+                [
+                  24,
+                  28,
+                  212,
+                  518
+                ]
+              ],
+              "seq_joint_acc": 0.5454545454545454,
+              "n_seq": 88
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                971,
+                274,
+                58,
+                44
+              ],
+              [
+                351,
+                523,
+                23,
+                68
+              ],
+              [
+                159,
+                35,
+                141,
+                24
+              ],
+              [
+                83,
+                126,
+                34,
+                45
+              ]
+            ],
+            "fixed_joint_errors": 593,
+            "new_joint_errors": 376,
+            "net_joint_errors_removed": 217
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.1895910780669145,
+              "phone_prediction_flip_rate": 0.3183507941872254,
+              "joint_prediction_flip_rate": 0.43832375802636026,
+              "joint_accuracy_delta_pp": -2.7036160865157144
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.05474822575194323,
+              "phone_prediction_flip_rate": 0.07570125042244001,
+              "joint_prediction_flip_rate": 0.12233862791483609,
+              "joint_accuracy_delta_pp": 2.1628928692125737
+            }
+          }
+        },
+        {
+          "view_seed": 44,
+          "metrics": {
+            "baseline": {
+              "n": 2959,
+              "watch_acc": 0.7715444406894221,
+              "phone_acc": 0.5704629942548158,
+              "joint_acc": 0.43730990199391684,
+              "cm_watch": [
+                [
+                  1097,
+                  332
+                ],
+                [
+                  344,
+                  1186
+                ]
+              ],
+              "cm_phone": [
+                [
+                  645,
+                  915
+                ],
+                [
+                  356,
+                  1043
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  275,
+                  420,
+                  78,
+                  39
+                ],
+                [
+                  106,
+                  296,
+                  66,
+                  149
+                ],
+                [
+                  72,
+                  154,
+                  220,
+                  302
+                ],
+                [
+                  23,
+                  95,
+                  161,
+                  503
+                ]
+              ],
+              "seq_joint_acc": 0.45454545454545453,
+              "n_seq": 88
+            },
+            "yaw_model": {
+              "n": 2959,
+              "watch_acc": 0.8475836431226765,
+              "phone_acc": 0.611355187563366,
+              "joint_acc": 0.526191280838121,
+              "cm_watch": [
+                [
+                  1155,
+                  274
+                ],
+                [
+                  177,
+                  1353
+                ]
+              ],
+              "cm_phone": [
+                [
+                  872,
+                  688
+                ],
+                [
+                  462,
+                  937
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  425,
+                  284,
+                  85,
+                  18
+                ],
+                [
+                  159,
+                  287,
+                  63,
+                  108
+                ],
+                [
+                  34,
+                  88,
+                  328,
+                  298
+                ],
+                [
+                  30,
+                  25,
+                  210,
+                  517
+                ]
+              ],
+              "seq_joint_acc": 0.5454545454545454,
+              "n_seq": 88
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                918,
+                265,
+                62,
+                49
+              ],
+              [
+                373,
+                506,
+                33,
+                77
+              ],
+              [
+                195,
+                32,
+                133,
+                34
+              ],
+              [
+                71,
+                148,
+                24,
+                39
+              ]
+            ],
+            "fixed_joint_errors": 639,
+            "new_joint_errors": 376,
+            "net_joint_errors_removed": 263
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.19330855018587362,
+              "phone_prediction_flip_rate": 0.3156471781007097,
+              "joint_prediction_flip_rate": 0.4369719499831024,
+              "joint_accuracy_delta_pp": -4.494761743832376
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.05812774586008787,
+              "phone_prediction_flip_rate": 0.07468739438999662,
+              "joint_prediction_flip_rate": 0.12538019601216627,
+              "joint_accuracy_delta_pp": 1.926326461642447
+            }
+          }
+        },
+        {
+          "view_seed": 45,
+          "metrics": {
+            "baseline": {
+              "n": 2959,
+              "watch_acc": 0.7810070969922271,
+              "phone_acc": 0.563366002027712,
+              "joint_acc": 0.44778641432916527,
+              "cm_watch": [
+                [
+                  1114,
+                  315
+                ],
+                [
+                  333,
+                  1197
+                ]
+              ],
+              "cm_phone": [
+                [
+                  646,
+                  914
+                ],
+                [
+                  378,
+                  1021
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  290,
+                  417,
+                  60,
+                  45
+                ],
+                [
+                  109,
+                  298,
+                  79,
+                  131
+                ],
+                [
+                  57,
+                  163,
+                  239,
+                  289
+                ],
+                [
+                  19,
+                  94,
+                  171,
+                  498
+                ]
+              ],
+              "seq_joint_acc": 0.4659090909090909,
+              "n_seq": 88
+            },
+            "yaw_model": {
+              "n": 2959,
+              "watch_acc": 0.8492734031767489,
+              "phone_acc": 0.6059479553903345,
+              "joint_acc": 0.516728624535316,
+              "cm_watch": [
+                [
+                  1159,
+                  270
+                ],
+                [
+                  176,
+                  1354
+                ]
+              ],
+              "cm_phone": [
+                [
+                  871,
+                  689
+                ],
+                [
+                  477,
+                  922
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  427,
+                  292,
+                  84,
+                  9
+                ],
+                [
+                  165,
+                  275,
+                  65,
+                  112
+                ],
+                [
+                  39,
+                  84,
+                  321,
+                  304
+                ],
+                [
+                  24,
+                  29,
+                  223,
+                  506
+                ]
+              ],
+              "seq_joint_acc": 0.5227272727272727,
+              "n_seq": 88
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                930,
+                287,
+                70,
+                38
+              ],
+              [
+                360,
+                525,
+                33,
+                68
+              ],
+              [
+                153,
+                31,
+                133,
+                25
+              ],
+              [
+                86,
+                141,
+                28,
+                51
+              ]
+            ],
+            "fixed_joint_errors": 599,
+            "new_joint_errors": 395,
+            "net_joint_errors_removed": 204
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.18925312605610004,
+              "phone_prediction_flip_rate": 0.32274417032781344,
+              "joint_prediction_flip_rate": 0.4417032781345049,
+              "joint_accuracy_delta_pp": -3.4471105103075326
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.05914160189253126,
+              "phone_prediction_flip_rate": 0.07603920243325447,
+              "joint_prediction_flip_rate": 0.12740790807705304,
+              "joint_accuracy_delta_pp": 0.9800608313619508
+            }
+          }
+        },
+        {
+          "view_seed": 46,
+          "metrics": {
+            "baseline": {
+              "n": 2959,
+              "watch_acc": 0.7762757688408246,
+              "phone_acc": 0.5674214261574856,
+              "joint_acc": 0.4515038864481244,
+              "cm_watch": [
+                [
+                  1116,
+                  313
+                ],
+                [
+                  349,
+                  1181
+                ]
+              ],
+              "cm_phone": [
+                [
+                  656,
+                  904
+                ],
+                [
+                  376,
+                  1023
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  310,
+                  399,
+                  58,
+                  45
+                ],
+                [
+                  105,
+                  302,
+                  77,
+                  133
+                ],
+                [
+                  65,
+                  173,
+                  223,
+                  287
+                ],
+                [
+                  24,
+                  87,
+                  170,
+                  501
+                ]
+              ],
+              "seq_joint_acc": 0.45454545454545453,
+              "n_seq": 88
+            },
+            "yaw_model": {
+              "n": 2959,
+              "watch_acc": 0.8472456911118621,
+              "phone_acc": 0.6140588036498817,
+              "joint_acc": 0.5275430888813788,
+              "cm_watch": [
+                [
+                  1160,
+                  269
+                ],
+                [
+                  183,
+                  1347
+                ]
+              ],
+              "cm_phone": [
+                [
+                  881,
+                  679
+                ],
+                [
+                  463,
+                  936
+                ]
+              ],
+              "cm_joint4": [
+                [
+                  428,
+                  291,
+                  82,
+                  11
+                ],
+                [
+                  157,
+                  284,
+                  67,
+                  109
+                ],
+                [
+                  35,
+                  92,
+                  336,
+                  285
+                ],
+                [
+                  26,
+                  30,
+                  213,
+                  513
+                ]
+              ],
+              "seq_joint_acc": 0.5454545454545454,
+              "n_seq": 88
+            }
+          },
+          "paired_models": {
+            "states": [
+              "correct",
+              "phone_only",
+              "watch_only",
+              "both_wrong"
+            ],
+            "matrix": [
+              [
+                961,
+                266,
+                63,
+                46
+              ],
+              [
+                359,
+                513,
+                23,
+                66
+              ],
+              [
+                155,
+                31,
+                131,
+                26
+              ],
+              [
+                86,
+                136,
+                39,
+                58
+              ]
+            ],
+            "fixed_joint_errors": 600,
+            "new_joint_errors": 375,
+            "net_joint_errors_removed": 225
+          },
+          "relative_to_unrotated": {
+            "baseline": {
+              "watch_prediction_flip_rate": 0.1838458938830686,
+              "phone_prediction_flip_rate": 0.3247718823927002,
+              "joint_prediction_flip_rate": 0.43764785400473133,
+              "joint_accuracy_delta_pp": -3.075363298411621
+            },
+            "yaw_model": {
+              "watch_prediction_flip_rate": 0.05846569787090233,
+              "phone_prediction_flip_rate": 0.07806691449814127,
+              "joint_prediction_flip_rate": 0.128083812098682,
+              "joint_accuracy_delta_pp": 2.061507265968232
+            }
+          }
+        }
+      ],
+      "across_views": {
+        "baseline": {
+          "watch_acc": {
+            "mean": 0.7810070969922271,
+            "min": 0.7715444406894221,
+            "max": 0.7948631294356201,
+            "std_population": 0.007797835302380299
+          },
+          "phone_acc": {
+            "mean": 0.5714768502872593,
+            "min": 0.563366002027712,
+            "max": 0.5795876985468064,
+            "std_population": 0.005911745753476168
+          },
+          "joint_acc": {
+            "mean": 0.4506928016221696,
+            "min": 0.43730990199391684,
+            "max": 0.4616424467725583,
+            "std_population": 0.00810690452730852
+          },
+          "seq_joint_acc": {
+            "mean": 0.4613636363636363,
+            "min": 0.45454545454545453,
+            "max": 0.4659090909090909,
+            "std_population": 0.0055670221426890355
+          }
+        },
+        "yaw_model": {
+          "watch_acc": {
+            "mean": 0.8487326799594458,
+            "min": 0.8472456911118621,
+            "max": 0.8523149712740791,
+            "std_population": 0.001942562739195671
+          },
+          "phone_acc": {
+            "mean": 0.6131801284217642,
+            "min": 0.6059479553903345,
+            "max": 0.6194660358229132,
+            "std_population": 0.004460966542750949
+          },
+          "joint_acc": {
+            "mean": 0.5254477864143292,
+            "min": 0.516728624535316,
+            "max": 0.5285569449138222,
+            "std_population": 0.004434260078906846
+          },
+          "seq_joint_acc": {
+            "mean": 0.5431818181818181,
+            "min": 0.5227272727272727,
+            "max": 0.5568181818181818,
+            "std_population": 0.011134044285378071
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "report_date": "2026-11-23",
+  "sha256": {
+    "analyses/position-shared-yaw-s42-2026-11-23-v2/summary.json": "864c20889052f1cf729e7e2160bd9f22d94473271186283a6c8e8d4e47f03a11",
+    "analyses/position-uniform-yaw-eval-views-2026-11-23-v1/summary.json": "7be2f3fefa3ec3c77b668ba9ccabb378b008a69d56976cda194af91e2ae19a87",
+    "analyses/position-shared-yaw-s42-2026-11-23-v2/condition_comparison.csv": "0b889dd59e262c52071f5760fc7ab05faee17dcd50095e2be8b262f3feacab09",
+    "report20261123/sources/confirmed_progress.json": "e67be35642bdf45169227920fe62a88d51fffa219af47c8af596fb74d4253ef0"
+  }
+}

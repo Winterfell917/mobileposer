@@ -1,5 +1,83 @@
 schema_version: 1
 task: watch_phone_position_classification
+real_uwb_heading_augmentation:
+  id: position-real_uwb-yaw-p01-g12_g3-s42-v1
+  type: training_window_shared_world_yaw
+  status: trained_and_evaluated_seed42
+  source_dataset: real_uwb_p01_v1
+  split: registry/splits/p01_g12_train_g3_val.json
+  config: configs/position/real_uwb_p01_g12_g3_yaw_s42_v1.yaml
+  data_cache: data/processed/position/real_uwb_p01_g12_g3_uniform_yaw_v1
+  run_dir: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1
+  checkpoint: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/checkpoints/best_joint_acc.pt
+  checkpoint_epoch: 29
+  val_metrics: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/evaluations/p01-g3/metrics_real_val.json
+  p02_metrics: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/evaluations/p02-external/metrics_real_live.json
+  paired_analysis: analyses/position-shared-yaw-s42-2026-11-23-v2/summary.json
+  report: docs/shared_yaw_aug_evaluation_2026-11-23.md
+  val_joint_acc: 0.9637080868
+  p02_joint_acc: 0.5069280162
+  seed: 42
+  note: Only p01 group 1/2 training windows get fresh shared yaw per read; p01 group 3 validation and p02 external test stay unrotated.
+uniform_yaw_heldout_stress_test:
+  id: position-uniform-yaw-eval-views-2026-11-23-v1
+  type: frozen_checkpoint_mathematical_heading_stress_test
+  status: complete
+  config: configs/position/real_uwb_uniform_yaw_eval_views_v1.yaml
+  view_seeds: [42, 43, 44, 45, 46]
+  datasets: [real_uwb_p01_g3_uniform_yaw_eval_v1, real_uwb_p02_uniform_yaw_eval_v1]
+  checkpoint: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/checkpoints/best_joint_acc.pt
+  comparison_checkpoint: experiments/week3_pos_rsb/pos_cls+uwb/outputs/checkpoints/real_uwb/best_joint_acc.pt
+  p01_evaluation: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/evaluations/real_uwb_p01_g3_uniform_yaw_eval_v1/metrics_by_view.json
+  p02_evaluation: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/evaluations/real_uwb_p02_uniform_yaw_eval_v1/metrics_by_view.json
+  comparison: analyses/position-uniform-yaw-eval-views-2026-11-23-v1/summary.json
+  report: docs/shared_yaw_augmented_heldout_eval_2026-11-23.md
+  retrained: false
+  note: Evaluation-only derived yaw views, not model selection; original group-3 and p02 evaluations remain the primary observed-data results.
+comparable_subject_baseline:
+  id: comparable_subject_baseline_20261104_v1
+  type: frozen_prediction_audit_and_matched_subset_analysis
+  status: complete
+  seeds: [42, 43, 44]
+  split: registry/splits/p01_g12_train_g3_val.json
+  output: runs/position/comparable_subject_baseline_20261104_v1
+  report: docs/cross_subject_comparable_baseline_2026-11-04.md
+  retrained: false
+  note: Compares all actions, shared actions, and shared action+combo+phone-facing conditions with explicit window and condition weighting.
+orientation_sensitivity_retest:
+  id: orientation_retest_20261107_v3
+  type: frozen_checkpoint_controlled_heading_evaluation
+  status: complete
+  seeds: [42, 43, 44]
+  checkpoints: paired_multiseed
+  data: data/raw/real_uwb/orientation_retest
+  output: runs/position/orientation_retest_20261107_v3
+  report: docs/orientation_sensitivity_retest_2026-11-07.md
+  retrained: false
+  fixed_condition: LW+LP, screen_in; Boxing/Waving/Walking
+  note: p01 jointly changes calibration/action room heading (relative yaw fixed 0); p02 fixes calibration heading and changes action heading 0/90/180/270. 24 clips with 34 complete windows each.
+cross_subject_mechanism_probes:
+  status: complete
+  type: frozen_model_input_interventions_no_retraining
+  seeds: [42, 43, 44]
+  split: registry/splits/p01_g12_train_g3_val.json
+  checkpoints: paired_multiseed
+  report: docs/cross_subject_mechanism_2026-11-02.md
+  runs:
+    - {id: cross_subject_mechanism_20261102_v2, output: runs/position/cross_subject_mechanism_20261102_v2}
+    - {id: cross_subject_rotation_20261102_v1, output: runs/position/cross_subject_rotation_20261102_v1}
+    - {id: cross_subject_phone_orientation_20261102_v1, output: runs/position/cross_subject_phone_orientation_20261102_v1}
+  note: Label-informed donor matching is diagnostic only; not deployable accuracy. Interrupted mechanism v1 retained locally.
+cross_subject_diagnostics:
+  id: cross_subject_diagnostics_s42_20261101_v2
+  type: frozen_prediction_analysis_and_probability_inference
+  status: complete
+  primary_seed: 42
+  sensitivity_seeds: [43, 44]
+  split: registry/splits/p01_g12_train_g3_val.json
+  output: runs/position/cross_subject_diagnostics_s42_20261101_v2
+  report: docs/cross_subject_diagnostics_2026-11-01.md
+  note: No retraining; p01 training groups only define matched UWB references. Empty first attempt retained locally.
 historical_output_root: experiments/week3_pos_rsb/pos_cls+uwb/outputs
 paired_multiseed:
   split: registry/splits/p01_g12_train_g3_val.json

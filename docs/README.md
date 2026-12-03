@@ -29,12 +29,20 @@
 | 做测试和提交前验收 | [测试与质量保证](testing.md) |
 | 提交 Git 或发布可复现版本 | [Git 工作流](git_workflow.md) |
 | 生成周报/PPT | [汇报材料工作流](reporting.md) |
+| 查看跨人手机错误与UWB分布诊断 | [2026-11-01分析报告](cross_subject_diagnostics_2026-11-01.md) |
+| 查看左袋与重点片段的冻结模型干预 | [2026-11-02机制探索](cross_subject_mechanism_2026-11-02.md) |
+| 复核跨人评估划分与共同条件基线 | [2026-11-04可比基线](cross_subject_comparable_baseline_2026-11-04.md) |
+| 查看受控朝向／标定敏感性复测 | [2026-11-07朝向复测](orientation_sensitivity_retest_2026-11-07.md) |
 | 定位常见报错 | [故障排查](troubleshooting.md) |
 | 查询缩写和符号 | [术语表](glossary.md) |
 | 处理隐私、共享和数据保留 | [数据治理](data_governance.md) |
 | 备份或灾难恢复 | [备份与恢复](backup_recovery.md) |
 | 复现已有结果 | [复现说明](reproduction.md) |
 | 记录重要技术决策 | [ADR 说明](adr/README.md) |
+| 理解真实 UWB 训练窗口的共同 yaw 增强 | [ADR 0001](adr/0001-real-uwb-shared-yaw-augmentation.md) |
+| 查看共同 yaw 增强训练的正式评测 | [2026-11-23 评测](shared_yaw_aug_evaluation_2026-11-23.md) |
+| 查看验证集与 p02 的额外冻结 yaw 评测 | [2026-11-23 派生视图评测](shared_yaw_augmented_heldout_eval_2026-11-23.md) |
+| 理解额外评测集的身份与限制 | [ADR 0002](adr/0002-frozen-yaw-heldout-evaluation.md) |
 
 ## 机器可读登记表
 

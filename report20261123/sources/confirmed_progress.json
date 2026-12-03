@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-23",
+  "source": "User confirmation in this conversation; new raw files are not yet on this server",
+  "subjects": [
+    {"id": "p01", "clips_by_mount": {"lw_lp": 30, "lw_rp": 30, "rw_lp": 30, "rw_rp": 30}, "total_clips": 120},
+    {"id": "p02", "clips_by_mount": {"lw_lp": 30, "lw_rp": 30, "rw_lp": 30, "rw_rp": 0}, "total_clips": 90}
+  ],
+  "approximate_seconds_per_clip": 20,
+  "repetitions_per_action_and_mount": 3,
+  "phone_screen": "in",
+  "body_heading": "unified absolute front direction",
+  "uploaded_to_this_server": false,
+  "preprocessing": "script written; processing underway; not completed",
+  "new_data_training": "not yet performed",
+  "workflow_confirmed": ["independent local recording", "per-device RMI", "per-mount per-device RSB", "common timeline", "IMU/UWB export", "body mesh video visually normal", "magnetic north reference enabled and initialization repeat tested"],
+  "software_contribution": "Libo modified the Apple interfaces invoked by Sensor Read",
+  "actions": ["walking_straight", "waving_left", "waving_right", "both_arm_raises", "arms_crossing", "boxing_alternate", "left_leg_raises", "right_leg_raises", "squats", "jumping_jacks"],
+  "action_names_note": "Readable report identifiers, not asserted to be final raw filename aliases",
+  "incomplete_p02_leg_note": "User confirmed incomplete note only; does not imply uncertain labels",
+  "limitations": ["p02 rw_rp not recorded", "screen-out not collected in this batch", "new dataset and calibration validation outputs not independently inspected on this server", "qualitative video is not pose ground truth"]
+}

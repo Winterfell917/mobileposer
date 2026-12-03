@@ -21,6 +21,7 @@ Windows with any missing watch/phone motion or missing UWB are dropped.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -37,6 +38,27 @@ from mobileposer_research.position.data import (
 
 SLOT_TO_WATCH = {0: 0, 1: 1}  # model_slot → y_watch
 SLOT_TO_PHONE = {2: 0, 3: 1}  # model_slot → y_phone
+HEADING_AUG_MODES = ("none", "uniform_yaw")
+
+
+def check_heading_aug(mode: str) -> str:
+    """Validate the recorded-data heading augmentation protocol."""
+    if mode not in HEADING_AUG_MODES:
+        raise ValueError(f"heading_aug={mode!r}; expected one of {HEADING_AUG_MODES}")
+    return mode
+
+
+def rotate_model_heading(
+    acc: torch.Tensor, ori: torch.Tensor, yaw_rad: float
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Apply world-Y yaw Q to model-frame a_M [T,3] and R_MS [T,3,3].
+
+    Column-vector convention: a'_M=Q a_M and R'_MS=Q R_MS. The same Q must
+    be used for both devices and every frame of one window.
+    """
+    c, s = math.cos(yaw_rad), math.sin(yaw_rad)
+    q = acc.new_tensor(((c, 0.0, s), (0.0, 1.0, 0.0), (-s, 0.0, c)))
+    return acc @ q.T, q @ ori
 
 
 def _device_index(devices: List[str], name: str) -> int:
@@ -253,6 +275,7 @@ class LiveRmsPosDataset(Dataset):
         std: Optional[torch.Tensor] = None,
         use_uwb: bool = True,
         feat_mode: str = "full",
+        heading_aug: str = "none",
     ):
         self.clips = clips
         self.index = index.long()
@@ -260,6 +283,7 @@ class LiveRmsPosDataset(Dataset):
         self.acc_scale = float(acc_scale)
         self.use_uwb = bool(use_uwb)
         self.feat_mode = feat_mode or "full"
+        self.heading_aug = check_heading_aug(heading_aug)
         if (mean is None) != (std is None):
             raise ValueError("mean and std must either both be set or both be None")
         self.mean = mean.float().view(1, -1) if mean is not None else None
@@ -271,6 +295,10 @@ class LiveRmsPosDataset(Dataset):
     def __getitem__(self, i: int):
         seq_i, start = self.index[i].tolist()
         clip = self.clips[seq_i]
+        yaw_rad = (
+            float((torch.rand(()) * 2.0 - 1.0) * math.pi)
+            if self.heading_aug == "uniform_yaw" else None
+        )
         x = live_window_features(
             clip,
             int(start),
@@ -278,6 +306,7 @@ class LiveRmsPosDataset(Dataset):
             self.acc_scale,
             use_uwb=self.use_uwb,
             feat_mode=self.feat_mode,
+            yaw_rad=yaw_rad,
         )
         if self.mean is not None:
             x = (x - self.mean) / self.std
@@ -296,15 +325,21 @@ def live_window_features(
     *,
     use_uwb: bool = True,
     feat_mode: str = "full",
+    yaw_rad: Optional[float] = None,
 ) -> torch.Tensor:
-    """Build one true-mount window without synthetic R_BS injection."""
+    """Build one true-mount window; optionally rotate both IMUs by shared yaw."""
     sl = slice(int(start), int(start) + int(window_len))
     uwb = clip["uwb"][sl] if use_uwb else None
+    acc_w, ori_w = clip["acc_w"][sl], clip["ori_w"][sl]
+    acc_p, ori_p = clip["acc_p"][sl], clip["ori_p"][sl]
+    if yaw_rad is not None:
+        acc_w, ori_w = rotate_model_heading(acc_w, ori_w, yaw_rad)
+        acc_p, ori_p = rotate_model_heading(acc_p, ori_p, yaw_rad)
     x = make_rms_features(
-        clip["acc_w"][sl],
-        clip["ori_w"][sl],
-        clip["acc_p"][sl],
-        clip["ori_p"][sl],
+        acc_w,
+        ori_w,
+        acc_p,
+        ori_p,
         acc_scale,
         uwb=uwb,
     )
@@ -319,24 +354,31 @@ def compute_live_norm_stats(
     acc_scale: float,
     use_uwb: bool = True,
     feat_mode: str = "full",
+    heading_aug: str = "none",
 ) -> Dict[str, torch.Tensor]:
-    """Streaming train-window statistics, matching ``LiveRmsPosDataset`` exactly."""
+    """Train-only moments; four cardinal yaws exactly integrate uniform-yaw moments."""
+    heading_aug = check_heading_aug(heading_aug)
+    angles = (None,) if heading_aug == "none" else (
+        0.0, math.pi / 2, math.pi, 3 * math.pi / 2
+    )
     dim = feat_dim_for_mode(feat_mode, use_uwb=use_uwb)
     sum_x = torch.zeros(dim, dtype=torch.float64)
     sum_x2 = torch.zeros(dim, dtype=torch.float64)
     count = 0
     for seq_i, start in index.tolist():
-        x = live_window_features(
-            clips[int(seq_i)],
-            int(start),
-            window_len,
-            acc_scale,
-            use_uwb=use_uwb,
-            feat_mode=feat_mode,
-        ).double()
-        sum_x += x.sum(dim=0)
-        sum_x2 += x.square().sum(dim=0)
-        count += int(x.shape[0])
+        for angle in angles:
+            x = live_window_features(
+                clips[int(seq_i)],
+                int(start),
+                window_len,
+                acc_scale,
+                use_uwb=use_uwb,
+                feat_mode=feat_mode,
+                yaw_rad=angle,
+            ).double()
+            sum_x += x.sum(dim=0)
+            sum_x2 += x.square().sum(dim=0)
+            count += int(x.shape[0])
     if count == 0:
         raise RuntimeError("cannot compute normalization statistics from zero windows")
     mean = sum_x / count
@@ -354,6 +396,9 @@ def load_real_uwb_pack(cfg: dict) -> Dict[str, Any]:
             f"Missing {index_path}. Run dataset/build_real_uwb.py first."
         )
     payload = torch.load(index_path, map_location="cpu")
+    expected_aug = check_heading_aug(str(data_cfg.get("heading_aug", "none")))
+    if str(payload.get("heading_aug", "none")) != expected_aug:
+        raise ValueError("index heading_aug does not match config; use its own cache")
     raw_root = resolve_path(data_cfg["raw_real_uwb_dir"])
     clips = [load_live_clip(raw_root / rel) for rel in payload["clip_dirs"]]
     return {
@@ -380,7 +425,11 @@ def make_real_uwb_loaders(
         use_uwb=bool(cfg["data"].get("use_uwb", True)),
         feat_mode=feat_mode,
     )
-    train_ds = LiveRmsPosDataset(index=pack["train_index"], **common)
+    train_ds = LiveRmsPosDataset(
+        index=pack["train_index"],
+        heading_aug=check_heading_aug(str(cfg["data"].get("heading_aug", "none"))),
+        **common,
+    )
     val_ds = LiveRmsPosDataset(index=pack["val_index"], **common)
     loader_cfg = dict(
         batch_size=int(cfg["train"]["batch_size"]),

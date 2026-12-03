@@ -1,0 +1,45 @@
+experiment:
+  name: position-real_uwb-yaw-p01-g12_g3-s42-v1
+  seed: 42
+
+data:
+  source: real_uwb
+  subject_id: p01
+  raw_real_uwb_dir: data/raw/real_uwb/p01
+  live_eval_dir: data/raw/real_uwb/p01
+  split_manifest: registry/splits/p01_g12_train_g3_val.json
+  out_dir: data/processed/position/real_uwb_p01_g12_g3_uniform_yaw_v1
+  fps: 30
+  window_len: 90
+  train_stride: 15
+  test_stride: 15
+  acc_scale: 30.0
+  input_dim: 25
+  use_uwb: true
+  heading_aug: uniform_yaw
+  skip_trial: true
+  train_groups: [1, 2]
+  val_groups: [3]
+
+model:
+  n_hidden: 128
+  n_lstm_layers: 2
+  bidirectional: true
+  dropout: 0.3
+
+train:
+  run_dir: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1
+  batch_size: 128
+  num_workers: 0
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  epochs: 60
+  device: cuda:3
+  log_every: 10
+  ckpt_dir: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/checkpoints
+  log_dir: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/logs
+
+eval:
+  checkpoint: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/checkpoints/best_joint_acc.pt
+  batch_size: 256
+  log_dir: runs/position/position-real_uwb-yaw-p01-g12_g3-s42-v1/evaluations/p01-g3

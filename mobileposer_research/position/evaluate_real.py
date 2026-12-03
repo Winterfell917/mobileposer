@@ -204,6 +204,7 @@ def main() -> None:
     parser.add_argument("--split", choices=["val", "live"], default="val")
     parser.add_argument("--live-dir", help="external recorded labels root; required for --split live")
     parser.add_argument("--checkpoint")
+    parser.add_argument("--output-dir", help="evaluation output directory; defaults to eval.log_dir")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--num-workers", type=int, default=0,
                         help="evaluation loader workers; 0 is safe on restricted servers")
@@ -224,10 +225,13 @@ def main() -> None:
     root = resolve_path(cfg["data"]["raw_real_uwb_dir"] if args.split == "val" else args.live_dir)
     clips = pack["clips"] if pack else load_live_clips(root)
     audit = audit_clips([Path(c["path"]) for c in clips])
-    out_dir = resolve_path(cfg["eval"]["log_dir"])
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = resolve_path(args.output_dir or cfg["eval"]["log_dir"])
     tag = "real_val" if args.split == "val" else "real_live"
     audit_path = out_dir / f"protocol_audit_{tag}.json"
+    metrics_path = out_dir / f"metrics_{tag}.json"
+    if args.output_dir and (audit_path.exists() or metrics_path.exists()):
+        raise FileExistsError(f"refusing to overwrite existing evaluation in {out_dir}")
+    out_dir.mkdir(parents=True, exist_ok=True)
     audit_path.write_text(json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"audit: clips={audit['n_clips']} errors={audit['n_errors']} warnings={audit['warning_counts']}")
     print(f"audit report: {audit_path}")
@@ -263,7 +267,7 @@ def main() -> None:
                     "checkpoint_epoch": ckpt.get("epoch"), "raw_root": str(root),
                     "coverage": coverage, "protocol_audit": str(audit_path),
                     "selected_on_this_validation": args.split == "val"})
-    output = out_dir / f"metrics_{tag}.json"
+    output = metrics_path
     output.write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"{args.split}: windows={metrics['n']} watch={metrics['watch_acc']:.4f} "
           f"phone={metrics['phone_acc']:.4f} joint={metrics['joint_acc']:.4f} "
