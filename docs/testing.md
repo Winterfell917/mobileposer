@@ -38,7 +38,7 @@ python -m mobileposer_research.position.data.build_real_uwb \
 对冻结 p01 验证或 p02 外部测试重新生成指标，比较窗口身份、混淆矩阵和逐窗预测。不能
 只看总体准确率“差不多”。
 
-## 当前不可破坏不变量
+## 旧口袋协议不可破坏不变量
 
 - p01 默认折：231 clips、4,975 train windows、2,535 val windows。
 - p02：88 clips、2,959 个完整 IMU+UWB 窗口。
@@ -46,6 +46,13 @@ python -m mobileposer_research.position.data.build_real_uwb \
 - p02 不进入 p01 train/val/normalization。
 - 新入口不自动覆盖或续训已有 run。
 - 旧兼容入口和配置软链接不失效。
+
+## 八组合实现的验收要求
+
+位置契约见 [接口说明](interfaces.md#标签与槽位)。当前只采用契约，尚无八组合模型。
+实现时必须验证 2×4 八种组合完整、同侧合法、手持不映射为口袋／腕部槽位；检查
+`4*y_watch+y_phone` 编解码、[B,2]/[B,4] 输出、8×8 混淆矩阵及完整镜像子集定义。
+新旧协议错配要明确拒绝，旧 pocket checkpoint 的预测和指标保持可复现。
 
 ## 数值测试注意事项
 

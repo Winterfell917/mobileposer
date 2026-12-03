@@ -1,5 +1,9 @@
 schema_version: 1
 task: watch_phone_position_classification
+# Every existing experiment below retains the four-combination pocket protocol.
+# The expanded project target is defined in registry/datasets/real_uwb.yaml;
+# accepting that contract does not upgrade these historical runs.
+existing_experiments_placement_protocol: watch_wrist_phone_pocket_v1
 real_uwb_heading_augmentation:
   id: position-real_uwb-yaw-p01-g12_g3-s42-v1
   type: training_window_shared_world_yaw

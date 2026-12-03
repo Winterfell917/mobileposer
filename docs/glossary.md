@@ -6,6 +6,8 @@
 | UWB | 超宽带测距；当前为手表—手机距离，单位米 |
 | LW/RW | left/right wrist，左/右手腕 |
 | LP/RP | left/right pocket，左/右大腿口袋 |
+| LH/RH | left/right hand，手机在左/右手中；不是腕部佩戴 |
+| placement protocol | 位置标签与类序版本；旧四组合口袋与新八组合不可混用 |
 | `a_S` | 传感器坐标中的加速度 |
 | `a_M` | 模型坐标中的加速度 |
 | `R_IS` | 从传感器坐标到惯性坐标的旋转 |
@@ -21,7 +23,7 @@
 | run | 一次具体训练实例 |
 | analysis | 一个或多个 run 的汇总比较 |
 | paired comparison | IMU 与 UWB 在完全相同窗口上的逐窗比较 |
-| mirror error | 两个设备均左右翻转；错误状态编码为 3，但需结合真值/预测确认语义 |
+| mirror error | 两设备均左右翻转，手机位置类型不变（LP↔RP、LH↔RH）；八组合的双错状态不等于镜像错 |
 
 旋转矩阵使用列向量语义时，`v_M = R_MI @ v_I`。具体数据版本的坐标约定必须以
 `meta.json.convention` 和 [数据协议](data_protocol.md) 为准。

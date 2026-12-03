@@ -5,6 +5,11 @@
 
 基本规则：
 
+项目统一位置范围为手表左/右腕、手机左/右手或左/右大腿口袋，共八组合。
+开发前须区分新八组合契约与现有四组合口袋实现；标签、文件命名及兼容边界见
+[接口契约](docs/interfaces.md#标签与槽位)，变更依据见
+[ADR 0003](docs/adr/0003-eight-placement-contract.md)。
+
 1. 新代码、配置、数据和 run 按 [文件管理规范](docs/file_management.md) 放置。
 2. 不覆盖历史 run，不把新受试者自动加入旧 split。
 3. 改变特征、标签、坐标或指标时同步更新 [接口契约](docs/interfaces.md) 和 ADR。

@@ -1,6 +1,33 @@
 schema_version: 1
+project_placement_protocol: watch_wrist_phone_hand_pocket_v2
+placement_protocols:
+  watch_wrist_phone_pocket_v1:
+    status: implemented_legacy_pocket_only
+    watch_classes: [left_wrist, right_wrist]
+    phone_classes: [left_thigh_pocket, right_thigh_pocket]
+    joint_classes: [lw_lp, lw_rp, rw_lp, rw_rp]
+    joint_encoding: 2 * y_watch + y_phone
+    n_watch_classes: 2
+    n_phone_classes: 2
+    n_joint_classes: 4
+    note: Existing exports/checkpoints without a placement protocol retain their original pocket-only semantics.
+  watch_wrist_phone_hand_pocket_v2:
+    status: accepted_contract_runtime_pending
+    watch_classes: [left_wrist, right_wrist]
+    phone_classes: [left_thigh_pocket, right_thigh_pocket, left_hand, right_hand]
+    joint_classes: [lw_lp, lw_rp, lw_lh, lw_rh, rw_lp, rw_rp, rw_lh, rw_rh]
+    joint_encoding: 4 * y_watch + y_phone
+    n_watch_classes: 2
+    n_phone_classes: 4
+    n_joint_classes: 8
+    same_side_allowed: true
+    phone_class_side: [left, right, left, right]
+    phone_class_type: [pocket, pocket, hand, hand]
+    note: Classification IDs are not MobilePoser body slots; hand placement is not wrist placement. No eight-class runtime or checkpoint is claimed.
+    decision: docs/adr/0003-eight-placement-contract.md
 datasets:
   real_uwb_p01_v1:
+    placement_protocol: watch_wrist_phone_pocket_v1
     status: current_training_source
     root: data/raw/real_uwb/p01
     subject: p01
@@ -9,6 +36,7 @@ datasets:
     files_manifest: registry/datasets/real_uwb_file_manifest.csv
     warning: labels.pt is a capture-side export, not the complete native sensor stream
   real_uwb_p01_g12_g3_uniform_yaw_v1:
+    placement_protocol: watch_wrist_phone_pocket_v1
     status: processed_training_view
     source_dataset: real_uwb_p01_v1
     split: registry/splits/p01_g12_train_g3_val.json
@@ -18,6 +46,7 @@ datasets:
     protocol: shared random world-Y yaw on p01 group 1/2 IMU windows only; recorded UWB and labels unchanged
     note: window index and training-only normalization are cached; augmented IMU windows are generated at training time
   real_uwb_p01_g3_uniform_yaw_eval_v1:
+    placement_protocol: watch_wrist_phone_pocket_v1
     status: derived_validation_stress_view
     source_dataset: real_uwb_p01_v1
     split: registry/splits/p01_g12_train_g3_val.json
@@ -30,6 +59,7 @@ datasets:
     protocol: frozen independent uniform world-Y yaw per validation window and view; shared by both IMUs; UWB and labels unchanged
     note: derived mathematical stress-test views, not new recordings or checkpoint-selection validation
   real_uwb_p02_eval_v1:
+    placement_protocol: watch_wrist_phone_pocket_v1
     status: external_subject_test
     root: data/raw/real_uwb/p02/test_p02
     subject: p02
@@ -39,6 +69,7 @@ datasets:
     stride: 15
     files_manifest: registry/datasets/real_uwb_file_manifest.csv
   real_uwb_p02_uniform_yaw_eval_v1:
+    placement_protocol: watch_wrist_phone_pocket_v1
     status: derived_external_test_stress_view
     source_dataset: real_uwb_p02_eval_v1
     cache: data/processed/position/real_uwb_p02_uniform_yaw_eval_v1
@@ -50,6 +81,7 @@ datasets:
     protocol: frozen independent uniform world-Y yaw per p02 window and view; shared by both IMUs; UWB and labels unchanged
     note: derived mathematical stress-test views, not new recordings or external generalization benchmark
   legacy_position_eval_v1:
+    placement_protocol: watch_wrist_phone_pocket_v1
     status: historical
     root: data/raw/real_uwb/legacy_eval
     compatibility_path: experiments/week3_pos_rsb/pos_cls+uwb/dataset/eval_labels

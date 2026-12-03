@@ -24,6 +24,51 @@ def main() -> None:
     require("experiments/week3_pos_rsb/pos_cls+uwb/configs/real_uwb.yaml")
     require("experiments/week3_pos_rsb/pos_cls+uwb/dataset/eval_labels/plan.json")
 
+    # Placement contracts are registered in the existing dataset registry.
+    # Validating a target contract does not claim the runtime supports it.
+    registry = yaml.safe_load(require("registry/datasets/real_uwb.yaml").read_text(encoding="utf-8"))
+    protocols = registry["placement_protocols"]
+    legacy_id = "watch_wrist_phone_pocket_v1"
+    target_id = "watch_wrist_phone_hand_pocket_v2"
+    if registry["project_placement_protocol"] != target_id:
+        raise AssertionError("project target must be the eight-combination placement contract")
+    for protocol_id, phone_names, phone_keys in (
+        (legacy_id, ["left_thigh_pocket", "right_thigh_pocket"], ["lp", "rp"]),
+        (target_id, ["left_thigh_pocket", "right_thigh_pocket", "left_hand", "right_hand"],
+         ["lp", "rp", "lh", "rh"]),
+    ):
+        protocol = protocols[protocol_id]
+        expected_joint = [f"{watch}_{phone}" for watch in ("lw", "rw") for phone in phone_keys]
+        if protocol["watch_classes"] != ["left_wrist", "right_wrist"]:
+            raise AssertionError(f"{protocol_id}: watch class order changed")
+        if protocol["phone_classes"] != phone_names or protocol["joint_classes"] != expected_joint:
+            raise AssertionError(f"{protocol_id}: physical placement names or class order changed")
+        if (protocol["n_watch_classes"], protocol["n_phone_classes"], protocol["n_joint_classes"]) != (
+            2, len(phone_names), len(expected_joint)
+        ):
+            raise AssertionError(f"{protocol_id}: inconsistent class counts")
+        if protocol["joint_encoding"] != f"{len(phone_names)} * y_watch + y_phone":
+            raise AssertionError(f"{protocol_id}: inconsistent joint encoding")
+    target = protocols[target_id]
+    if target["same_side_allowed"] is not True:
+        raise AssertionError("same-side watch/phone placements are valid")
+    if target["phone_class_side"] != ["left", "right", "left", "right"] or target["phone_class_type"] != [
+        "pocket", "pocket", "hand", "hand"
+    ]:
+        raise AssertionError("phone side/type must match the declared class order")
+    require(target["decision"])
+    for dataset_id, dataset in registry["datasets"].items():
+        if dataset["placement_protocol"] not in protocols:
+            raise AssertionError(f"{dataset_id}: unknown placement protocol")
+    # Frozen datasets must never be relabelled as eight-class datasets in place.
+    for dataset_id in (
+        "real_uwb_p01_v1", "real_uwb_p01_g12_g3_uniform_yaw_v1",
+        "real_uwb_p01_g3_uniform_yaw_eval_v1", "real_uwb_p02_eval_v1",
+        "real_uwb_p02_uniform_yaw_eval_v1", "legacy_position_eval_v1",
+    ):
+        if registry["datasets"][dataset_id]["placement_protocol"] != legacy_id:
+            raise AssertionError(f"{dataset_id}: frozen pocket-only dataset protocol changed")
+
     for path in (ROOT / "configs/position").glob("*.yaml"):
         cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
         if cfg.get("protocol_id") == "real_uwb_uniform_yaw_eval_views_v1":
@@ -64,7 +109,7 @@ def main() -> None:
     broken = [path for path in ROOT.rglob("*") if path.is_symlink() and not path.exists()]
     if broken:
         raise AssertionError(f"broken symlinks: {broken}")
-    print("layout validation passed: frozen splits, p02 identity, configs and links")
+    print("layout validation passed: placement contracts, frozen splits, p02 identity, configs and links")
 
 
 if __name__ == "__main__":

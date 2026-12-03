@@ -45,6 +45,15 @@ position-p02-external-test-20261031
 日期一律使用 `YYYY-MM-DD`；机器字段使用小写 ASCII、连字符或下划线，中文用于标题和
 说明，不作为脚本解析键。
 
+佩戴组合路径键统一为 `lw_lp/lw_rp/lw_lh/lw_rh/rw_lp/rw_rp/rw_lh/rw_rh`：
+前一项是手表左/右腕，后一项是手机左/右大腿口袋或左/右手。`lh/rh` 不得写成手机
+`lw/rw`。继续使用既有 `<Action>/<combo>/<clip>` 导出层级及数字片段名到 manifest 的
+显式映射，不为新位置建立另一套目录。路径键相同也不代表旧新联合整数相同，
+完整类序与协议 ID 见 [接口契约](interfaces.md#标签与槽位)。
+
+八组合运行链路实现后，其配置、缓存及 run 必须使用新版本 ID 并声明位置协议；
+不得把现有 pocket-only checkpoint 或缓存原地改名为支持八组合。
+
 ## 单次 run 的最低内容
 
 ```text
