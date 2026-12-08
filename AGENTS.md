@@ -4,9 +4,11 @@
   hand or left/right thigh pocket (8 combinations, including same-side pairs).
   Phone hand placement is not wrist placement. Follow docs/interfaces.md and
   registry/datasets/real_uwb.yaml for versioned label/naming contracts.
-- Existing pocket-only loaders, two-binary-head checkpoints, splits and reports
+- Legacy pocket-only checkpoints, splits and reports
   remain the legacy 4-combination protocol. Do not silently reinterpret their
   labels, slots, metrics or datasets as supporting the 8-combination target.
+- Real-data build/train/evaluate_real support explicit versioned 8-combination
+  metadata. Synthetic, cascade and historical analyses remain pocket-only.
 - The active research code is `mobileposer_research/position`; keep historical
   `experiments/week*` entry points compatible and thin.
 - Resolve repository-relative paths through `mobileposer_research.common.paths`.

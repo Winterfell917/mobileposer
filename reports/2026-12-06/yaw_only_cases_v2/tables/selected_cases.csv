@@ -1,0 +1,7 @@
+﻿id,subject,clip_id,kind,n,joint_acc,watch_acc,phone_acc,duration_s,session_id,selection_reason
+01,p05,ArmsCrossingAcrossTorso_lw_lp_screen_in_g01,成功,78,1.0,1.0,1.0,41.86666666666667,73C9B5A8-B77D-4E7D-8ADA-A4D50220038F,与案例5匹配动作、佩戴和手机朝向，跨人表现不同
+02,p01,WalkingStraight_rw_rh_handheld_g01,成功,93,1.0,1.0,1.0,49.2,6141CF7D-9C0F-4928-9E65-2ED9475BF85D,右腕+右手：覆盖手持手机
+03,p02,LeftLegRaises_lw_lp_screen_in_g03,基本成功,31,0.967741935483871,1.0,0.967741935483871,18.2,B42E4474-8AA8-4111-A969-D5C1B10EE03A,保留短暂错误，避免只展示完美片段
+04,p03,BoxingAlternateArms_rw_rh_handheld_g01,成功,66,1.0,1.0,1.0,35.9,10A9BE85-E8F4-4202-99A2-48D1F0161B4F,与案例6同动作、同手机手持侧，手表侧不同
+05,p04,ArmsCrossingAcrossTorso_lw_lp_screen_in_g01,持续失败,59,0.0,1.0,0.0,32.3,38BD3886-C67B-4A76-AADB-8A5A3B2787EC,与案例1相同动作和佩戴，展示持续手机错误
+06,p03,BoxingAlternateArms_lw_rh_handheld_g01,混合失败,83,0.4939759036144578,0.5783132530120482,0.4939759036144578,44.266666666666666,047781B8-25F3-403E-8565-E3FBA3ABD353,展示预测随时间变化，不能仅用片段投票掩盖

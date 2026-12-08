@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "id": "01",
+      "frames": 419,
+      "duration_s": 41.9,
+      "windows": 78,
+      "joint_acc": 1.0,
+      "full_decode": "passed",
+      "video_sha256": "177272b1e786af8f69d04c799734145eb99eaa9264f305223a199851fc3128ac"
+    },
+    {
+      "id": "03",
+      "frames": 182,
+      "duration_s": 18.2,
+      "windows": 31,
+      "joint_acc": 0.967741935483871,
+      "full_decode": "passed",
+      "video_sha256": "1ef25650d6ce901c8191f9f57722c42745ed9c85dc0eda5bb5e4ff3fec5ebe9c"
+    },
+    {
+      "id": "05",
+      "frames": 323,
+      "duration_s": 32.3,
+      "windows": 59,
+      "joint_acc": 0.0,
+      "full_decode": "passed",
+      "video_sha256": "93993295d27fe7802368cf584191a1294c0189a337b0dc65a201d325af52a8b3"
+    },
+    {
+      "id": "07",
+      "frames": 410,
+      "duration_s": 41.0,
+      "windows": 76,
+      "joint_acc": 1.0,
+      "full_decode": "passed",
+      "video_sha256": "1580a865028010b36dc956293ba40f5a1da5ca43d1a40cdf1111a80a8f689ed3"
+    },
+    {
+      "id": "08",
+      "frames": 400,
+      "duration_s": 40.0,
+      "windows": 75,
+      "joint_acc": 0.0,
+      "full_decode": "passed",
+      "video_sha256": "a4176178edb66cbff8b517818ac66ceaaee5da2b88155bbdaa64ca2daa73a669"
+    }
+  ],
+  "source_and_checkpoint_hashes": "unchanged",
+  "pose_output": "finite, 30Hz",
+  "render": "10fps H264, full duration",
+  "limitations": "No pose ground truth; known placement and supplied RSB used; not end-to-end zero calibration"
+}

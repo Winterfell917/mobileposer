@@ -1,0 +1,42 @@
+experiment:
+  name: position-eight-p1235-generalization-yaw-s42-20261207-v1-remaining_six-p01-selection
+  seed: 42
+data:
+  source: real_uwb
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  dataset_id: real_uwb_controlled_front_v1_eight_max3m_v1
+  subject_id: p02_p03_p05
+  raw_real_uwb_dir: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1
+  split_manifest: registry/splits/eight_p1235_yaw_20261207_v1/remaining_six/test-p01/selection.json
+  out_dir: data/processed/position/eight_p1235_generalization_yaw_s42_20261207_v1/remaining_six/test-p01/selection
+  fps: 30
+  window_len: 90
+  train_stride: 15
+  test_stride: 15
+  acc_scale: 30.0
+  input_dim: 25
+  use_uwb: true
+  heading_aug: uniform_yaw
+  phone_orientation_aug: none
+model:
+  n_phone_classes: 4
+  n_hidden: 128
+  n_lstm_layers: 2
+  bidirectional: true
+  dropout: 0.3
+train:
+  run_dir: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/remaining_six/test-p01/selection
+  batch_size: 128
+  num_workers: 2
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 60
+  device: cuda:3
+  log_every: 10
+  ckpt_dir: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/remaining_six/test-p01/selection/checkpoints
+  log_dir: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/remaining_six/test-p01/selection/logs
+  selection: best_joint_acc
+eval:
+  checkpoint: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/remaining_six/test-p01/selection/checkpoints/best_joint_acc.pt
+  batch_size: 256
+  log_dir: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/remaining_six/test-p01/selection/evaluations

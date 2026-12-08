@@ -1,0 +1,7 @@
+{
+  "cases": 1,
+  "pose_checkpoint_sha256": "ef0256062b8593bdab87596a836a066939ac60e322f71b02db5d8dc980e9be0d",
+  "pose_source": "Known placement + supplied RSB + pretrained MobilePoser",
+  "not_ground_truth": true,
+  "not_calibration_free": true
+}

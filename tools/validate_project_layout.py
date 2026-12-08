@@ -79,6 +79,19 @@ def main() -> None:
                     raise AssertionError(f"{path}: unsafe held-out raw root for {key}")
             continue
         if cfg["data"].get("source") == "real_uwb":
+            if cfg["data"].get("placement_protocol") == target_id:
+                if cfg["model"].get("n_phone_classes") != 4:
+                    raise AssertionError(f"{path}: eight-class config requires a four-class phone head")
+                if cfg.get("template_only"):
+                    if cfg["data"]["raw_real_uwb_dir"] is not None or cfg["data"]["split_manifest"] is not None:
+                        raise AssertionError(f"{path}: template must not pretend to identify a real dataset")
+                    continue
+                split = json.loads(require(cfg["data"]["split_manifest"]).read_text(encoding="utf-8"))
+                if split.get("placement_protocol") != target_id:
+                    raise AssertionError(f"{path}: eight-class split protocol mismatch")
+                if (ROOT / split["source_root"]).resolve() != (ROOT / cfg["data"]["raw_real_uwb_dir"]).resolve():
+                    raise AssertionError(f"{path}: split/data root mismatch")
+                continue
             if cfg["data"].get("subject_id") != "p01":
                 raise AssertionError(f"{path}: real-data subject is not frozen to p01")
             raw = cfg["data"]["raw_real_uwb_dir"]

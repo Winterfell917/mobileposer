@@ -49,12 +49,25 @@ python -m mobileposer_research.position.data.build_real_uwb \
 
 ## 八组合实现的验收要求
 
-位置契约见 [接口说明](interfaces.md#标签与槽位)。当前只采用契约，尚无八组合模型。
-实现时必须验证 2×4 八种组合完整、同侧合法、手持不映射为口袋／腕部槽位；检查
+位置契约见 [接口说明](interfaces.md#标签与槽位)。`tests/test_eight_placement.py` 验证
+2×4 八种组合完整、同侧合法、手持不映射为口袋／腕部槽位；检查
 `4*y_watch+y_phone` 编解码、[B,2]/[B,4] 输出、8×8 混淆矩阵及完整镜像子集定义。
 新旧协议错配要明确拒绝，旧 pocket checkpoint 的预测和指标保持可复现。
 
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest discover -s tests -v
+```
+
+八类测试在临时目录生成全部八种佩戴的模型坐标导出，运行缓存构建、1 epoch CPU
+训练、验证集评测；另检查反向传播、默认二分类模型严格权重兼容、旧权重拒绝加载到
+新协议、split 重复／泄漏及越界路径。临时数据验收不代表真实训练或泛化结果。
+
 ## 数值测试注意事项
+
+口袋翻转增强的几何与统计验收见`tests/test_phone_augmentation.py`：右乘旋转的SO(3)性质、
+`R F (F.T a_S)=R a_S`、与共同yaw组合、手持排除、窗口内固定、标签/UWB不变，
+以及解析归一化与四yaw×四翻转显式枚举的一致性。`test_eight_placement`还覆盖带该增强的
+临时八类构建→训练→评估链路。五折实测保存identity重新推理混淆矩阵一致、四视图手持预测不变的检查结果。
 
 - `model.eval()` 并将 dropout 设为评估状态。
 - CPU/GPU 可能存在微小浮点差异，应为连续值设置容差；类别预测应逐窗一致。
@@ -69,3 +82,9 @@ python -m mobileposer_research.position.data.build_real_uwb \
 - `tests/test_checkpoint_compatibility.py`
 - `tests/test_paired_metrics.py`
 - CI 中运行 L0/L1，不在 CI 下载大型数据或训练模型。
+
+### Train-all重训和动作留出评测
+
+`python -m unittest tests.test_selection_and_frozen_eval`验证：默认选模必须有验证样本；
+全数据固定轮数重训必须声明选轮来源且无验证样本；评测白名单拒绝重复、路径越界和混入训练成员，
+只加载指定动作。完整实验还核对清洗窗口数、训练/测试人员及动作隔离、来源和checkpoint哈希。

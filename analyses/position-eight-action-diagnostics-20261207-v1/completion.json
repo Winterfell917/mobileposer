@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "models": 36,
+  "paired_windows": 24654,
+  "paired_clips": 451,
+  "source_manifest_sha256": "1707f354848632617035dca33f35244a57c2666dd3d1d4abd8bd167a3173ae73",
+  "source_unchanged": true,
+  "note": "Frozen checkpoints; inference reproduced original confusion matrices; no training or causal intervention."
+}

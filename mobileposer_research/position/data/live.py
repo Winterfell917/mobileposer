@@ -1,7 +1,8 @@
 """Load captured Apple Watch + iPhone clips for step-1 train/eval.
 
-Live IMU already contains the real unknown mount. Do **not** inject a
-synthetic R_BS (that would stack a fake offset on top of the real one).
+Live IMU already contains the real unknown mount. Do not inject arbitrary
+synthetic R_BS. The explicit pocket_flip4 protocol instead right-multiplies
+phone R_MS by a proper discrete remount, retaining model-frame a_M (ADR 0005).
 
 Two capture schemas are supported.  Current ``schema_version=3`` files
 already store model-frame measurements as ``acceleration`` (a_M) and
@@ -26,7 +27,11 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import torch
+from mobileposer_research.position.placement import (
+    POCKET_PROTOCOL, EIGHT_PROTOCOL, config_protocol, placement_labels, check_metadata,
+)
 from torch.utils.data import DataLoader, Dataset
+from .phone_augmentation import check_phone_aug, check_aug_metadata, flip_phone_orientation
 
 from mobileposer_research.position.data import (
     feat_dim_for_mode,
@@ -109,11 +114,22 @@ def y_from_model_slots(model_slots: Dict[str, int]) -> Tuple[int, int]:
     return SLOT_TO_WATCH[w], SLOT_TO_PHONE[p]
 
 
-def load_live_clip(clip_dir: Path) -> Dict[str, Any]:
+def load_live_clip(clip_dir: Path, *, placement_protocol: str = POCKET_PROTOCOL) -> Dict[str, Any]:
     lab = torch.load(clip_dir / "labels.pt", map_location="cpu", weights_only=False)
     meta_path = clip_dir / "meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    for record in (lab, meta):
+        declared = record.get("placement_protocol")
+        if declared is not None and declared != placement_protocol:
+            raise ValueError(f"{clip_dir}: clip placement protocol differs from requested {placement_protocol}")
+        if placement_protocol == POCKET_PROTOCOL and record.get("phone_placement") in ("left_hand", "right_hand"):
+            raise ValueError("hand placement requires the explicit eight-class protocol, not legacy body slots")
     devices = list(lab["devices"])
+    if placement_protocol == EIGHT_PROTOCOL:
+        if int(lab.get("schema_version", 0)) < 3 or not all(k in lab for k in ("acceleration", "orientation")):
+            raise ValueError("eight-class exports require schema >= 3 model-frame acceleration/orientation")
+        if meta.get("convention", {}).get("r_mi_mode") != "per_device":
+            raise ValueError("eight-class exports require convention.r_mi_mode=per_device")
     w_i = _device_index(devices, "apple_watch")
     p_i = _device_index(devices, "iphone")
     if "acceleration" in lab and "orientation" in lab:
@@ -143,7 +159,9 @@ def load_live_clip(clip_dir: Path) -> Dict[str, Any]:
     )
     frame_ok = motion[:, w_i] & motion[:, p_i] & uwb_ok & finite_motion
     slots = lab.get("model_slots")
-    if torch.is_tensor(slots):
+    if placement_protocol == EIGHT_PROTOCOL:
+        y_watch, y_phone = placement_labels(lab, meta, placement_protocol)
+    elif torch.is_tensor(slots):
         y_watch, y_phone = SLOT_TO_WATCH[int(slots[w_i])], SLOT_TO_PHONE[int(slots[p_i])]
     elif isinstance(lab.get("model_slots"), (list, tuple)):
         y_watch, y_phone = SLOT_TO_WATCH[int(slots[w_i])], SLOT_TO_PHONE[int(slots[p_i])]
@@ -151,6 +169,7 @@ def load_live_clip(clip_dir: Path) -> Dict[str, Any]:
         y_watch, y_phone = y_from_model_slots(meta["model_slots"])
     group = int(meta.get("group", lab.get("group", meta.get("repeat", lab.get("repeat", 0)))))
     return {
+        "placement_protocol": placement_protocol,
         "path": str(clip_dir),
         "action": str(meta.get("action") or lab.get("action") or clip_dir.parents[2].name),
         "pocket": str(meta.get("phone_pocket") or lab.get("phone_pocket") or ""),
@@ -184,8 +203,10 @@ def iter_live_clip_dirs(root: Path, *, skip_trial: bool = True) -> List[Path]:
     return out
 
 
-def load_live_clips(root: Path, *, skip_trial: bool = True) -> List[Dict[str, Any]]:
-    clips = [load_live_clip(p) for p in iter_live_clip_dirs(root, skip_trial=skip_trial)]
+def load_live_clips(root: Path, *, skip_trial: bool = True,
+                    placement_protocol: str = POCKET_PROTOCOL) -> List[Dict[str, Any]]:
+    clips = [load_live_clip(p, placement_protocol=placement_protocol)
+             for p in iter_live_clip_dirs(root, skip_trial=skip_trial)]
     if not clips:
         raise FileNotFoundError(f"no labels.pt under {root}")
     return clips
@@ -276,6 +297,8 @@ class LiveRmsPosDataset(Dataset):
         use_uwb: bool = True,
         feat_mode: str = "full",
         heading_aug: str = "none",
+        phone_orientation_aug: str = "none",
+        fixed_phone_flip: int = 0,
     ):
         self.clips = clips
         self.index = index.long()
@@ -284,6 +307,12 @@ class LiveRmsPosDataset(Dataset):
         self.use_uwb = bool(use_uwb)
         self.feat_mode = feat_mode or "full"
         self.heading_aug = check_heading_aug(heading_aug)
+        self.phone_orientation_aug = check_phone_aug(phone_orientation_aug)
+        if fixed_phone_flip not in range(4):
+            raise ValueError("invalid fixed_phone_flip")
+        if fixed_phone_flip and phone_orientation_aug != "none":
+            raise ValueError("fixed evaluation flips cannot be combined with random training flips")
+        self.fixed_phone_flip = fixed_phone_flip
         if (mean is None) != (std is None):
             raise ValueError("mean and std must either both be set or both be None")
         self.mean = mean.float().view(1, -1) if mean is not None else None
@@ -307,6 +336,8 @@ class LiveRmsPosDataset(Dataset):
             use_uwb=self.use_uwb,
             feat_mode=self.feat_mode,
             yaw_rad=yaw_rad,
+            phone_flip=(int(torch.randint(4, ())) if self.phone_orientation_aug == "pocket_flip4"
+                        and clip["y_phone"] < 2 else self.fixed_phone_flip),
         )
         if self.mean is not None:
             x = (x - self.mean) / self.std
@@ -326,12 +357,15 @@ def live_window_features(
     use_uwb: bool = True,
     feat_mode: str = "full",
     yaw_rad: Optional[float] = None,
+    phone_flip: int = 0,
 ) -> torch.Tensor:
     """Build one true-mount window; optionally rotate both IMUs by shared yaw."""
     sl = slice(int(start), int(start) + int(window_len))
     uwb = clip["uwb"][sl] if use_uwb else None
     acc_w, ori_w = clip["acc_w"][sl], clip["ori_w"][sl]
     acc_p, ori_p = clip["acc_p"][sl], clip["ori_p"][sl]
+    if phone_flip:
+        ori_p = flip_phone_orientation(ori_p, clip["y_phone"], phone_flip)
     if yaw_rad is not None:
         acc_w, ori_w = rotate_model_heading(acc_w, ori_w, yaw_rad)
         acc_p, ori_p = rotate_model_heading(acc_p, ori_p, yaw_rad)
@@ -355,9 +389,11 @@ def compute_live_norm_stats(
     use_uwb: bool = True,
     feat_mode: str = "full",
     heading_aug: str = "none",
+    phone_orientation_aug: str = "none",
 ) -> Dict[str, torch.Tensor]:
     """Train-only moments; four cardinal yaws exactly integrate uniform-yaw moments."""
     heading_aug = check_heading_aug(heading_aug)
+    phone_orientation_aug = check_phone_aug(phone_orientation_aug)
     angles = (None,) if heading_aug == "none" else (
         0.0, math.pi / 2, math.pi, 3 * math.pi / 2
     )
@@ -376,7 +412,16 @@ def compute_live_norm_stats(
                 feat_mode=feat_mode,
                 yaw_rad=angle,
             ).double()
-            sum_x += x.sum(dim=0)
+            first = x.sum(dim=0)
+            if phone_orientation_aug == "pocket_flip4" and clips[int(seq_i)]["y_phone"] < 2:
+                # Right diagonal flips change column signs only. Each sign has
+                # zero expectation and unit square, so only the phone orientation
+                # first moments change. This preserves equal pocket/hand weights.
+                if feat_mode == "full":
+                    first[15:24] = 0
+                elif feat_mode == "ori":
+                    first[9:18] = 0
+            sum_x += first
             sum_x2 += x.square().sum(dim=0)
             count += int(x.shape[0])
     if count == 0:
@@ -396,11 +441,14 @@ def load_real_uwb_pack(cfg: dict) -> Dict[str, Any]:
             f"Missing {index_path}. Run dataset/build_real_uwb.py first."
         )
     payload = torch.load(index_path, map_location="cpu")
+    protocol = config_protocol(cfg)
+    check_metadata(payload, protocol, context="window index")
+    check_aug_metadata(payload, cfg)
     expected_aug = check_heading_aug(str(data_cfg.get("heading_aug", "none")))
     if str(payload.get("heading_aug", "none")) != expected_aug:
         raise ValueError("index heading_aug does not match config; use its own cache")
     raw_root = resolve_path(data_cfg["raw_real_uwb_dir"])
-    clips = [load_live_clip(raw_root / rel) for rel in payload["clip_dirs"]]
+    clips = [load_live_clip(raw_root / rel, placement_protocol=protocol) for rel in payload["clip_dirs"]]
     return {
         "clips": clips,
         "train_index": payload["train_index"],
@@ -416,6 +464,8 @@ def make_real_uwb_loaders(
     feat_mode: str = "full",
 ) -> Tuple[DataLoader, DataLoader]:
     """Construct train/val loaders for recorded a_M + R_MS + UWB windows."""
+    check_metadata(stats, config_protocol(cfg), context="normalization")
+    check_aug_metadata(stats, cfg)
     common = dict(
         clips=pack["clips"],
         window_len=int(cfg["data"]["window_len"]),
@@ -428,6 +478,7 @@ def make_real_uwb_loaders(
     train_ds = LiveRmsPosDataset(
         index=pack["train_index"],
         heading_aug=check_heading_aug(str(cfg["data"].get("heading_aug", "none"))),
+        phone_orientation_aug=check_phone_aug(str(cfg["data"].get("phone_orientation_aug", "none"))),
         **common,
     )
     val_ds = LiveRmsPosDataset(index=pack["val_index"], **common)

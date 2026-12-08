@@ -1,0 +1,13 @@
+﻿case,selection,clip,group,subject,combo,action,windows,baseline_joint,holdout_joint,lost,both_wrong
+g02_waving_p01_lw_lh_lost,lost,development/clips/p01/WavingLeft/lw_lh/WavingLeft_lw_lh_handheld_g01,g02_waving,p01,lw_lh,WavingLeft,119,1.0,0.0,119,0
+g02_waving_p01_rw_rh_same_person_action_control,same_person_action_control,development/clips/p01/WavingLeft/rw_rh/WavingLeft_rw_rh_handheld_g01,g02_waving,p01,rw_rh,WavingLeft,78,1.0,1.0,0,0
+g02_waving_p01_rw_rh_persistent,persistent,development/clips/p01/WavingRight/rw_rh/WavingRight_rw_rh_handheld_g01,g02_waving,p01,rw_rh,WavingRight,73,0.0273972602739726,0.0,2,71
+g05_boxing_p01_lw_rh_lost,lost,development/clips/p01/BoxingAlternateArms/lw_rh/BoxingAlternateArms_lw_rh_handheld_g01,g05_boxing,p01,lw_rh,BoxingAlternateArms,114,1.0,0.0,114,0
+g05_boxing_p01_lw_lh_same_person_action_control,same_person_action_control,development/clips/p01/BoxingAlternateArms/lw_lh/BoxingAlternateArms_lw_lh_handheld_g01,g05_boxing,p01,lw_lh,BoxingAlternateArms,98,1.0,1.0,0,0
+g05_boxing_p05_lw_rp_persistent,persistent,external_test/clips/p05/BoxingAlternateArms/lw_rp/BoxingAlternateArms_lw_rp_screen_in_g01,g05_boxing,p05,lw_rp,BoxingAlternateArms,75,0.0,0.0,0,75
+g07_squats_p01_lw_rh_lost,lost,development/clips/p01/Squats/lw_rh/Squats_lw_rh_handheld_g01,g07_squats,p01,lw_rh,Squats,125,1.0,0.0,125,0
+g07_squats_p01_rw_rh_same_person_action_control,same_person_action_control,development/clips/p01/Squats/rw_rh/Squats_rw_rh_handheld_g01,g07_squats,p01,rw_rh,Squats,125,1.0,1.0,0,0
+g07_squats_p02_rw_rp_persistent,persistent,development/clips/p02/Squats/rw_rp/Squats_rw_rp_screen_in_g01,g07_squats,p02,rw_rp,Squats,75,0.0,0.0,0,75
+g08_jumping_jacks_p02_lw_lh_lost,lost,development/clips/p02/JumpingJacks/lw_lh/JumpingJacks_lw_lh_handheld_g01,g08_jumping_jacks,p02,lw_lh,JumpingJacks,78,1.0,0.19230769230769232,63,0
+g08_jumping_jacks_p02_rw_rp_same_person_action_control,same_person_action_control,development/clips/p02/JumpingJacks/rw_rp/JumpingJacks_rw_rp_screen_in_g01,g08_jumping_jacks,p02,rw_rp,JumpingJacks,59,1.0,1.0,0,0
+g08_jumping_jacks_p05_rw_lp_persistent,persistent,external_test/clips/p05/JumpingJacks/rw_lp/JumpingJacks_rw_lp_screen_in_g01,g08_jumping_jacks,p05,rw_lp,JumpingJacks,59,0.3389830508474576,0.06779661016949153,18,37

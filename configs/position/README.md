@@ -1,13 +1,26 @@
 # Position classification configs
 
-当前可运行配置仍属于 `watch_wrist_phone_pocket_v1`（四组合口袋协议）。项目目标已
-扩展为手表左/右腕、手机左/右手或左/右大腿口袋（八组合）；八组合运行支持尚待实现，
-不要仅修改这里的类数来训练。标签和兼容边界见 [接口契约](../../docs/interfaces.md#标签与槽位)。
+`real_uwb_eight_yaw_phoneflip4_fold*_s42_v1.yaml`：2026-12-06五折口袋手机朝向增强，
+保留共同yaw；仅口袋手机随机右乘设备轴180度旋转，手持不翻转。
+每折新建归一化和窗口缓存，输出在原五折父目录的`yaw_phoneflip4_s42_v1/<fold>/`。
+详见[ADR 0005](../../docs/adr/0005-pocket-phone-orientation-augmentation.md)。
+
+历史实验配置属于 `watch_wrist_phone_pocket_v1`（四组合口袋协议）。八组合真实数据链路
+已实现，使用 `real_uwb_eight_class_template.yaml` 模板创建独立配置；模板尚未绑定数据，
+直接运行会报错。接入步骤见 [说明](../../docs/data_onboarding.md#八组合运行配置与元数据)。
+标签和兼容边界见 [接口契约](../../docs/interfaces.md#标签与槽位)。
+
+2026-12-06新增 `real_uwb_eight_subject_cv_fold*_s42_v1.yaml`，四个新配置加上已完成的首轮组成
+固定5折人员交叉验证。每折3人训练、1人验证、1人测试；缓存和归一化独立，产物统一放在
+`runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/`的各折子目录。
+首轮以相对符号链接纳入，不移动原产物。详见[结果](../../docs/eight_class_subject_cv_2026-12-06.md)。
 
 - `real_imu*.yaml` / `real_uwb*.yaml`：已完成的 p01 历史实验配置。缓存、权重和日志仍引用旧输出目录，以保证结果身份不变。
 - `*_cv_g1.yaml` / `*_cv_g2.yaml`：录制组交叉验证；默认配置即 group 3 验证折。
 - `real_uwb_fresh_seed42.yaml`：新目录中的从头训练示例，不会续接旧 checkpoint。
 - `split_uwb.yaml`：历史合成 UWB 协议，不等同于当前真实数据协议。
+- `real_uwb_eight_p01p03_train_p04_val_yaw_s42_v1.yaml`：已接入受控朝向八组合数据；p01–p03训练、p04验证、p05独立测试。已建共同yaw缓存，尚未真实训练。
+- `real_uwb_eight_p01p03_train_p04_val_yaw_max3m_s42_v1.yaml`：已完成60轮清洗版训练，最佳第12轮；p04/p05联合准确率75.33%/83.32%。剔除最终选用UWB超过3米的帧所影响的窗口，训练统计已重建。前一项只保留未过滤的数据与配置，尚无训练对照。复现需复制配置并指定新run路径。
 
-真实数据配置固定 `subject_id: p01`、`data/raw/real_uwb/p01` 和
+历史真实数据配置固定 `subject_id: p01`、`data/raw/real_uwb/p01` 和
 `registry/splits/*.json`，因此新增 p02/p03 不会改变旧划分。

@@ -1,0 +1,42 @@
+# Copy, fill null dataset/split paths, select a unique run ID, then remove template_only.
+# No new data or trained eight-class checkpoint is claimed by this template.
+template_only: true
+experiment:
+  name: position-real_uwb-eight-class-template
+  seed: 42
+data:
+  source: real_uwb
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  subject_id: null
+  raw_real_uwb_dir: null
+  split_manifest: null
+  out_dir: data/processed/position/real_uwb_eight_class_v1
+  fps: 30
+  window_len: 90
+  train_stride: 15
+  test_stride: 15
+  acc_scale: 30.0
+  input_dim: 25
+  use_uwb: true
+  heading_aug: uniform_yaw
+model:
+  n_phone_classes: 4
+  n_hidden: 128
+  n_lstm_layers: 2
+  bidirectional: true
+  dropout: 0.3
+train:
+  run_dir: runs/position/position-real_uwb-eight-class-s42-v1
+  batch_size: 128
+  num_workers: 4
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 60
+  device: cuda:3
+  log_every: 10
+  ckpt_dir: runs/position/position-real_uwb-eight-class-s42-v1/checkpoints
+  log_dir: runs/position/position-real_uwb-eight-class-s42-v1/logs
+eval:
+  checkpoint: runs/position/position-real_uwb-eight-class-s42-v1/checkpoints/best_joint_acc.pt
+  batch_size: 256
+  log_dir: runs/position/position-real_uwb-eight-class-s42-v1/evaluations/validation

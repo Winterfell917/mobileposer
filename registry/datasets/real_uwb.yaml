@@ -12,7 +12,7 @@ placement_protocols:
     n_joint_classes: 4
     note: Existing exports/checkpoints without a placement protocol retain their original pocket-only semantics.
   watch_wrist_phone_hand_pocket_v2:
-    status: accepted_contract_runtime_pending
+    status: real_training_evaluation_completed
     watch_classes: [left_wrist, right_wrist]
     phone_classes: [left_thigh_pocket, right_thigh_pocket, left_hand, right_hand]
     joint_classes: [lw_lp, lw_rp, lw_lh, lw_rh, rw_lp, rw_rp, rw_lh, rw_rh]
@@ -23,9 +23,139 @@ placement_protocols:
     same_side_allowed: true
     phone_class_side: [left, right, left, right]
     phone_class_type: [pocket, pocket, hand, hand]
-    note: Classification IDs are not MobilePoser body slots; hand placement is not wrist placement. No eight-class runtime or checkpoint is claimed.
+    note: Real-data build/train/evaluate_real support this protocol; cleaned controlled-front seed42 training and p04/p05 evaluations are registered in registry/experiments/position.yaml. Classification IDs are not body slots.
     decision: docs/adr/0003-eight-placement-contract.md
+    implementation: docs/adr/0004-eight-class-network.md
 datasets:
+  eight_p1235_action_groups_yaw_20261207_v2:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+    status: frozen_subject_action_views
+    cache: data/processed/position/eight_p1235_generalization_yaw_s42_20261207_v1/action_groups_v2
+    experiment_manifest: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/suite_manifest.json
+    normalization_source: Inner two / final three allowed people and retained actions
+      only; no p04 or held actions.
+  eight_p1235_wave_leg_jump_yaw_20261207_v1:
+    source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    status: frozen_subject_action_views
+    cache: data/processed/position/eight_p1235_generalization_yaw_s42_20261207_v1/wave_leg_jump
+    experiment_manifest: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/wave_leg_jump/suite_manifest.json
+    normalization_source: Allowed training subjects and five retained actions only;
+      no held actions or p04.
+  eight_p1235_generalization_yaw_s42_20261207_v1:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+    status: frozen_subject_action_views
+    cache: data/processed/position/eight_p1235_generalization_yaw_s42_20261207_v1
+    experiment_manifest: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/suite_approved_manifest.json
+    normalization_source: 'Selection: two training subjects; refit: all three allowed
+      training subjects; never held actions or p04'
+  eight_class_v1_rsb_sidecar:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    status: audited_partial_calibration
+    raw_root: data/raw/real_uwb/eight_class_v1_rsb
+    source_dataset: real_uwb_controlled_front_v1_eight
+    manifest: data/raw/real_uwb/eight_class_v1_rsb/manifest.json
+    audit: analyses/position-eight-rsb-audit-2026-12-06-v1/summary.json
+    records: 528
+    available: 411
+    unavailable: 117
+    independent_0rsb_records: 58
+    opening_npose_records: 353
+    convention: R_MB = R_MS @ R_SB
+    join_keys: [subject, wear, session_id]
+    use: pose visualization only; no changes to classification features or splits
+    limitation: Stationarity checks do not independently establish actual N-pose. Same-side watch and handheld phone collide in the legacy five-slot pose model.
+  eight_max3m_subject_cv_yaw_phoneflip4_s42_v1:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+    status: processed_training_views
+    cache: data/processed/position/eight_max3m_subject_cv_yaw_phoneflip4_s42_v1
+    experiment_manifest: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/suite_manifest.json
+    heading_aug: uniform_yaw
+    phone_orientation_aug: pocket_flip4
+    normalization_source: Per-fold training windows only; exact yaw and flip moments,
+      equal original-window weighting.
+  eight_max3m_subject_cv_yaw_s42_v1:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    status: processed_cross_validation_views
+    source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+    cache: data/processed/position/eight_max3m_subject_cv_yaw_s42_v1
+    experiment_manifest: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/suite_manifest.json
+    normalization_source: Each fold's training subjects only; freshly recomputed uniform
+      yaw moments.
+  real_uwb_controlled_front_v1_eight_max3m_v1:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    status: cleaned_selected_uwb_max3m
+    source_dataset: real_uwb_controlled_front_v1_eight_server_v1
+    root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1
+    development_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development
+    external_test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/external_test
+    cleaning_manifest: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/cleaning_manifest.json
+    split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_development.json
+    test_split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_external_test.json
+    train_windows: 19377
+    val_windows: 4126
+    test_windows: 5277
+    clips: 528
+    usable_clips: {train: 372, val: 76, test: 79}
+    uwb_range_policy: selected_distance_gt3m_invalidates_frame_and_overlapping_windows_no_fallback_rescue
+    report: analyses/position-eight-class-clean-max3m-2026-12-05-v1/summary.json
+    note: Source split membership and distance tensors preserved; validity masks changed. This threshold does not certify all retained ranging as accurate.
+  real_uwb_controlled_front_v1_eight_max3m_yaw_v1:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    status: processed_clean_training_view
+    source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+    split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_development.json
+    cache: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_yaw_v1
+    train_windows: 19377
+    val_windows: 4126
+    heading_aug: uniform_yaw
+    normalization_source: cleaned_p01_p02_p03_training_windows_only
+  real_uwb_controlled_front_v1_eight_delivery:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    status: verified_capture_export_delivery
+    root: data/raw/real_uwb/eight_class_v1
+    subjects: [p01, p02, p03, p04, p05]
+    clips: 528
+    source_dataset_id: real_uwb_controlled_front_v1_eight
+    files_manifest: data/raw/real_uwb/eight_class_v1/registry/datasets/real_uwb_controlled_front_v1_eight.json
+    audit: analyses/position-eight-class-intake-2026-12-05-v2/summary.json
+    note: Original native NDJSON remains on the collection machine. This delivery includes schema-2 model-frame exports and Windows-local caches; keep as received.
+  real_uwb_controlled_front_v1_eight_server_v1:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    status: imported_and_audited_uwb_review_flags_retained
+    source_dataset: real_uwb_controlled_front_v1_eight_delivery
+    root: data/processed/position/real_uwb_controlled_front_v1_eight_server_v1
+    development_root: data/processed/position/real_uwb_controlled_front_v1_eight_server_v1/development
+    external_test_root: data/processed/position/real_uwb_controlled_front_v1_eight_server_v1/external_test
+    import_manifest: data/processed/position/real_uwb_controlled_front_v1_eight_server_v1/import_manifest.json
+    split: registry/splits/eight_controlled_front_server_v1_development.json
+    test_split: registry/splits/eight_controlled_front_server_v1_external_test.json
+    train_subjects: [p01, p02, p03]
+    validation_subjects: [p04]
+    test_subjects: [p05]
+    clips: 528
+    train_windows: 19418
+    val_windows: 4175
+    test_windows: 5282
+    schema_version: 3
+    uwb_timestamp_basis: clip_relative
+    uwb_range_policy: retain_and_flag_over_3m_no_filter
+    uwb_review: analyses/position-eight-class-uwb-review-2026-12-05-v1/summary.json
+    note: All source tensors and selected window identities preserved. Physical heading and clock accuracy remain unverified; schema adaptation is not recalibration.
+  real_uwb_controlled_front_v1_eight_yaw_v1:
+    placement_protocol: watch_wrist_phone_hand_pocket_v2
+    status: processed_training_view
+    source_dataset: real_uwb_controlled_front_v1_eight_server_v1
+    split: registry/splits/eight_controlled_front_server_v1_development.json
+    cache: data/processed/position/real_uwb_controlled_front_v1_eight_yaw_v1
+    train_windows: 19418
+    val_windows: 4175
+    heading_aug: uniform_yaw
+    normalization_source: p01_p02_p03_training_windows_only
+    note: Exact uniform-yaw moments recomputed on training windows; p04/p05 remain unrotated and never contribute normalization.
   real_uwb_p01_v1:
     placement_protocol: watch_wrist_phone_pocket_v1
     status: current_training_source

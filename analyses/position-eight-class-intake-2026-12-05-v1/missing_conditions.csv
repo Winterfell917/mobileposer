@@ -1,0 +1,10 @@
+﻿subject,combo,action
+p02,rw_lh,ArmsCrossingAcrossTorso
+p02,rw_lh,BoxingAlternateArms
+p03,lw_lp,ArmsCrossingAcrossTorso
+p03,rw_lp,JumpingJacks
+p03,rw_rh,BothArmRaises
+p04,lw_lp,WavingLeft
+p04,rw_lp,ArmsCrossingAcrossTorso
+p04,rw_rh,RightLegRaises
+p05,lw_lh,WavingRight

@@ -4,8 +4,8 @@
 有效掩码和归一化来源也属于接口。
 
 项目位置范围统一为：**手表左/右手腕；手机左/右手或左/右大腿口袋**，共八组合。
-本文件同时记录新八组合契约与已实现的旧四组合接口；未特别说明的现有 CLI、
-`labels.pt` v3 和 `PosClassifier` 均仍属于旧口袋实现。
+本文件同时记录八组合真实数据链路与旧四组合接口。`build_real_uwb`、`train`、
+`evaluate_real` 按显式位置协议选择；合成、历史分析和级联入口保持旧协议。
 机器可读契约在 [数据登记表](../registry/datasets/real_uwb.yaml) 的 `placement_protocols`，
 决策见 [ADR 0003](adr/0003-eight-placement-contract.md)。
 
@@ -47,6 +47,14 @@
 `meta.json` 保存动作、佩戴组合、group、屏幕朝向、坐标约定和校准来源；
 `quality.json` 保存会话 ID、时间偏移、采样率、最大间隔和校准质量。
 
+受控朝向交付包经 `tools.import_controlled_front_eight` 适配时，确认源 schema 2 已是
+模型坐标、设备与物理标签一致、RMI 合法和 UWB 保持年龄正确后，生成 schema 3 副本。
+所有张量数值保持不变，记录源文件 SHA-256 和转换身份，不能把任意 schema 2 直接改号。
+`meta.uwb_timestamp_basis: clip_relative` 明确表示 UWB 时间戳相对本片段首帧，
+审核年龄为 `grid_time_s - uwb_timestamp_s`；片段开头的负测距时间戳可以是合法历史保持值。
+`time_origin_unix_ns` 保存原始首帧 Unix 纳秒字符串，不把相对值强行转换为大数浮点。
+旧绝对时间协议仍使用 `record_start_unix_s`，两个时间基准不可混用。
+
 ## 标签与槽位
 
 ### 项目目标：`watch_wrist_phone_hand_pocket_v2`（八组合契约）
@@ -80,9 +88,12 @@
 同异侧只比较物理左右：手机标签 0/2 为左、1/3 为右，不能把四类 `y_phone`
 直接与 `y_watch` 做 XOR 后当成手机类别。左右侧正确也不代表手持／口袋类别正确。
 
-新八组合导出和缓存的契约要求声明 `placement_protocol`，并明确每设备的
-`watch_placement`、`phone_placement`，同时记录类序和特征版本。它们是下一版导入器
-必须实现的字段；**本次没有将现有 v3 读取器升级为八组合读取器**。
+八组合读取器要求导出声明 `placement_protocol`，并明确每设备的
+`watch_placement`、`phone_placement` 和完整有序类名。字段可位于 `meta.json` 或
+`labels.pt` 顶层；两处都有时必须一致。八组合要求 schema≥3 的模型坐标
+`acceleration/orientation`，以及 `meta.convention.r_mi_mode: per_device`。
+审核器检查两设备各自的 RMI 为旋转矩阵，不要求两者相等。元数据与 split 示例见
+[接入说明](data_onboarding.md#八组合运行配置与元数据)。
 缺少协议字段的现有四组合记录按旧契约解释；新八组合记录不得省略协议身份。
 
 ### 已实现：`watch_wrist_phone_pocket_v1`（四组合口袋协议）
@@ -158,9 +169,18 @@ watch_logits, phone_logits = model(x)
 现有旧口袋模型输入 `[B,T,C]`，输出两个 `[B,2]` logits。内部为线性投影→ReLU/Dropout→BiLSTM→
 时间均值→两个线性头。当前模型不接收日期、受试者 ID、身高或动作标签。
 
-八组合若沿用双头结构，输出契约须为手表 `[B,2]`、手机 `[B,4]`，联合混淆矩阵为
-8×8。这是待实现的新版本，不是本例模型已支持的参数；现有手机头权重不能直接当作
-四分类头加载。输入的设备数及 IMU+UWB 25 维特征约定不因位置类别扩展自动改变。
+八组合使用同一骨干，构造时增加 `n_phone_classes=4`，输出手表 `[B,2]`、手机 `[B,4]`。
+训练／评测入口使用 `PosClassifier.from_config(cfg)` 验证协议；默认构造仍为手机二分类。
+损失仍是两个头的交叉熵之和；手机头学习完整物理位置，不由手表与同异侧 XOR 推导。
+旧手机头权重不能直接当作四分类头加载，新协议从头训练，不续接旧优化器。
+两设备 IMU+UWB 的 25 维特征、BiLSTM 参数名和时间聚合方式保持不变。
+
+八组合 `evaluate_real` 返回 `cm_watch` 2×2、`cm_phone` 4×4、`cm_joint8` 8×8，
+均为行真实／列预测的窗口数量；另外有手机侧别与位置类型矩阵、各组合 support/recall、
+`by_combo/by_action/by_clip` 和片段投票。无样本类别的比例为 JSON `null`，不是 0%。
+投票使用八类联合预测的众数，平票取较小联合类号。`errors.complete_mirror` 是
+`both_wrong` 的子集，不可把两项相加。当前八类结果不提供旧口袋的初始化延迟指标。
+历史 `evaluate_p02`、多 seed／错误转移和 yaw 视图分析脚本尚未升级八类，不能复用其四类编码。
 
 ## 数据集对象
 
@@ -177,6 +197,14 @@ watch_logits, phone_logits = model(x)
 
 `norm_stats.pt` 至少包含：`mean[C]`、`std[C]`、`input_dim`、`feat_mode`、`use_uwb`、
 `source` 和协议文本。统计只能来自训练窗口。
+
+真实数据缓存还记录`heading_aug`和`phone_orientation_aug`，历史缺省值为`none`。
+`pocket_flip4`仅改变口袋手机的设备安装朝向：`R_MS @ F`，不改变已在模型坐标系中的加速度。
+训练Dataset参数`phone_orientation_aug`控制随机翻转，验证默认`none`。
+`fixed_phone_flip=0/1/2/3`分别是identity/x180/y180/z180，只用于明确指定的固定视图；手持标签2/3不受影响。
+`eval_live_windows(..., phone_flip=0)`默认原样评测；`evaluate_real --phone-flip x180`等非identity参数
+要求独立`--output-dir`，不能覆盖原始验证指标。窗口、标签、UWB和有效性不变。
+独立缓存还包含`augmentation_manifest.json`。实现及物理边界见[ADR 0005](adr/0005-pocket-phone-orientation-augmentation.md)。
 
 ## checkpoint
 
@@ -202,6 +230,12 @@ metrics: {loss, watch_acc, phone_acc, joint_acc}
 根据 25 维输入或相同张量形状认定模型与数据兼容；旧对象缺字段时只按原口袋协议处理。
 
 ## 兼容性规则
+
+2026-12-07新增可选接口：`train.selection`默认`best_joint_acc`，必须有验证数据；
+`fixed_epochs`只用于预先选定轮数的全训练集重训，必须声明`epoch_selection_source`、
+使用空验证集并保存`final.pt`。不填充虚假的验证指标，不允许直接运行模板。
+`evaluate_real --split live --split-manifest <path>`按冻结test-only清单加载，拒绝重复、
+越界路径及混入训练/验证成员；不扫描根目录加载未指定动作。旧命令行为保持不变。
 
 - 稳定入口可以新增可选参数，不应静默改变现有参数含义。
 - 特征顺序、标签编码、窗口身份改变时必须创建新数据/协议版本。

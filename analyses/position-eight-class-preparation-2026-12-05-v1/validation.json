@@ -1,0 +1,52 @@
+{
+  "train": {
+    "windows": 19418,
+    "class_counts": [
+      2591,
+      2866,
+      2587,
+      1979,
+      2769,
+      2695,
+      1843,
+      2088
+    ],
+    "finite_features": true,
+    "untrained_model_forward_backward": true,
+    "heading_aug": "uniform_yaw"
+  },
+  "val": {
+    "windows": 4175,
+    "class_counts": [
+      536,
+      494,
+      593,
+      459,
+      464,
+      573,
+      527,
+      529
+    ],
+    "finite_features": true,
+    "untrained_model_forward_backward": true,
+    "heading_aug": "none"
+  },
+  "test": {
+    "windows": 5282,
+    "class_counts": [
+      725,
+      710,
+      635,
+      637,
+      672,
+      618,
+      655,
+      630
+    ],
+    "finite_features": true,
+    "untrained_model_forward_backward": true,
+    "heading_aug": "none"
+  },
+  "source_files_unchanged": 1584,
+  "training_performed": false
+}

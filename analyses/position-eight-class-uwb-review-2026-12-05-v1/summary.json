@@ -1,0 +1,27 @@
+{
+  "threshold_m": 3,
+  "action": "flag_only_no_filter",
+  "clips": 24,
+  "clips_with_used_high": 17,
+  "windows_with_high": 95,
+  "partition_counts": {
+    "train": {
+      "clips": 8,
+      "windows": 41
+    },
+    "val": {
+      "clips": 7,
+      "windows": 49
+    },
+    "test": {
+      "clips": 2,
+      "windows": 5
+    }
+  },
+  "figures": [
+    "uwb_review_train.png",
+    "uwb_review_val.png",
+    "uwb_review_test.png"
+  ],
+  "interpretation": "Channel agreement is for held samples on a common grid; it is not independent ground truth. Distinct held records are callback identities, not independent window samples."
+}

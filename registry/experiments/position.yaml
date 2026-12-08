@@ -1,9 +1,50 @@
 schema_version: 1
 task: watch_phone_position_classification
-# Every existing experiment below retains the four-combination pocket protocol.
+# Historical experiments retain the four-combination pocket protocol.
 # The expanded project target is defined in registry/datasets/real_uwb.yaml;
 # accepting that contract does not upgrade these historical runs.
 existing_experiments_placement_protocol: watch_wrist_phone_pocket_v1
+eight_class_controlled_front_clean_prepared:
+  id: position-real_uwb-eight-p01p03-p04-yaw-max3m-s42-v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  status: complete
+  source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+  config: configs/position/real_uwb_eight_p01p03_train_p04_val_yaw_max3m_s42_v1.yaml
+  split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_development.json
+  external_test_split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_external_test.json
+  data_cache: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_yaw_v1
+  run_dir: runs/position/position-real_uwb-eight-p01p03-p04-yaw-max3m-s42-v1
+  seed: 42
+  epochs: 60
+  best_epoch: 12
+  checkpoint: runs/position/position-real_uwb-eight-p01p03-p04-yaw-max3m-s42-v1/checkpoints/best_joint_acc.pt
+  validation_metrics: runs/position/position-real_uwb-eight-p01p03-p04-yaw-max3m-s42-v1/evaluations/p04/metrics_real_val.json
+  test_metrics: runs/position/position-real_uwb-eight-p01p03-p04-yaw-max3m-s42-v1/evaluations/p05/metrics_real_live.json
+  validation_joint_acc: 0.7532719340765875
+  test_joint_acc: 0.8332385825279515
+  report: docs/eight_class_clean_evaluation_2026-12-05.md
+  note: Cleaned eight-placement IMU+UWB run. Train p01-p03 (19377 windows), select by p04 joint accuracy (4126 windows), evaluate p05 once (5277 windows). Shared yaw on training only. Single seed; no matched IMU-only or unfiltered training control.
+eight_class_controlled_front_prepared:
+  id: position-real_uwb-eight-p01p03-p04-yaw-s42-v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  status: data_prepared_not_trained
+  source_dataset: real_uwb_controlled_front_v1_eight_server_v1
+  config: configs/position/real_uwb_eight_p01p03_train_p04_val_yaw_s42_v1.yaml
+  split: registry/splits/eight_controlled_front_server_v1_development.json
+  external_test_split: registry/splits/eight_controlled_front_server_v1_external_test.json
+  data_cache: data/processed/position/real_uwb_controlled_front_v1_eight_yaw_v1
+  run_dir: runs/position/position-real_uwb-eight-p01p03-p04-yaw-s42-v1
+  seed: 42
+  note: Prepared input and normalization only. No real training/evaluation scores; UWB range review flags remain in data.
+eight_class_real_template:
+  id: position-real_uwb-eight-class-s42-v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  status: template_not_trained
+  config: configs/position/real_uwb_eight_class_template.yaml
+  source_dataset: null
+  split: null
+  run_dir: runs/position/position-real_uwb-eight-class-s42-v1
+  note: Reserved template identity only; bind a registered dataset and frozen split before running. No weights or real results exist.
 real_uwb_heading_augmentation:
   id: position-real_uwb-yaw-p01-g12_g3-s42-v1
   type: training_window_shared_world_yaw
@@ -111,3 +152,348 @@ synthetic_protocol:
   status: historical
   config: configs/position/split_uwb.yaml
   note: synthetic AMASS/UWB protocol; do not compare as if it were recorded real-UWB data
+
+eight_class_subject_cv:
+  case_gallery: reports/2026-12-06/yaw_only_cases_v2/README.md
+  pose_case_gallery: reports/2026-12-06/yaw_pose_cases_v1/README.md
+  id: position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1
+  status: complete
+  report: docs/eight_class_subject_cv_2026-12-06.md
+  completion: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/completion.json
+  comparison: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/comparison/summary.json
+  test_subject_mean_joint_acc: 0.8289096521850912
+  test_subject_sample_std_joint_acc: 0.09839535780799767
+  test_pooled_joint_acc: 0.8414523974982627
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+  run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1
+  manifest: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/suite_manifest.json
+  seed: 42
+  epochs: 60
+  folds:
+  - fold: 1
+    id: fold01_val-p04_test-p05
+    train_subjects:
+    - p01
+    - p02
+    - p03
+    val_subject: p04
+    test_subject: p05
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold01_val-p04_test-p05
+    reused_baseline: true
+    seed: 42
+    config: configs/position/real_uwb_eight_p01p03_train_p04_val_yaw_max3m_s42_v1.yaml
+    split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_development.json
+    test_split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_external_test.json
+    status: complete
+    best_epoch: 12
+    validation_joint_acc: 0.7532719340765875
+    test_joint_acc: 0.8332385825279515
+    checkpoint: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold01_val-p04_test-p05/checkpoints/best_joint_acc.pt
+    validation_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold01_val-p04_test-p05/evaluations/p04/metrics_real_val.json
+    test_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold01_val-p04_test-p05/evaluations/p05/metrics_real_live.json
+  - fold: 2
+    id: fold02_val-p05_test-p01
+    train_subjects:
+    - p02
+    - p03
+    - p04
+    val_subject: p05
+    test_subject: p01
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold02_val-p05_test-p01
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_subject_cv_fold02_val-p05_test-p01_s42_v1.yaml
+    split: registry/splits/eight_max3m_subject_cv_s42_v1_fold02_val-p05_test-p01.json
+    test_split: registry/splits/eight_max3m_subject_cv_s42_v1_fold02_val-p05_test-p01_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development/clips/p01
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_s42_v1/fold02_val-p05_test-p01
+    status: complete
+    best_epoch: 16
+    validation_joint_acc: 0.8823194997157476
+    test_joint_acc: 0.8986970301678601
+    checkpoint: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold02_val-p05_test-p01/checkpoints/best_joint_acc.pt
+    validation_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold02_val-p05_test-p01/evaluations/p05/metrics_real_val.json
+    test_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold02_val-p05_test-p01/evaluations/p01/metrics_real_live.json
+  - fold: 3
+    id: fold03_val-p01_test-p02
+    train_subjects:
+    - p03
+    - p04
+    - p05
+    val_subject: p01
+    test_subject: p02
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold03_val-p01_test-p02
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_subject_cv_fold03_val-p01_test-p02_s42_v1.yaml
+    split: registry/splits/eight_max3m_subject_cv_s42_v1_fold03_val-p01_test-p02.json
+    test_split: registry/splits/eight_max3m_subject_cv_s42_v1_fold03_val-p01_test-p02_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development/clips/p02
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_s42_v1/fold03_val-p01_test-p02
+    status: complete
+    best_epoch: 42
+    validation_joint_acc: 0.9040967249677192
+    test_joint_acc: 0.7950947990954949
+    checkpoint: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold03_val-p01_test-p02/checkpoints/best_joint_acc.pt
+    validation_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold03_val-p01_test-p02/evaluations/p01/metrics_real_val.json
+    test_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold03_val-p01_test-p02/evaluations/p02/metrics_real_live.json
+  - fold: 4
+    id: fold04_val-p02_test-p03
+    train_subjects:
+    - p01
+    - p04
+    - p05
+    val_subject: p02
+    test_subject: p03
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold04_val-p02_test-p03
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_subject_cv_fold04_val-p02_test-p03_s42_v1.yaml
+    split: registry/splits/eight_max3m_subject_cv_s42_v1_fold04_val-p02_test-p03.json
+    test_split: registry/splits/eight_max3m_subject_cv_s42_v1_fold04_val-p02_test-p03_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development/clips/p03
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_s42_v1/fold04_val-p02_test-p03
+    status: complete
+    best_epoch: 42
+    validation_joint_acc: 0.8938945903635415
+    test_joint_acc: 0.9350166373067137
+    checkpoint: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold04_val-p02_test-p03/checkpoints/best_joint_acc.pt
+    validation_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold04_val-p02_test-p03/evaluations/p02/metrics_real_val.json
+    test_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold04_val-p02_test-p03/evaluations/p03/metrics_real_live.json
+  - fold: 5
+    id: fold05_val-p03_test-p04
+    train_subjects:
+    - p01
+    - p02
+    - p05
+    val_subject: p03
+    test_subject: p04
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold05_val-p03_test-p04
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_subject_cv_fold05_val-p03_test-p04_s42_v1.yaml
+    split: registry/splits/eight_max3m_subject_cv_s42_v1_fold05_val-p03_test-p04.json
+    test_split: registry/splits/eight_max3m_subject_cv_s42_v1_fold05_val-p03_test-p04_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development/clips/p04
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_s42_v1/fold05_val-p03_test-p04
+    status: complete
+    best_epoch: 55
+    validation_joint_acc: 0.9491094147582697
+    test_joint_acc: 0.6825012118274357
+    checkpoint: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold05_val-p03_test-p04/checkpoints/best_joint_acc.pt
+    validation_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold05_val-p03_test-p04/evaluations/p03/metrics_real_val.json
+    test_metrics: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold05_val-p03_test-p04/evaluations/p04/metrics_real_live.json
+  note: Each subject is test once and validation once; not exhaustive nested CV. No
+    random window split. Former p05 test may train other folds; the original test
+    result remains unchanged.
+
+eight_class_phoneflip_cv:
+  id: eight-subject-cv-yaw-phoneflip4-s42-v1
+  status: trained_and_evaluated
+  report: docs/eight_class_phoneflip_evaluation_2026-12-06.md
+  completion: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/completion.json
+  comparison: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/comparison/summary.json
+  raw_test_subject_equal_joint_acc: 0.7910565658701152
+  baseline_raw_test_subject_equal_joint_acc: 0.8289096521850912
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1
+  manifest: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/suite_manifest.json
+  seed: 42
+  epochs: 60
+  folds:
+  - fold: 1
+    id: fold01_val-p04_test-p05
+    train_subjects:
+    - p01
+    - p02
+    - p03
+    val_subject: p04
+    test_subject: p05
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/fold01_val-p04_test-p05
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_yaw_phoneflip4_fold01_val-p04_test-p05_s42_v1.yaml
+    split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_development.json
+    test_split: registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_external_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/external_test
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_phoneflip4_s42_v1/fold01_val-p04_test-p05
+    baseline_config: configs/position/real_uwb_eight_p01p03_train_p04_val_yaw_max3m_s42_v1.yaml
+    baseline_run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold01_val-p04_test-p05
+  - fold: 2
+    id: fold02_val-p05_test-p01
+    train_subjects:
+    - p02
+    - p03
+    - p04
+    val_subject: p05
+    test_subject: p01
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/fold02_val-p05_test-p01
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_yaw_phoneflip4_fold02_val-p05_test-p01_s42_v1.yaml
+    split: registry/splits/eight_max3m_subject_cv_s42_v1_fold02_val-p05_test-p01.json
+    test_split: registry/splits/eight_max3m_subject_cv_s42_v1_fold02_val-p05_test-p01_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development/clips/p01
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_phoneflip4_s42_v1/fold02_val-p05_test-p01
+    baseline_config: configs/position/real_uwb_eight_subject_cv_fold02_val-p05_test-p01_s42_v1.yaml
+    baseline_run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold02_val-p05_test-p01
+  - fold: 3
+    id: fold03_val-p01_test-p02
+    train_subjects:
+    - p03
+    - p04
+    - p05
+    val_subject: p01
+    test_subject: p02
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/fold03_val-p01_test-p02
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_yaw_phoneflip4_fold03_val-p01_test-p02_s42_v1.yaml
+    split: registry/splits/eight_max3m_subject_cv_s42_v1_fold03_val-p01_test-p02.json
+    test_split: registry/splits/eight_max3m_subject_cv_s42_v1_fold03_val-p01_test-p02_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development/clips/p02
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_phoneflip4_s42_v1/fold03_val-p01_test-p02
+    baseline_config: configs/position/real_uwb_eight_subject_cv_fold03_val-p01_test-p02_s42_v1.yaml
+    baseline_run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold03_val-p01_test-p02
+  - fold: 4
+    id: fold04_val-p02_test-p03
+    train_subjects:
+    - p01
+    - p04
+    - p05
+    val_subject: p02
+    test_subject: p03
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/fold04_val-p02_test-p03
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_yaw_phoneflip4_fold04_val-p02_test-p03_s42_v1.yaml
+    split: registry/splits/eight_max3m_subject_cv_s42_v1_fold04_val-p02_test-p03.json
+    test_split: registry/splits/eight_max3m_subject_cv_s42_v1_fold04_val-p02_test-p03_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development/clips/p03
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_phoneflip4_s42_v1/fold04_val-p02_test-p03
+    baseline_config: configs/position/real_uwb_eight_subject_cv_fold04_val-p02_test-p03_s42_v1.yaml
+    baseline_run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold04_val-p02_test-p03
+  - fold: 5
+    id: fold05_val-p03_test-p04
+    train_subjects:
+    - p01
+    - p02
+    - p05
+    val_subject: p03
+    test_subject: p04
+    run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/yaw_phoneflip4_s42_v1/fold05_val-p03_test-p04
+    reused_baseline: false
+    seed: 42
+    config: configs/position/real_uwb_eight_yaw_phoneflip4_fold05_val-p03_test-p04_s42_v1.yaml
+    split: registry/splits/eight_max3m_subject_cv_s42_v1_fold05_val-p03_test-p04.json
+    test_split: registry/splits/eight_max3m_subject_cv_s42_v1_fold05_val-p03_test-p04_test.json
+    test_root: data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/development/clips/p04
+    data_cache: data/processed/position/eight_max3m_subject_cv_yaw_phoneflip4_s42_v1/fold05_val-p03_test-p04
+    baseline_config: configs/position/real_uwb_eight_subject_cv_fold05_val-p03_test-p04_s42_v1.yaml
+    baseline_run_dir: runs/position/position-real_uwb-eight-subject-cv-yaw-max3m-s42-v1/fold05_val-p03_test-p04
+  note: Same original folds and windows; only pocket phone orientation augmented;
+    no changes to hand remount, model, optimizer, raw UWB or labels.
+
+eight_p1235_generalization_yaw_20261207_v1:
+  id: position-eight-p1235-generalization-yaw-s42-20261207-v1
+  status: complete
+  run_dir: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1
+  manifest: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/suite_approved_manifest.json
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+  boundary_subject: p04
+  seed: 42
+  report: docs/eight_p1235_generalization_2026-12-07.md
+  completion: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/completion.json
+  summary: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/comparison/summary.json
+  same_action_subject_mean_joint_acc: 0.8591111861098992
+
+eight_p1235_wave_leg_jump_yaw_20261207_v1:
+  id: eight_p1235_wave_leg_jump_yaw_20261207_v1
+  status: complete
+  run_dir: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/wave_leg_jump
+  manifest: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/wave_leg_jump/suite_manifest.json
+  source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  seed: 42
+  held_actions:
+  - WavingLeft
+  - WavingRight
+  - LeftLegRaises
+  - RightLegRaises
+  - JumpingJacks
+  boundary_subject: p04
+  report: docs/eight_p1235_generalization_2026-12-07.md
+
+eight_p1235_action_groups_yaw_20261207_v2:
+  id: eight_p1235_action_groups_yaw_20261207_v2
+  status: complete
+  run_dir: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2
+  manifest: runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/suite_manifest.json
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+  seed: 42
+  groups: 8
+  outer_models: 32
+  reused_models: 8
+  new_models: 24
+  boundary_subject: p04
+  report: docs/eight_action_group_generalization_2026-12-07.md
+
+eight_action_diagnostics_20261207_v1:
+  id: position-eight-action-diagnostics-20261207-v1
+  status: complete
+  analysis_dir: analyses/position-eight-action-diagnostics-20261207-v1
+  source_experiment: eight_p1235_action_groups_yaw_20261207_v2
+  source_dataset: real_uwb_controlled_front_v1_eight_max3m_v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  seed: 42
+  new_training_runs: 0
+  frozen_models_inferred: 36
+  primary_clips: 451
+  primary_windows: 24654
+  report: docs/eight_action_group_generalization_2026-12-07.md
+  entrypoint: tools/diagnose_eight_action_groups.py
+  completion: analyses/position-eight-action-diagnostics-20261207-v1/completion.json
+  note: Paired predictions and feature diagnostics; reproduces original per-clip confusion matrices; descriptive associations are not causal proof.
+
+eight_jumping_jacks_curves_20261207_v1:
+  id: eight-jumping-jacks-curves-20261207-v1
+  status: complete
+  analysis_dir: analyses/position-eight-action-diagnostics-20261207-v1/jumping_jacks_curves_v1
+  source_experiment: eight_action_diagnostics_20261207_v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  primary_clips: 45
+  primary_windows: 1580
+  comparison_figures: 5
+  entrypoint: tools/render_jumping_jacks_diagnostics.py
+  report: docs/eight_action_group_generalization_2026-12-07.md
+  note: Frozen prediction rendering only; five shared-time-axis rows per recording; paired recordings are not phase-aligned.
+
+eight_same_action_confusions_20261207_v1:
+  id: position-eight-same-action-confusions-20261207-v1
+  status: complete
+  analysis_dir: analyses/position-eight-same-action-confusions-20261207-v1
+  source_experiment: eight_p1235_generalization_yaw_20261207_v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  primary_clips: 451
+  primary_windows: 24654
+  entrypoint: tools/analyze_same_action_confusions.py
+  report: docs/eight_action_group_generalization_2026-12-07.md
+  note: Same-action four-fold test confusion counts; p04 matrices separately displayed, never pooled with primary test.
+
+eight_same_action_report_cases_20261207_v1:
+  id: eight-same-action-report-cases-20261207-v1
+  status: complete
+  report_dir: report20261207/position_cases_v1
+  source_experiment: eight_p1235_generalization_yaw_20261207_v1
+  source_analysis: eight_action_diagnostics_20261207_v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  success_clips: 4
+  error_clips: 6
+  matched_control_clips: 6
+  paired_figures: 6
+  entrypoint: tools/render_same_action_report_cases.py
+  report: docs/eight_action_group_generalization_2026-12-07.md
+  note: User-requested meeting directory; frozen same-action predictions, same-person/action/repeat real target-placement controls; yaw only, no action holdout or phone augmentation.

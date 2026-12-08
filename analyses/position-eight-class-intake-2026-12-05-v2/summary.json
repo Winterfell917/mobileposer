@@ -1,0 +1,1159 @@
+{
+  "root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/eight_class_v1",
+  "files_checked": 1584,
+  "hash_errors": [],
+  "unregistered_clip_files": [],
+  "errors": [],
+  "by_subject": [
+    {
+      "subject": "p01",
+      "partition": "train",
+      "clips": 158,
+      "windows": 8525,
+      "possible_windows": 8852,
+      "seconds": 4852.3,
+      "valid_seconds": 4827.233333333333
+    },
+    {
+      "subject": "p02",
+      "partition": "train",
+      "clips": 137,
+      "windows": 5784,
+      "possible_windows": 6280,
+      "seconds": 3511.7000000000007,
+      "valid_seconds": 3483.1333333333337
+    },
+    {
+      "subject": "p03",
+      "partition": "train",
+      "clips": 77,
+      "windows": 5109,
+      "possible_windows": 5303,
+      "seconds": 2864.133333333333,
+      "valid_seconds": 2856.933333333333
+    },
+    {
+      "subject": "p04",
+      "partition": "val",
+      "clips": 77,
+      "windows": 4175,
+      "possible_windows": 4580,
+      "seconds": 2500.9666666666667,
+      "valid_seconds": 2486.7999999999997
+    },
+    {
+      "subject": "p05",
+      "partition": "test",
+      "clips": 79,
+      "windows": 5282,
+      "possible_windows": 5379,
+      "seconds": 2903.7666666666664,
+      "valid_seconds": 2898.333333333333
+    }
+  ],
+  "by_partition": [
+    {
+      "partition": "test",
+      "clips": 79,
+      "windows": 5282,
+      "possible_windows": 5379,
+      "seconds": 2903.7666666666664,
+      "valid_seconds": 2898.333333333333
+    },
+    {
+      "partition": "train",
+      "clips": 372,
+      "windows": 19418,
+      "possible_windows": 20435,
+      "seconds": 11228.133333333322,
+      "valid_seconds": 11167.299999999994
+    },
+    {
+      "partition": "val",
+      "clips": 77,
+      "windows": 4175,
+      "possible_windows": 4580,
+      "seconds": 2500.9666666666667,
+      "valid_seconds": 2486.7999999999997
+    }
+  ],
+  "by_subject_combo": [
+    {
+      "subject": "p01",
+      "combo": "lw_lh",
+      "clips": 10,
+      "windows": 1112,
+      "possible_windows": 1118,
+      "seconds": 586.0333333333334,
+      "valid_seconds": 585.8666666666668
+    },
+    {
+      "subject": "p01",
+      "combo": "lw_lp",
+      "clips": 28,
+      "windows": 1008,
+      "possible_windows": 1053,
+      "seconds": 601.8666666666666,
+      "valid_seconds": 587.3333333333333
+    },
+    {
+      "subject": "p01",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 823,
+      "possible_windows": 934,
+      "seconds": 494.36666666666673,
+      "valid_seconds": 491.3333333333333
+    },
+    {
+      "subject": "p01",
+      "combo": "lw_rp",
+      "clips": 30,
+      "windows": 1317,
+      "possible_windows": 1421,
+      "seconds": 789.7333333333335,
+      "valid_seconds": 785.4666666666668
+    },
+    {
+      "subject": "p01",
+      "combo": "rw_lh",
+      "clips": 10,
+      "windows": 831,
+      "possible_windows": 874,
+      "seconds": 463.8333333333333,
+      "valid_seconds": 461.16666666666663
+    },
+    {
+      "subject": "p01",
+      "combo": "rw_lp",
+      "clips": 30,
+      "windows": 1329,
+      "possible_windows": 1347,
+      "seconds": 755.2666666666668,
+      "valid_seconds": 754.8666666666667
+    },
+    {
+      "subject": "p01",
+      "combo": "rw_rh",
+      "clips": 10,
+      "windows": 842,
+      "possible_windows": 842,
+      "seconds": 447.8333333333333,
+      "valid_seconds": 447.8333333333333
+    },
+    {
+      "subject": "p01",
+      "combo": "rw_rp",
+      "clips": 30,
+      "windows": 1263,
+      "possible_windows": 1263,
+      "seconds": 713.3666666666667,
+      "valid_seconds": 713.3666666666667
+    },
+    {
+      "subject": "p02",
+      "combo": "lw_lh",
+      "clips": 10,
+      "windows": 802,
+      "possible_windows": 802,
+      "seconds": 428.80000000000007,
+      "valid_seconds": 428.80000000000007
+    },
+    {
+      "subject": "p02",
+      "combo": "lw_lp",
+      "clips": 30,
+      "windows": 906,
+      "possible_windows": 980,
+      "seconds": 568.7333333333333,
+      "valid_seconds": 560.6333333333334
+    },
+    {
+      "subject": "p02",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 503,
+      "possible_windows": 704,
+      "seconds": 379.8,
+      "valid_seconds": 371.73333333333335
+    },
+    {
+      "subject": "p02",
+      "combo": "lw_rp",
+      "clips": 29,
+      "windows": 825,
+      "possible_windows": 916,
+      "seconds": 537.6333333333333,
+      "valid_seconds": 530.1
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_lh",
+      "clips": 8,
+      "windows": 467,
+      "possible_windows": 531,
+      "seconds": 287.0,
+      "valid_seconds": 284.0333333333333
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_lp",
+      "clips": 30,
+      "windows": 790,
+      "possible_windows": 850,
+      "seconds": 507.4666666666666,
+      "valid_seconds": 505.6666666666666
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_rh",
+      "clips": 10,
+      "windows": 708,
+      "possible_windows": 708,
+      "seconds": 380.8666666666667,
+      "valid_seconds": 380.8666666666667
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_rp",
+      "clips": 10,
+      "windows": 783,
+      "possible_windows": 789,
+      "seconds": 421.4,
+      "valid_seconds": 421.3
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_lh",
+      "clips": 10,
+      "windows": 673,
+      "possible_windows": 681,
+      "seconds": 367.4333333333334,
+      "valid_seconds": 366.70000000000005
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_lp",
+      "clips": 9,
+      "windows": 677,
+      "possible_windows": 677,
+      "seconds": 363.9333333333333,
+      "valid_seconds": 363.9333333333333
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 653,
+      "possible_windows": 723,
+      "seconds": 388.9,
+      "valid_seconds": 386.50000000000006
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_rp",
+      "clips": 10,
+      "windows": 724,
+      "possible_windows": 761,
+      "seconds": 408.4666666666667,
+      "valid_seconds": 406.9333333333334
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_lh",
+      "clips": 10,
+      "windows": 545,
+      "possible_windows": 604,
+      "seconds": 329.2333333333333,
+      "valid_seconds": 327.5333333333333
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_lp",
+      "clips": 9,
+      "windows": 650,
+      "possible_windows": 670,
+      "seconds": 359.29999999999995,
+      "valid_seconds": 358.4666666666667
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_rh",
+      "clips": 9,
+      "windows": 538,
+      "possible_windows": 538,
+      "seconds": 294.5666666666667,
+      "valid_seconds": 294.5666666666667
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_rp",
+      "clips": 10,
+      "windows": 649,
+      "possible_windows": 649,
+      "seconds": 352.3,
+      "valid_seconds": 352.3
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_lh",
+      "clips": 10,
+      "windows": 593,
+      "possible_windows": 600,
+      "seconds": 327.23333333333335,
+      "valid_seconds": 326.6333333333333
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_lp",
+      "clips": 9,
+      "windows": 536,
+      "possible_windows": 552,
+      "seconds": 300.96666666666664,
+      "valid_seconds": 300.4
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 459,
+      "possible_windows": 590,
+      "seconds": 322.6333333333333,
+      "valid_seconds": 317.16666666666663
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_rp",
+      "clips": 10,
+      "windows": 494,
+      "possible_windows": 608,
+      "seconds": 331.4,
+      "valid_seconds": 328.59999999999997
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_lh",
+      "clips": 10,
+      "windows": 527,
+      "possible_windows": 580,
+      "seconds": 317.4666666666667,
+      "valid_seconds": 315.26666666666665
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_lp",
+      "clips": 9,
+      "windows": 464,
+      "possible_windows": 536,
+      "seconds": 292.7,
+      "valid_seconds": 290.3
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_rh",
+      "clips": 9,
+      "windows": 529,
+      "possible_windows": 529,
+      "seconds": 288.8333333333333,
+      "valid_seconds": 288.8333333333333
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_rp",
+      "clips": 10,
+      "windows": 573,
+      "possible_windows": 585,
+      "seconds": 319.7333333333333,
+      "valid_seconds": 319.59999999999997
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_lh",
+      "clips": 9,
+      "windows": 635,
+      "possible_windows": 635,
+      "seconds": 342.0666666666666,
+      "valid_seconds": 342.0666666666666
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_lp",
+      "clips": 10,
+      "windows": 725,
+      "possible_windows": 731,
+      "seconds": 392.4333333333333,
+      "valid_seconds": 392.23333333333335
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 637,
+      "possible_windows": 693,
+      "seconds": 373.23333333333335,
+      "valid_seconds": 370.6333333333333
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_rp",
+      "clips": 10,
+      "windows": 710,
+      "possible_windows": 710,
+      "seconds": 381.56666666666666,
+      "valid_seconds": 381.56666666666666
+    },
+    {
+      "subject": "p05",
+      "combo": "rw_lh",
+      "clips": 10,
+      "windows": 655,
+      "possible_windows": 669,
+      "seconds": 361.23333333333323,
+      "valid_seconds": 360.2
+    },
+    {
+      "subject": "p05",
+      "combo": "rw_lp",
+      "clips": 10,
+      "windows": 672,
+      "possible_windows": 672,
+      "seconds": 363.8333333333333,
+      "valid_seconds": 363.8333333333333
+    },
+    {
+      "subject": "p05",
+      "combo": "rw_rh",
+      "clips": 10,
+      "windows": 630,
+      "possible_windows": 636,
+      "seconds": 345.0,
+      "valid_seconds": 344.93333333333334
+    },
+    {
+      "subject": "p05",
+      "combo": "rw_rp",
+      "clips": 10,
+      "windows": 618,
+      "possible_windows": 633,
+      "seconds": 344.4,
+      "valid_seconds": 342.8666666666667
+    }
+  ],
+  "actions": [
+    "ArmsCrossingAcrossTorso",
+    "BothArmRaises",
+    "BoxingAlternateArms",
+    "JumpingJacks",
+    "LeftLegRaises",
+    "RightLegRaises",
+    "Squats",
+    "WalkingStraight",
+    "WavingLeft",
+    "WavingRight"
+  ],
+  "missing_subject_combo_action": [
+    {
+      "subject": "p02",
+      "combo": "rw_lh",
+      "action": "ArmsCrossingAcrossTorso"
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_lh",
+      "action": "BoxingAlternateArms"
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_lp",
+      "action": "ArmsCrossingAcrossTorso"
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_lp",
+      "action": "JumpingJacks"
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_rh",
+      "action": "BothArmRaises"
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_lp",
+      "action": "WavingLeft"
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_lp",
+      "action": "ArmsCrossingAcrossTorso"
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_rh",
+      "action": "RightLegRaises"
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_lh",
+      "action": "WavingRight"
+    }
+  ],
+  "loader_compatibility": {
+    "eight-class exports require schema >= 3 model-frame acceleration/orientation": 528
+  },
+  "split_paths": {
+    "development": {
+      "delivered_source_root": "D:\\Lc\\studying\\Mocap\\AppleLive\\MocapLive\\mobileposer\\data\\new_datasets\\pos_train_eight_v2\\development",
+      "server_source_root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/eight_class_v1/development",
+      "backslash_clip_paths": 449
+    },
+    "external_test": {
+      "delivered_source_root": "D:\\Lc\\studying\\Mocap\\AppleLive\\MocapLive\\mobileposer\\data\\new_datasets\\pos_train_eight_v2\\external_test",
+      "server_source_root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/eight_class_v1/external_test",
+      "backslash_clip_paths": 79
+    }
+  },
+  "window_caches": {
+    "development": {
+      "windows_equal": false,
+      "window_multisets_equal": true,
+      "cached_duplicate_windows": 0,
+      "missing_windows": [],
+      "unexpected_windows": [],
+      "clip_order_equal": true,
+      "cached_windows": 23593,
+      "recomputed_windows": 23593,
+      "index_fields": [
+        "clip_dirs",
+        "windows",
+        "window_len",
+        "stride"
+      ]
+    },
+    "external_test": {
+      "windows_equal": true,
+      "window_multisets_equal": true,
+      "cached_duplicate_windows": 0,
+      "missing_windows": [],
+      "unexpected_windows": [],
+      "clip_order_equal": true,
+      "cached_windows": 5282,
+      "recomputed_windows": 5282,
+      "index_fields": [
+        "clip_dirs",
+        "windows",
+        "window_len",
+        "stride"
+      ]
+    }
+  },
+  "normalization": {
+    "test_equals_train": true,
+    "delivered_stats_fields": [
+      "mean",
+      "std"
+    ],
+    "none": {
+      "mean_max_abs_diff": 1.5898332095254375e-08,
+      "std_max_abs_diff": 2.4933291653539413e-08
+    },
+    "uniform_yaw": {
+      "mean_max_abs_diff": 0.5358704924583435,
+      "std_max_abs_diff": 0.25358696724263596
+    }
+  },
+  "excluded": [
+    {
+      "key": "p01/lw_lp/RightLegRaises/g02",
+      "session_id": "2AB48FD9-06A6-413A-9221-EE173D191C9C",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p01/lw_lp/RightLegRaises/g03",
+      "session_id": "63DA563B-FF1D-4C6F-B52A-DC48BBAC8E3E",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p02/lw_rp/ArmsCrossingAcrossTorso/g01",
+      "session_id": "E0FA6369-50AC-4681-9060-D56B6A36567F",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p03/lw_lp/ArmsCrossingAcrossTorso/g01",
+      "session_id": "8D17ABFC-B051-4FC3-9870-186F4C3D1EC9",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p03/rw_lp/JumpingJacks/g01",
+      "session_id": "C02426A3-6DFB-417E-BA73-79B2D10909F7",
+      "reason": "iphone: Unix/monotonic clock discontinuity; split recording"
+    },
+    {
+      "key": "p03/rw_rh/BothArmRaises/g01",
+      "session_id": "72401E70-D138-40AD-B58D-84D839244444",
+      "reason": "Invalid UWB or time grid"
+    },
+    {
+      "key": "p04/lw_lp/WavingLeft/g01",
+      "session_id": "C24587E5-48A4-4FC5-90C1-D104247097B3",
+      "reason": "incomplete_recording"
+    },
+    {
+      "key": "p04/rw_lp/ArmsCrossingAcrossTorso/g01",
+      "session_id": "5387D31B-1D0A-49AE-83EB-B0D64242E7D7",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p04/rw_rh/RightLegRaises/g01",
+      "session_id": "049AA098-095F-4D5A-B062-B00A42698CF8",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p05/lw_lh/WavingRight/g01",
+      "session_id": "6199E5A7-ACE2-49AD-BD1D-7D20D4E63ED9",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p02/rw_lh/ArmsCrossingAcrossTorso/g01",
+      "session_id": "6E6FD813-16E6-4994-A8F3-97DDAAD8899E",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p02/rw_lh/BoxingAlternateArms/g01",
+      "session_id": "0AFD6B18-FB9A-4844-AFDB-7D5B7BA84AF3",
+      "reason": "No complete IMU + UWB window"
+    }
+  ],
+  "cross_partition_overlap": {
+    "train/val": {
+      "subjects": [],
+      "sessions": [],
+      "label_hashes": []
+    },
+    "train/test": {
+      "subjects": [],
+      "sessions": [],
+      "label_hashes": []
+    },
+    "val/test": {
+      "subjects": [],
+      "sessions": [],
+      "label_hashes": []
+    }
+  },
+  "extrema": {
+    "seconds": {
+      "min": 10.6,
+      "max": 86.7
+    },
+    "uwb_min": {
+      "min": 0.0005995848914608359,
+      "max": 1.1790837049484253
+    },
+    "uwb_max": {
+      "min": 0.12531325221061707,
+      "max": 4.606311321258545
+    },
+    "uwb_age_min": {
+      "min": 2.559999998652529e-07,
+      "max": 0.004492543999999654
+    },
+    "uwb_age_max": {
+      "min": 0.1463807999999993,
+      "max": 0.49997764300000114
+    },
+    "rotation_error": {
+      "min": 7.609348218196033e-08,
+      "max": 1.0375623638037013e-07
+    },
+    "calibration_gravity_p95_max_deg": {
+      "min": 0.04709759897863875,
+      "max": 0.45465546707519783
+    },
+    "watch_hz": {
+      "min": 49.9350843899347,
+      "max": 49.947555067640735
+    },
+    "phone_hz": {
+      "min": 99.81036030351106,
+      "max": 99.89012088216094
+    }
+  },
+  "clock_accuracy_verified_clips": 0,
+  "uwb_review": {
+    "threshold_m": 3.0,
+    "purpose": "Review flag only, not a validated exclusion threshold; kept all supplied data unchanged.",
+    "clips_with_valid_gt3": 24,
+    "clips_with_used_gt3": 17,
+    "valid_frames_gt3": 1071,
+    "used_frames_gt3": 332,
+    "windows_gt3": 95,
+    "worst_clips": [
+      {
+        "path": "development/clips/p02/lw_rp/LeftLegRaises_lw_rp_screen_in_g02",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "lw_rp",
+        "action": "LeftLegRaises",
+        "repeat": 2,
+        "schema": 2,
+        "frames": 567,
+        "seconds": 18.9,
+        "valid_seconds": 17.0,
+        "windows": 19,
+        "possible_windows": 32,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.8994708994708994,
+        "uwb_min": 0.558513343334198,
+        "uwb_max": 4.606311321258545,
+        "uwb_mean": 1.0561665296554565,
+        "uwb_gt3_valid_frames": 42,
+        "uwb_gt3_used_frames": 0,
+        "uwb_gt3_windows": 0,
+        "uwb_used_frames": 360,
+        "uwb_age_min": 9.787699999996846e-05,
+        "uwb_age_max": 0.4995357870000001,
+        "rotation_error": 8.063901113519734e-08,
+        "calibration_gravity_p95_max_deg": 0.17476653189873192,
+        "session": "CCA2A3A0-786F-49BE-8454-7CFBB2EE2EB7",
+        "clock_verified": false,
+        "watch_hz": 49.93757802795194,
+        "phone_hz": 99.82032340932903
+      },
+      {
+        "path": "development/clips/p04/lw_rh/WavingLeft_lw_rh_handheld_g01",
+        "partition": "val",
+        "subject": "p04",
+        "combo": "lw_rh",
+        "action": "WavingLeft",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 908,
+        "seconds": 30.266666666666666,
+        "valid_seconds": 26.766666666666666,
+        "windows": 3,
+        "possible_windows": 55,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.8843612334801763,
+        "uwb_min": 0.8804904222488403,
+        "uwb_max": 4.448620319366455,
+        "uwb_mean": 2.398731231689453,
+        "uwb_gt3_valid_frames": 298,
+        "uwb_gt3_used_frames": 9,
+        "uwb_gt3_windows": 3,
+        "uwb_used_frames": 120,
+        "uwb_age_min": 0.000123050999999208,
+        "uwb_age_max": 0.49972957900000026,
+        "rotation_error": 8.117460859047299e-08,
+        "calibration_gravity_p95_max_deg": 0.17732641855305445,
+        "session": "067F7F17-89E6-4535-9E20-F8CA077085D2",
+        "clock_verified": false,
+        "watch_hz": 49.93757802795194,
+        "phone_hz": 99.84025573433577
+      },
+      {
+        "path": "development/clips/p02/rw_lh/WavingRight_rw_lh_handheld_g01",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "rw_lh",
+        "action": "WavingRight",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 1050,
+        "seconds": 35.0,
+        "valid_seconds": 32.56666666666667,
+        "windows": 17,
+        "possible_windows": 65,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9304761904761905,
+        "uwb_min": 1.1527019739151,
+        "uwb_max": 4.338296890258789,
+        "uwb_mean": 1.8592630624771118,
+        "uwb_gt3_valid_frames": 119,
+        "uwb_gt3_used_frames": 69,
+        "uwb_gt3_windows": 12,
+        "uwb_used_frames": 555,
+        "uwb_age_min": 3.39629999999147e-05,
+        "uwb_age_max": 0.4995956909999997,
+        "rotation_error": 8.754810809641356e-08,
+        "calibration_gravity_p95_max_deg": 0.23163208579763156,
+        "session": "1866BE3A-39A0-409F-B10A-BD2A865F26AD",
+        "clock_verified": false,
+        "watch_hz": 49.93757803248807,
+        "phone_hz": 99.84025573433577
+      },
+      {
+        "path": "external_test/clips/p05/lw_rh/WavingLeft_lw_rh_handheld_g01",
+        "partition": "test",
+        "subject": "p05",
+        "combo": "lw_rh",
+        "action": "WavingLeft",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 1061,
+        "seconds": 35.36666666666667,
+        "valid_seconds": 33.06666666666667,
+        "windows": 25,
+        "possible_windows": 65,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9349670122525919,
+        "uwb_min": 0.6616419553756714,
+        "uwb_max": 4.215381622314453,
+        "uwb_mean": 1.8885498046875,
+        "uwb_gt3_valid_frames": 77,
+        "uwb_gt3_used_frames": 21,
+        "uwb_gt3_windows": 4,
+        "uwb_used_frames": 600,
+        "uwb_age_min": 7.125300000154766e-05,
+        "uwb_age_max": 0.49824008499999906,
+        "rotation_error": 9.795135402779209e-08,
+        "calibration_gravity_p95_max_deg": 0.2666959493251133,
+        "session": "0E52F56B-53E2-4885-953A-F9E4BA65D59D",
+        "clock_verified": false,
+        "watch_hz": 49.94007191049761,
+        "phone_hz": 99.86019573096156
+      },
+      {
+        "path": "development/clips/p02/rw_lp/JumpingJacks_rw_lp_screen_in_g02",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "rw_lp",
+        "action": "JumpingJacks",
+        "repeat": 2,
+        "schema": 2,
+        "frames": 327,
+        "seconds": 10.9,
+        "valid_seconds": 10.6,
+        "windows": 3,
+        "possible_windows": 16,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9724770642201835,
+        "uwb_min": 0.5771004557609558,
+        "uwb_max": 4.0525946617126465,
+        "uwb_mean": 1.7612260580062866,
+        "uwb_gt3_valid_frames": 69,
+        "uwb_gt3_used_frames": 18,
+        "uwb_gt3_windows": 2,
+        "uwb_used_frames": 120,
+        "uwb_age_min": 8.70399999985949e-06,
+        "uwb_age_max": 0.49379498700000024,
+        "rotation_error": 8.380358140769317e-08,
+        "calibration_gravity_p95_max_deg": 0.19755210566789344,
+        "session": "7EA6FA94-4EE2-4EFE-9308-E77C6D8AE74E",
+        "clock_verified": false,
+        "watch_hz": 49.94007191049761,
+        "phone_hz": 99.82032340932903
+      },
+      {
+        "path": "development/clips/p04/rw_lp/WavingRight_rw_lp_screen_in_g01",
+        "partition": "val",
+        "subject": "p04",
+        "combo": "rw_lp",
+        "action": "WavingRight",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 1009,
+        "seconds": 33.63333333333333,
+        "valid_seconds": 32.43333333333333,
+        "windows": 33,
+        "possible_windows": 62,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9643211100099108,
+        "uwb_min": 0.7395880222320557,
+        "uwb_max": 4.036705493927002,
+        "uwb_mean": 1.7402632236480713,
+        "uwb_gt3_valid_frames": 103,
+        "uwb_gt3_used_frames": 82,
+        "uwb_gt3_windows": 21,
+        "uwb_used_frames": 795,
+        "uwb_age_min": 0.00018602700000158734,
+        "uwb_age_max": 0.49943210700000007,
+        "rotation_error": 8.718952138053737e-08,
+        "calibration_gravity_p95_max_deg": 0.22980099646329152,
+        "session": "339B35D1-3CE4-489D-854C-CF88C6AFC8CA",
+        "clock_verified": false,
+        "watch_hz": 49.93757802795194,
+        "phone_hz": 99.84025573433577
+      },
+      {
+        "path": "development/clips/p02/lw_rh/JumpingJacks_lw_rh_handheld_g01",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "lw_rh",
+        "action": "JumpingJacks",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 1029,
+        "seconds": 34.3,
+        "valid_seconds": 31.633333333333333,
+        "windows": 11,
+        "possible_windows": 63,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9222546161321672,
+        "uwb_min": 0.24313168227672577,
+        "uwb_max": 3.938673257827759,
+        "uwb_mean": 1.4433594942092896,
+        "uwb_gt3_valid_frames": 82,
+        "uwb_gt3_used_frames": 0,
+        "uwb_gt3_windows": 0,
+        "uwb_used_frames": 465,
+        "uwb_age_min": 0.00011374900000049593,
+        "uwb_age_max": 0.49960558899999974,
+        "rotation_error": 9.115552890293088e-08,
+        "calibration_gravity_p95_max_deg": 0.1360921104068162,
+        "session": "EF6F215F-764F-4FDE-86EE-E5BAFF40A80F",
+        "clock_verified": false,
+        "watch_hz": 49.93757802341582,
+        "phone_hz": 99.83028857689995
+      },
+      {
+        "path": "development/clips/p02/rw_lp/JumpingJacks_rw_lp_screen_in_g01",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "rw_lp",
+        "action": "JumpingJacks",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 320,
+        "seconds": 10.666666666666666,
+        "valid_seconds": 10.533333333333333,
+        "windows": 6,
+        "possible_windows": 16,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9875,
+        "uwb_min": 0.662241518497467,
+        "uwb_max": 3.6211931705474854,
+        "uwb_mean": 1.5171092748641968,
+        "uwb_gt3_valid_frames": 22,
+        "uwb_gt3_used_frames": 18,
+        "uwb_gt3_windows": 5,
+        "uwb_used_frames": 165,
+        "uwb_age_min": 0.00175701300000064,
+        "uwb_age_max": 0.4947383470000002,
+        "rotation_error": 8.493216085980748e-08,
+        "calibration_gravity_p95_max_deg": 0.19755210566789344,
+        "session": "EF0FC45F-A926-4041-A5B9-1C34C2A644E3",
+        "clock_verified": false,
+        "watch_hz": 49.93757802795194,
+        "phone_hz": 99.82032340932903
+      },
+      {
+        "path": "development/clips/p02/rw_lp/JumpingJacks_rw_lp_screen_in_g03",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "rw_lp",
+        "action": "JumpingJacks",
+        "repeat": 3,
+        "schema": 2,
+        "frames": 340,
+        "seconds": 11.333333333333334,
+        "valid_seconds": 11.066666666666666,
+        "windows": 6,
+        "possible_windows": 17,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9764705882352941,
+        "uwb_min": 0.5495195984840393,
+        "uwb_max": 3.459904670715332,
+        "uwb_mean": 1.3966119289398193,
+        "uwb_gt3_valid_frames": 28,
+        "uwb_gt3_used_frames": 0,
+        "uwb_gt3_windows": 0,
+        "uwb_used_frames": 165,
+        "uwb_age_min": 0.0015975249999993224,
+        "uwb_age_max": 0.49771895499999985,
+        "rotation_error": 8.007691221223467e-08,
+        "calibration_gravity_p95_max_deg": 0.19755210566789344,
+        "session": "BAB3D68C-4F02-42D9-9719-5A434B7C1E77",
+        "clock_verified": false,
+        "watch_hz": 49.94007191049761,
+        "phone_hz": 99.82032340932903
+      },
+      {
+        "path": "development/clips/p02/lw_rh/WavingLeft_lw_rh_handheld_g01",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "lw_rh",
+        "action": "WavingLeft",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 1048,
+        "seconds": 34.93333333333333,
+        "valid_seconds": 34.46666666666667,
+        "windows": 46,
+        "possible_windows": 64,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9866412213740458,
+        "uwb_min": 1.1341148614883423,
+        "uwb_max": 3.446413993835449,
+        "uwb_mean": 1.5474234819412231,
+        "uwb_gt3_valid_frames": 34,
+        "uwb_gt3_used_frames": 9,
+        "uwb_gt3_windows": 3,
+        "uwb_used_frames": 915,
+        "uwb_age_min": 3.8228999997613755e-05,
+        "uwb_age_max": 0.498534485,
+        "rotation_error": 9.283352664368749e-08,
+        "calibration_gravity_p95_max_deg": 0.1360921104068162,
+        "session": "DC654F2C-2FA8-4A1B-A430-9DE9815A6999",
+        "clock_verified": false,
+        "watch_hz": 49.94007191049761,
+        "phone_hz": 99.85022488223258
+      },
+      {
+        "path": "development/clips/p02/lw_rp/WavingLeft_lw_rp_screen_in_g01",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "lw_rp",
+        "action": "WavingLeft",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 784,
+        "seconds": 26.133333333333333,
+        "valid_seconds": 26.066666666666666,
+        "windows": 41,
+        "possible_windows": 47,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9974489795918368,
+        "uwb_min": 1.1458067893981934,
+        "uwb_max": 3.430225372314453,
+        "uwb_mean": 1.5375195741653442,
+        "uwb_gt3_valid_frames": 9,
+        "uwb_gt3_used_frames": 9,
+        "uwb_gt3_windows": 7,
+        "uwb_used_frames": 765,
+        "uwb_age_min": 0.00013286400000112053,
+        "uwb_age_max": 0.4989729279999997,
+        "rotation_error": 8.523527073034387e-08,
+        "calibration_gravity_p95_max_deg": 0.17476653189873192,
+        "session": "DB1296AF-7EEB-4C55-A46D-5DC636290448",
+        "clock_verified": false,
+        "watch_hz": 49.93757802795194,
+        "phone_hz": 99.85022466460721
+      },
+      {
+        "path": "development/clips/p04/lw_rh/LeftLegRaises_lw_rh_handheld_g01",
+        "partition": "val",
+        "subject": "p04",
+        "combo": "lw_rh",
+        "action": "LeftLegRaises",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 956,
+        "seconds": 31.866666666666667,
+        "valid_seconds": 31.1,
+        "windows": 40,
+        "possible_windows": 58,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9759414225941423,
+        "uwb_min": 0.5519179105758667,
+        "uwb_max": 3.3705666065216064,
+        "uwb_mean": 1.098161220550537,
+        "uwb_gt3_valid_frames": 37,
+        "uwb_gt3_used_frames": 32,
+        "uwb_gt3_windows": 9,
+        "uwb_used_frames": 825,
+        "uwb_age_min": 0.00012202699999974698,
+        "uwb_age_max": 0.4975159469999999,
+        "rotation_error": 8.345027602274513e-08,
+        "calibration_gravity_p95_max_deg": 0.17732641855305445,
+        "session": "8F3D7045-CDF7-40C2-9EB3-674E2D1FCB93",
+        "clock_verified": false,
+        "watch_hz": 49.93757802795194,
+        "phone_hz": 99.83028857689995
+      },
+      {
+        "path": "development/clips/p04/lw_rp/JumpingJacks_lw_rp_screen_in_g01",
+        "partition": "val",
+        "subject": "p04",
+        "combo": "lw_rp",
+        "action": "JumpingJacks",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 917,
+        "seconds": 30.566666666666666,
+        "valid_seconds": 30.2,
+        "windows": 37,
+        "possible_windows": 56,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9880043620501636,
+        "uwb_min": 0.5857944488525391,
+        "uwb_max": 3.352579116821289,
+        "uwb_mean": 1.4733272790908813,
+        "uwb_gt3_valid_frames": 12,
+        "uwb_gt3_used_frames": 2,
+        "uwb_gt3_windows": 6,
+        "uwb_used_frames": 705,
+        "uwb_age_min": 1.9371000000489857e-05,
+        "uwb_age_max": 0.4984303790000002,
+        "rotation_error": 8.425221997843124e-08,
+        "calibration_gravity_p95_max_deg": 0.25288491169386507,
+        "session": "F781249C-1F31-485F-8A7F-B8F56E8175A9",
+        "clock_verified": false,
+        "watch_hz": 49.93757802795194,
+        "phone_hz": 99.84025544422656
+      },
+      {
+        "path": "development/clips/p04/rw_lp/JumpingJacks_rw_lp_screen_in_g01",
+        "partition": "val",
+        "subject": "p04",
+        "combo": "rw_lp",
+        "action": "JumpingJacks",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 936,
+        "seconds": 31.2,
+        "valid_seconds": 30.966666666666665,
+        "windows": 42,
+        "possible_windows": 57,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9925213675213675,
+        "uwb_min": 0.2065570056438446,
+        "uwb_max": 3.317803144454956,
+        "uwb_mean": 1.2187453508377075,
+        "uwb_gt3_valid_frames": 20,
+        "uwb_gt3_used_frames": 18,
+        "uwb_gt3_windows": 7,
+        "uwb_used_frames": 855,
+        "uwb_age_min": 9.984000000073934e-06,
+        "uwb_age_max": 0.49872076800000187,
+        "rotation_error": 8.542386464860385e-08,
+        "calibration_gravity_p95_max_deg": 0.22980099646329152,
+        "session": "0B51683E-A3CD-4A84-AA20-B6E425C731DF",
+        "clock_verified": false,
+        "watch_hz": 49.93757802795194,
+        "phone_hz": 99.82032340932903
+      },
+      {
+        "path": "development/clips/p02/lw_rh/LeftLegRaises_lw_rh_handheld_g01",
+        "partition": "train",
+        "subject": "p02",
+        "combo": "lw_rh",
+        "action": "LeftLegRaises",
+        "repeat": 1,
+        "schema": 2,
+        "frames": 1263,
+        "seconds": 42.1,
+        "valid_seconds": 40.266666666666666,
+        "windows": 33,
+        "possible_windows": 79,
+        "motion_valid_fraction": 1.0,
+        "uwb_valid_fraction": 0.9564528899445764,
+        "uwb_min": 0.11362133920192719,
+        "uwb_max": 3.223668336868286,
+        "uwb_mean": 1.2240777015686035,
+        "uwb_gt3_valid_frames": 16,
+        "uwb_gt3_used_frames": 0,
+        "uwb_gt3_windows": 0,
+        "uwb_used_frames": 795,
+        "uwb_age_min": 0.00015897599999981082,
+        "uwb_age_max": 0.49995007999999785,
+        "rotation_error": 8.836424580938029e-08,
+        "calibration_gravity_p95_max_deg": 0.1360921104068162,
+        "session": "99E0BB0B-5D54-4DD0-996A-7DC10853AC64",
+        "clock_verified": false,
+        "watch_hz": 49.93757803248807,
+        "phone_hz": 99.84025544422656
+      }
+    ]
+  }
+}

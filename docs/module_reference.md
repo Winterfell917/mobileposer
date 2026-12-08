@@ -3,8 +3,8 @@
 这是面向导航的模块目录，不替代源码 docstring。标记“历史”的模块仍可能被 checkpoint、
 报告或级联引用。
 
-项目位置目标为手表双腕、手机双手／双大腿口袋，共八组合；下面现有位置分类运行模块
-仍实现旧四组合口袋任务。位置协议以 [接口契约](interfaces.md#标签与槽位) 为准，
+真实位置分类的构建、训练和 `evaluate_real` 支持手表双腕、手机双手／双大腿口袋八组合；
+历史分析、合成和级联保留四组合。位置协议以 [接口契约](interfaces.md#标签与槽位) 为准，
 不要从模型名称或 25 维输入推断已具备手持分类能力。
 
 ## 当前研究包
@@ -17,6 +17,8 @@
 | `position.data.pos_dataset` | AMASS/IMUPoser 合成位置与级联数据集 |
 | `position.data.uwb` | 基于 SMPL 顶点的合成 UWB 与噪声 |
 | `position.models.pos_classifier` | 手表/手机双头 BiLSTM 分类器 |
+| `position.placement` | 注册表类序、配置、标签及 checkpoint 协议检查 |
+| `position.metrics` | 八组合、手机侧别/位置类型、镜像子集与片段投票指标 |
 | `position.models.rot_extrinsic_dual` | 双设备 `R_SB` 回归器（历史级联复用） |
 | `position.train` | 训练、best/last checkpoint、run manifest |
 | `position.evaluate_real` | 真实固定 split 的协议审核与评估 |
@@ -79,3 +81,28 @@ rg -n 'def main\(|ArgumentParser\(' --glob '*.py'
 rg -n '^class |^def ' mobileposer_research mobileposer experiments
 rg --files -g '*.yaml' -g '*.json'
 ```
+
+### 人员与动作泛化实验
+
+- `tools/render_same_action_report_cases.py`：跨人同动作的4条成功案例、6条典型错误及
+  同人/同动作/同重复编号的真实目标佩戴对照。输出五行单图和并排图至用户指定的
+  `report20261207/position_cases_v1/`；复用冻结预测，不训练；训练参考按片段等权计算。
+
+- `tools/analyze_same_action_confusions.py`：跨人同动作四折混淆矩阵、错误类别、方向和动作分解；p04单列。
+
+- `tools/render_jumping_jacks_diagnostics.py`：基于冻结预测绘制开合跳全部45条片段的
+  手机/手表预测、UWB和加速度五行合图，以及5组同人不同佩戴配置的并排对照。
+
+- `tools/diagnose_eight_action_groups.py`：冻结36个模型的逐窗口配对诊断；已见动作对照、
+  错误转移、片段/佩戴分层、IMU/UWB特征与参考分布、七行时间图及保留帧质量核查。
+  输出在`analyses/position-eight-action-diagnostics-20261207-v1/`，不改动训练或原评测。
+
+- `mobileposer_research.position.selection`：验证集选模/固定轮数全训练集重训的显式协议。
+- `tools.eight_generalization_cv`：p1235外层人员轮换、内层选轮、三人全量重训及p04边界评测。
+- `tools.eight_generalization_revision`：保留原准备计划，冻结用户批准的walking/boxing/squats第三组；
+  用`run --job walk_box_squat/test-p01 --device cuda:0`执行该组，不运行旧remaining_six。
+- `tools.summarize_eight_generalization`：只汇总批准清单，生成主结果、同窗口动作对照及p04口袋/手持统计。
+- `tools.eight_action_group_cv`：最新八组动作轮换留出，32个人员/动作组合；审计复用挥手/抬腿8模型，
+  新增24模型，冻结配置与设备队列，原有产物保留。
+- `tools.summarize_eight_action_groups`：汇总八组四人主结果、同窗口差值、十动作明细、缺失组合支持数、
+  p04边界和训练曲线；输入完整32模型，拒绝覆盖既有汇总。

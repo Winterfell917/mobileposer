@@ -1,0 +1,295 @@
+{
+  "models": [
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g01_walking/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g01_walking/test-p01/final.yaml",
+      "config_sha256": "e6705c1f2428df03485c55f78d93438fce51eb84a13959cd18b04bf9bec11d17",
+      "checkpoint_sha256": "39d6f12a2b13dc3cb8e4cb6c9371cef11859f89d0f6ef6bccbdd01818f0f65c1",
+      "normalization_sha256": "efa012ad7c6a32fe498d9ac214b8a809a3b5930694d1d29c9774c748e9881e75"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g01_walking/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g01_walking/test-p02/final.yaml",
+      "config_sha256": "85235d3da80bbf93c651836521d0ac88ce667c55a0fb01d608a2f0a1cf5fdfc4",
+      "checkpoint_sha256": "83d43e76b2a9cf310f76dbdfc54b797914af2ee1e0def7590beacf89fa3bc057",
+      "normalization_sha256": "e0ad0b63c1e5bb4ce68ad2b1cc97006a1062bc989ce940b01ad2f955ef9978bd"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g01_walking/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g01_walking/test-p03/final.yaml",
+      "config_sha256": "ae40b1c4cb58db7d8530deddcc2432fa3011f153a47d93665611851369f15772",
+      "checkpoint_sha256": "f8206106cb203c6fb82e9ead73a2c42167d9f7c173673f2c6dd97e40993ee8c8",
+      "normalization_sha256": "5b42358ecef08e72b5a735d66ba0143da2258c79cfbfeb20a7dcb7f6989ff245"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g01_walking/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g01_walking/test-p05/final.yaml",
+      "config_sha256": "06fd34b974bc60e141ea277ddb95d8676bc180cd7376b20fde279977d3144dd2",
+      "checkpoint_sha256": "8b444e5a3dea303d4819c00e567352a15e61819cacfb95ce68c626e26444d847",
+      "normalization_sha256": "f98a4beaf4ee040277744b9693037c0faf2f4910a89b3d8deb18b8cd6809a336"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/waving/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/waving/test-p01/final.yaml",
+      "config_sha256": "580ff321ebccbf433ff25e92e1bb4ae69c02d0f6c2a2d1e63d9dd06f4e3f57ba",
+      "checkpoint_sha256": "5bfc35b17b45a352b1a7800e1b8ed876e435a3853bf120db0f7f54289279a4ce",
+      "normalization_sha256": "abeeb070300cef0bd8641bd5025d0fba69a7e177b62a9fcfe3a3a6f86afeab12"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/waving/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/waving/test-p02/final.yaml",
+      "config_sha256": "30569b464a1c3f135c5e4521ea52ba60d1549833dfa66510fec674ced62445d8",
+      "checkpoint_sha256": "754d13d0d1b61ee4035570fb033a987871c6d22d8bad5164a559517da91f1681",
+      "normalization_sha256": "dabc91e3e6a6f54b2a23a756da97b17e9812982b0ff803f4adca59b689059791"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/waving/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/waving/test-p03/final.yaml",
+      "config_sha256": "276057fddd271fbe2e8d09ad27b9233fe847d26a0882f826dfc5b0caeecb71c8",
+      "checkpoint_sha256": "df719f0cbf2bd35b6745e06e631a1c590b37775e2e682af795ab4ec84ef10399",
+      "normalization_sha256": "96723b5e13ac6f4e7b6599ba876d16b31c4e17709292508778682006a5fd950b"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/waving/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/waving/test-p05/final.yaml",
+      "config_sha256": "33a08d51087615ab8a2a403fdd753d1f45211bc18f7906008d9561b44eb0273e",
+      "checkpoint_sha256": "2eb89b88488d4a757265a8d4cae4aa5beee661fd34588b2acbcfa40c2f207439",
+      "normalization_sha256": "e5fd382545aa42861eab870a23b9fb081f8d947429f365d808443a478677f51d"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g03_arm_raises/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g03_arm_raises/test-p01/final.yaml",
+      "config_sha256": "57a734f9e685ff6f7d580a1bf0a6d646de3cb8f6b812e1be654fea2c2537b4fc",
+      "checkpoint_sha256": "a8a04d6fd53043fb5e52f3b35b41dceeacff8a896bdf304e59eb57bbe95f6957",
+      "normalization_sha256": "f9fde074d8b1124919eab98c97c7f4285d204ecf78facd7bce3aba85159df8f3"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g03_arm_raises/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g03_arm_raises/test-p02/final.yaml",
+      "config_sha256": "13fc4cc638468499255858206c0f81394d41d0bc10ed7ee54548a795082e99d1",
+      "checkpoint_sha256": "d5331ce1e917e02c5eb4adfd7b769d60880c6851f098e51232425a1a366244df",
+      "normalization_sha256": "49147e340510bda44fefd02520cc915c819024bfd5fd738f6f54b2cc70f7a132"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g03_arm_raises/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g03_arm_raises/test-p03/final.yaml",
+      "config_sha256": "67dce661e8e5b3072da075d2c93e48328ed5f8f3011fc259cfecf60f76e4a46a",
+      "checkpoint_sha256": "c8e496e3eb84c84e4214a11bfa62fc1d9653adb680ed1216f0280cae53556291",
+      "normalization_sha256": "f5b5b96f07b4df20979319625973f598146adbf01e32d0ed735cdcead42f13cb"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g03_arm_raises/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g03_arm_raises/test-p05/final.yaml",
+      "config_sha256": "29967de467b60903e9e0c34a234cca37713345b5ed3240b690041b6e825397e5",
+      "checkpoint_sha256": "bd65cdb22b8f0fde825e24b6260426949307a12c54eb6a02d620a04ea92b6f2d",
+      "normalization_sha256": "747459381970a97f8384f4a42d31c7608bd6bfc56f22c701500eb17ccf1faebe"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g04_arm_crossing/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g04_arm_crossing/test-p01/final.yaml",
+      "config_sha256": "69f2299b606825ac697264a391f49478536d8bb5cc9f82b1be003bd3b75861f6",
+      "checkpoint_sha256": "eff1c258f65f768c4169f0eecfb0572176a83b48e800fee52e9e76dd4aec1942",
+      "normalization_sha256": "bbba4331ac54be18658aea14d009d8eeec5adda3db058ff4c2a2ef6534880d9f"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g04_arm_crossing/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g04_arm_crossing/test-p02/final.yaml",
+      "config_sha256": "6e40643b0172112b97dcebad24e2c0a2cf436795f811905160ca26e689fac030",
+      "checkpoint_sha256": "f5971088bc0db8f180a5c84fcc9c21d74a6d819a28fa8832e9a8306641b1d522",
+      "normalization_sha256": "f0e2754f1235e1344a7071583e49d581e2645a2ea15ea199af1e9358f33be3ba"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g04_arm_crossing/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g04_arm_crossing/test-p03/final.yaml",
+      "config_sha256": "d0611d749ef09657803061df65b4e30b839e137530c32b29beb9b72228b3d739",
+      "checkpoint_sha256": "822c37582b49fa0c46a9289dc49982c087d50037e0ce7cb7ebbc076b3d648fe3",
+      "normalization_sha256": "996017053bba1d2792bd3e2ef1bb8bd7a44c9c22d5f49c5ee8ee3ddf63b1e5a1"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g04_arm_crossing/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g04_arm_crossing/test-p05/final.yaml",
+      "config_sha256": "2409047d5c6d0cb949b0481b7d61a910fd2d4c312fc879a0f13acf7c20899197",
+      "checkpoint_sha256": "7995976b16fdb1187486b5282cda47cc56954c9fafc855ac4cd2d44dfb38a9fb",
+      "normalization_sha256": "c15b2031b516b5127cc0bfbe1b01cd1cc3d1c3cbc5dee332832d8529fb465e86"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g05_boxing/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g05_boxing/test-p01/final.yaml",
+      "config_sha256": "59f7e249ce1c7350aeebe1c3edb6f0265044a5d779dd0ac24bd766be7f0eb132",
+      "checkpoint_sha256": "8a19dba99e4e44b066587539890b2706fc6d7aac517352999b753c348fe7b949",
+      "normalization_sha256": "7784fdc63f5564c65018de392742f08497fe4957a1679dbf4688e7a746acd321"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g05_boxing/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g05_boxing/test-p02/final.yaml",
+      "config_sha256": "c3d5060f1727a453ce3d9d3bcfe269c9784bd96a01c9a3c1f2ab3267130c6b6e",
+      "checkpoint_sha256": "1b9dfa2df0a673cffb813648c254a1f104c0c92d6ea6d8437ac4b0880a1f28fe",
+      "normalization_sha256": "ec961f2baaa9f2ca924275a1c11da830ce96b2fd856884e742bbfb5b918fa5b4"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g05_boxing/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g05_boxing/test-p03/final.yaml",
+      "config_sha256": "f7c793fe2c3ba0fef5307b58a9c3adabb6287f6465ccc231df69ef99866faa67",
+      "checkpoint_sha256": "3eac4fa4075596495078077d13d40dc0aeb561f59b164536fbbf4d99363963e2",
+      "normalization_sha256": "8839d0477c2c4374b45f466ccf48a682f3861d50e98ec3825cc5db6ede8d7041"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g05_boxing/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g05_boxing/test-p05/final.yaml",
+      "config_sha256": "57f09f1e46635dde2af0ea2e20415863fd6a79ad06fccd270c983d170b0df52c",
+      "checkpoint_sha256": "535158959d79a3e2d9d787e353b819cd80eb897f4b7b7204a22fe21be29a229b",
+      "normalization_sha256": "f75cd78b35627332a26174bf714406ae6caf436328153eaa155df73ace21be42"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/leg_raises/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/leg_raises/test-p01/final.yaml",
+      "config_sha256": "3e2d255ba91641f6f54bf01d5f61d45598da28dd525e18c0e5106b5590453ce1",
+      "checkpoint_sha256": "766155c080a4f4be1e60d6ef59e3df4467fe6d52a683adb7f8949e1ab462cf20",
+      "normalization_sha256": "3486289f2f92704818cd46a5d6aa2f9525ebb0934080886cccc97c6e4fe035dd"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/leg_raises/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/leg_raises/test-p02/final.yaml",
+      "config_sha256": "9f6f1c067caaa2872d8b63a5b009999776593dc9a931270fdc65305948714d93",
+      "checkpoint_sha256": "5519c0c77acf27d69041ecee9159dc8677c00f122db10658b168be7805d1d16b",
+      "normalization_sha256": "121a83bc0d9bdf3ec439b3362b9085e036e1e6bc2b9902f2b8cb5c7974dd1cb5"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/leg_raises/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/leg_raises/test-p03/final.yaml",
+      "config_sha256": "9d43a56c70b91516d87114715ca77fd6501b9e4fcc48bcad95e42eb6753baa1e",
+      "checkpoint_sha256": "2ad33c4db07d5fb6c7fe3788f78d89e3ebefdd11466b5486ba836801b2941680",
+      "normalization_sha256": "7558c03dfc6380c875e0a3abb2578fde0eaa110c426c2a6d321a40f0a73adbb9"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/leg_raises/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/leg_raises/test-p05/final.yaml",
+      "config_sha256": "b7bea88ad365651ab5385603b1445403812bffb732bedba17792031d0abbcdca",
+      "checkpoint_sha256": "6f1f6d4598c5cc42bd0e0fb44567dd6cd33c82833f7609d71f3515bc0a8dc6f0",
+      "normalization_sha256": "681f91665f1b8fd0056b190c7cf650a2cdb79c3a0fdd1e31eac783944424d484"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g07_squats/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g07_squats/test-p01/final.yaml",
+      "config_sha256": "5ca42da96b61fdb2d5f3a1c0a5438df09d4b3f0a57b208dcc3efb51349a0beef",
+      "checkpoint_sha256": "9ca7e24d8f94a7bbf955cb796c44792061108518c672bb9d26471e4c3225ea91",
+      "normalization_sha256": "7af62d210050f385e3d07246e7d292d71780721c9647a761a98bbd01852404ca"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g07_squats/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g07_squats/test-p02/final.yaml",
+      "config_sha256": "cac157ef98aa66a80006c61343413547dc73b456b71506b3ba0f3faeb2641a3e",
+      "checkpoint_sha256": "d5ab172b2dbcc0345a1972b1fb785968add87c45c73ca3bebba334b4621dbfe2",
+      "normalization_sha256": "e95b8e80a219b06378e41ca09c936462a397f9b02e4f0e65a87ab41afa674d75"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g07_squats/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g07_squats/test-p03/final.yaml",
+      "config_sha256": "e8c9a0ad6d5844a0d15be9b13ff0e3cb2bccc10d784fecefb1fb3a6a2fc9bdb2",
+      "checkpoint_sha256": "bdbef159aedebe7c74b9a6da0995bf3e182f0d1087b0e759bc2ebc6a9aaf69f9",
+      "normalization_sha256": "e4afc314cd585e6d693384cd345beb4cffa5a3b1d9d16a681ee9c47e3128c892"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g07_squats/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g07_squats/test-p05/final.yaml",
+      "config_sha256": "32d1ef33f4830d9f2248cba7c9f7d9cb78321a89234f4750b01379584069bb6a",
+      "checkpoint_sha256": "fe03d8fca959c66d3d19dfdcf658461d6077fe5a8cca3b057991d3df0d4e7e6d",
+      "normalization_sha256": "09c3b7f6dc9f044fed4fa20660ba218cfe932e4410900e625aeb1daeedb95db9"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g08_jumping_jacks/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g08_jumping_jacks/test-p01/final.yaml",
+      "config_sha256": "c3a5dbdc1f7799205735987682094da295469f84ab6b1d7ff7bd3c87dfdf6492",
+      "checkpoint_sha256": "fbee77ccf5489c31c580047f5eb91d6749d4d1b113864ea8e98e09a6fbfb032f",
+      "normalization_sha256": "ed4996d251d2e31deff5fcc05f5839caaf8d18a244eecbc0d8868e5b25a75434"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g08_jumping_jacks/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g08_jumping_jacks/test-p02/final.yaml",
+      "config_sha256": "faf5098a20589d2c7946a77aefeec7d49d599c865eeeb6433be756695ba3d799",
+      "checkpoint_sha256": "cee36d85180ad1ffcba15aac56c5ce8325253002c08c95cc62c3bb6ef1663dfc",
+      "normalization_sha256": "fdf881ff5f36cb4fa8f83ff6644dad4693b7bb801d7fd76b29f8803c4b3059ea"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g08_jumping_jacks/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g08_jumping_jacks/test-p03/final.yaml",
+      "config_sha256": "89237bf0cdb0d0b29f7c047915b6b7f55cd28967d5a16e1333a9479c27ebf14b",
+      "checkpoint_sha256": "836dd3f4431b2d2628f5b8d51f9c9308852b637fd19c7cc6b5441b38bd641239",
+      "normalization_sha256": "2e9e2fde3deacc67f51eaa7b3341af6e57821d85b3936f7130ff465e13a02775"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/action_groups_v2/g08_jumping_jacks/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/action_groups_v2/g08_jumping_jacks/test-p05/final.yaml",
+      "config_sha256": "8fcf76a6463b0d9843a5df874023a1a8966f6d7c0187674549195e1307cff7de",
+      "checkpoint_sha256": "3a86d0927743d7b0a831293afee457ff4c21dc8bc1c0d70495ed1203c6871ab6",
+      "normalization_sha256": "d9bb875e8529a3b71144a913f989cd880279de2796045113995cc2a4f01bdbc1"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p01",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/same_actions/test-p01/final.yaml",
+      "config_sha256": "1eb68be3aa254c77c1b686ca2dcd25eb28cb6e082decb34b6f8df244996a70e7",
+      "checkpoint_sha256": "a028b0465021efe7bebc3c5aaa7fccdbd3bb18f325274b6c6ff846671fb07e65",
+      "normalization_sha256": "2e9496cfc4450dd8c3bc173c70587f5bda5151459905ce96801bf8f0b95c6a3e"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p02",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/same_actions/test-p02/final.yaml",
+      "config_sha256": "b364fdd2e2577bce7783c12468bb4f41512f415a202a2a62cdb3cb954277fde1",
+      "checkpoint_sha256": "11253348c70aa71c0b1351c016091a31bb1d11b1c8d8f9219bc836436533c242",
+      "normalization_sha256": "9dcbbff16828940e939861269ed38e8ee0110385eb7db939f51a8d593ab883c1"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p03",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/same_actions/test-p03/final.yaml",
+      "config_sha256": "fbde974d54014745bd5d99d4fc7b364947342672943bcca6dc6c83ed7e862e20",
+      "checkpoint_sha256": "83a1a1f2d2df01576ca7eb86b6c57f78eb988de46a003e883c33e255fd1435a9",
+      "normalization_sha256": "9d407eaa9baeebe8389353a36cbdbab2db609cc95f90847abd3959b004e1060e"
+    },
+    {
+      "run": "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p05",
+      "config": "configs/position/eight_p1235_yaw_20261207_v1/same_actions/test-p05/final.yaml",
+      "config_sha256": "23572d88a87ee34b98f5c3a4c246d81dc52539f0965f3846acf384d4b96f73a1",
+      "checkpoint_sha256": "15684b517fd5ec85d8a79485c5f45d6e7e72bf07a8e25206feeac17c34b85e64",
+      "normalization_sha256": "797581ee9f62e4042a3c5c3e47cb13ca98f5d99271fc8e943bde35d4a778bfe8"
+    }
+  ],
+  "prediction_sha256": {
+    "baseline_p01.npz": "22e0aed26fb8a3a08ba1c802ba4a8c2a88eee412ced496c5048640bd7655ca3d",
+    "baseline_p02.npz": "5ec6257399ae8debacbb4b96e27b7b4821842dadea209ad3a56055314d3826b7",
+    "baseline_p03.npz": "0a15826172563b8a585d352c7e1e9324a6a4491bc8bb617fa80b361fedfe7da4",
+    "baseline_p05.npz": "2efeac85bb967807685df0fd76f6cc4fc83883adc821be29a4022c9e68b1d595",
+    "g01_walking_p01.npz": "2d5fd94f1afb1d33cbd93d28545042c041aa07cc3da9e5de426478128b76fda9",
+    "g01_walking_p02.npz": "427d3d03d3eea0a732aa6a8988c2a0d15d01cab77d9799d639b29cb8e19de5cd",
+    "g01_walking_p03.npz": "adcf1adcb222619c657f5c64a4c955c4b2e86c38b712bff5188c92a0ab7faf24",
+    "g01_walking_p05.npz": "2181fbd86aee146a8842c3ff7fdae32e22d86f3e2538fe6006467d5a319b579e",
+    "g02_waving_p01.npz": "c7531b0564723d2e046a889b78bf18e12b458231716770a6181736fd18000d1f",
+    "g02_waving_p02.npz": "5d004224288a0f25bfa1f073dfbc0dd772cc3f1966d426f596e70a947bdd3db5",
+    "g02_waving_p03.npz": "786200b3729489e558b98188cbfdf294a8f2162e87532bf1b46494f499246798",
+    "g02_waving_p05.npz": "fdb87dd415ed6d5006e1ff71d3dad6a13124663a863bf2107d59149ccde55660",
+    "g03_arm_raises_p01.npz": "d31214a02cecc2f915ed3724807fc4ad42d61e077248da1113dc25cb92fa0069",
+    "g03_arm_raises_p02.npz": "bb26b94515636d6cf94d2aa740bbb39783ae84ebedea8e91f0d8b8248d9971f4",
+    "g03_arm_raises_p03.npz": "9ba8e6291ed3ca1fe4d3728b8e45f3a450d873b4d4a9d849499aecf89c261fe2",
+    "g03_arm_raises_p05.npz": "d84c9179345928a46f59b6cb1c094ac5346e3600b700c441b38f2efacc24452a",
+    "g04_arm_crossing_p01.npz": "e702708929720449b091657203a5b5c4a0586c519d004e524d11fc549f42964a",
+    "g04_arm_crossing_p02.npz": "dd3c40b3f05909f72c7dcc4e85c36e13005f0c936f67c639cb11294c5d757eb4",
+    "g04_arm_crossing_p03.npz": "c3f482ccbb2d4771925ec3ff99889e9339a4ab8701e813dc5645ec07f6935add",
+    "g04_arm_crossing_p05.npz": "14b64903e73d32e9b2a7301c535619445f63d2b705270dfa6a1fea83f37d851e",
+    "g05_boxing_p01.npz": "47babef26def519712aa588cf65417f8b4fba0d1934800883fc25cc084cb3dde",
+    "g05_boxing_p02.npz": "eeb57ed93c3455f97d1638509d3e2ed06d65a1eb6a9154c662f55c1b24dbdc33",
+    "g05_boxing_p03.npz": "ac0b9c01401245f7a916f99898c2efbad90722651929771b821525534c719f15",
+    "g05_boxing_p05.npz": "203d5c190731cb19373cfd3d54f90e4f2bf0b51a83e5b6c33d7896b697b33747",
+    "g06_leg_raises_p01.npz": "453218f07f499e670bca074deb16d39b6287ecc20458b66022639f68c989ac8c",
+    "g06_leg_raises_p02.npz": "06edc8deb96ddf1e1ee89813ad8d3550708038321757cef395cb28c94acff30d",
+    "g06_leg_raises_p03.npz": "f7b6f2fdb7c39351033f7cf602b5a91ff632f5dc17a057d555cc7e3a8d5a6807",
+    "g06_leg_raises_p05.npz": "fd4bbc0cba4cb18d156cfa23e299cfe6ad350e3e3323287e724a534c9282e179",
+    "g07_squats_p01.npz": "01fe7c1e807cd8c57a11df49edcdecdcea828be816d402bd852a7034272fefd3",
+    "g07_squats_p02.npz": "1cfdc13d0a1cdff02d765edde9b9ecada78b13ee72b9263863473b6a48ce384a",
+    "g07_squats_p03.npz": "b0a7862b0f9be89de93a22409b3272aa7755a52440b0de4cd524007927684d2a",
+    "g07_squats_p05.npz": "8e85e258ed2e1c7ad28bd5378baec800e7a64149483022502d5daf9b56a3f7d8",
+    "g08_jumping_jacks_p01.npz": "b02e84885aa0a97391e781bb336369d209bcb2b3771e2aa1d40bc843542679f5",
+    "g08_jumping_jacks_p02.npz": "d3de00a674f7f027b13879f5737926c8085e9f05ac82fe3c5531d2c60ff47c79",
+    "g08_jumping_jacks_p03.npz": "4de3258664347dea7d6ab7177ad139bded76cbbd45f6385f753f7683e5edcf55",
+    "g08_jumping_jacks_p05.npz": "824c71ac1b4fb978758a70090f20b4374ee634a97127ccc99b808e758753e25b"
+  },
+  "script_sha256": "3fa4c5f17305df8c4a2dbd517a131dd5c5fc317505d926f50d23735d50793d05"
+}

@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "windows": 24654,
+  "clips": 451,
+  "errors": {
+    "correct": 21186,
+    "phone_only": 2392,
+    "watch_only": 489,
+    "both_wrong": 587,
+    "complete_mirror": 573
+  },
+  "pooled_joint": 0.8593331710878559,
+  "person_equal_joint": 0.8591111861098992,
+  "phone_wrong": 2979,
+  "phone_within_type_side_wrong": 2366,
+  "phone_type_wrong": 613,
+  "source_hashes": {
+    "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p01/evaluations/test_all/metrics_real_live.json": "72d7b8d6e1b1358b29cd01329717bbda41314754511cb3f90175683ab368310c",
+    "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p01/evaluations/p04_all/metrics_real_live.json": "2ad6ea1de1cce4d2f5dac07a12f50f6cad9fce08b9d2aa2d5ee7371ec7972d38",
+    "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p02/evaluations/test_all/metrics_real_live.json": "266bf4a9dfebfae545803fa749343efc8b7ab16b1dfed2d2f76956d2be3b9a1f",
+    "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p02/evaluations/p04_all/metrics_real_live.json": "1138811fcbd4ad3ef27612be831fd27c8d505230d1404a1070d00742e60e5792",
+    "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p03/evaluations/test_all/metrics_real_live.json": "652423897b0d0620f007f1faa74ebac91792712095b2b3c1f0e173ffc681f136",
+    "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p03/evaluations/p04_all/metrics_real_live.json": "1dd1c77102254e1322208a6d12aeebfe794a9ff08bcdf5b7006854bad400a7f4",
+    "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p05/evaluations/test_all/metrics_real_live.json": "a4d3a3cc62103d729f286aec6e6f336725ff0339a53767ebc8c998dda7a38d16",
+    "runs/position/position-eight-p1235-generalization-yaw-s42-20261207-v1/same_actions/test-p05/evaluations/p04_all/metrics_real_live.json": "044d9e1fc8e8c689d09cdbc138023aeac6ecdc0f4b543564783bf3f43be941f7"
+  },
+  "note": "Four disjoint held-out people pooled; person-equal scores reported separately. p04 four matrices are repeated evaluation, never pooled as independent people."
+}

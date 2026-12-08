@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "clip_figures": 45,
+  "comparison_figures": 5,
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "source_windows": 1580,
+  "prediction_hashes_verified": true,
+  "source_hashes_verified": true,
+  "note": "No re-inference or training. 5 aligned rows per clip; paired panels are separate recordings, not phase aligned."
+}

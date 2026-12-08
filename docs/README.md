@@ -4,8 +4,9 @@
 维护入口。第一次接触项目时，建议按下面顺序阅读。
 
 统一位置范围：手表左/右腕；手机左/右手或左/右大腿口袋，共八组合。
-已有运行模型和历史结果仍为四组合口袋协议；定义与兼容规则见
+真实数据链路已有八组合清洗版训练权重，历史结果仍为四组合口袋协议；定义与兼容规则见
 [接口契约](interfaces.md#标签与槽位) 和 [ADR 0003](adr/0003-eight-placement-contract.md)。
+网络实现与验收范围见 [ADR 0004](adr/0004-eight-class-network.md)。
 
 ## 第一次开始开发
 
@@ -45,6 +46,12 @@
 | 记录重要技术决策 | [ADR 说明](adr/README.md) |
 | 理解真实 UWB 训练窗口的共同 yaw 增强 | [ADR 0001](adr/0001-real-uwb-shared-yaw-augmentation.md) |
 | 查看共同 yaw 增强训练的正式评测 | [2026-11-23 评测](shared_yaw_aug_evaluation_2026-11-23.md) |
+| 查看清洗版八组合跨人训练评测 | [2026-12-05 评测](eight_class_clean_evaluation_2026-12-05.md) |
+| 查看五折人员划分训练与成绩对比 | [2026-12-06 交叉验证](eight_class_subject_cv_2026-12-06.md) |
+| 查看最新八组动作轮换留出与跨人泛化 | [2026-12-07 八组动作实验](eight_action_group_generalization_2026-12-07.md) |
+| 查看跨人同动作基线及原三组动作留出 | [2026-12-07 原泛化实验](eight_p1235_generalization_2026-12-07.md) |
+| 理解口袋手机翻转增强及坐标处理 | [ADR 0005](adr/0005-pocket-phone-orientation-augmentation.md) |
+| 查看口袋手机增强五折训练与翻转鲁棒性对比 | [2026-12-06 增强评测](eight_class_phoneflip_evaluation_2026-12-06.md) |
 | 查看验证集与 p02 的额外冻结 yaw 评测 | [2026-11-23 派生视图评测](shared_yaw_augmented_heldout_eval_2026-11-23.md) |
 | 理解额外评测集的身份与限制 | [ADR 0002](adr/0002-frozen-yaw-heldout-evaluation.md) |
 

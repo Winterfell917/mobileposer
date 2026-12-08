@@ -1,4 +1,4 @@
-"""BiLSTM dual-head classifier for watch/phone side prediction."""
+"""BiLSTM watch-side and phone-placement classifier with legacy compatibility."""
 from __future__ import annotations
 
 import torch
@@ -8,7 +8,8 @@ import torch.nn as nn
 class PosClassifier(nn.Module):
     """
     Input:  [B, T, 25]  watch/phone a_M(3)+R_MS(9) + UWB meters
-    Output: watch_logits [B, 2], phone_logits [B, 2]
+    Output: watch_logits [B, 2], phone_logits [B, n_phone_classes].
+    Default 2 preserves old checkpoint shapes; use 4 for the eight-combo task.
     """
 
     def __init__(
@@ -18,8 +19,12 @@ class PosClassifier(nn.Module):
         n_lstm_layers: int = 2,
         bidirectional: bool = True,
         dropout: float = 0.3,
+        n_phone_classes: int = 2,
     ):
         super().__init__()
+        if n_phone_classes not in (2, 4):
+            raise ValueError("n_phone_classes must be 2 (legacy pockets) or 4 (pockets/hands)")
+        self.n_phone_classes = n_phone_classes
         self.fc_in = nn.Sequential(
             nn.Linear(n_input, n_hidden),
             nn.ReLU(inplace=True),
@@ -35,7 +40,16 @@ class PosClassifier(nn.Module):
         )
         feat_dim = n_hidden * (2 if bidirectional else 1)
         self.head_watch = nn.Linear(feat_dim, 2)
-        self.head_phone = nn.Linear(feat_dim, 2)
+        self.head_phone = nn.Linear(feat_dim, n_phone_classes)
+
+    @classmethod
+    def from_config(cls, cfg: dict, *, evaluation: bool = False):
+        from mobileposer_research.position.placement import config_protocol, phone_class_count
+        protocol = config_protocol(cfg)
+        opts = {k: cfg["model"][k] for k in ("n_hidden", "n_lstm_layers", "bidirectional", "dropout")}
+        if evaluation:
+            opts["dropout"] = 0.0
+        return cls(n_input=cfg["data"]["input_dim"], n_phone_classes=phone_class_count(protocol), **opts)
 
     def encode(self, x: torch.Tensor) -> torch.Tensor:
         h = self.fc_in(x)

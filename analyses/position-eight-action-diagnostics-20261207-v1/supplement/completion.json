@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "source_windows": 24654,
+  "source_clips": 451,
+  "quality_clips": 451,
+  "all_retained_frames_passed": true,
+  "note": "Other-person same-action references are explanatory only, never fed to held-action models."
+}

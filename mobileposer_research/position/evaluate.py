@@ -267,7 +267,13 @@ def eval_live_windows(
     num_workers: int,
     window_len: int,
     k_frames: int,
+    phone_flip: int = 0,
 ) -> Tuple[Dict[str, Any], Dict[str, np.ndarray]]:
+    from mobileposer_research.position.placement import config_protocol, EIGHT_PROTOCOL, check_metadata
+    protocol = config_protocol(cfg)
+    check_metadata(stats, protocol, context="evaluation normalization")
+    from mobileposer_research.position.data.phone_augmentation import check_aug_metadata
+    check_aug_metadata(stats, cfg)
     ds = LiveRmsPosDataset(
         clips,
         index,
@@ -276,8 +282,12 @@ def eval_live_windows(
         mean=stats["mean"],
         std=stats["std"],
         use_uwb=use_uwb_from_cfg(cfg["data"]),
+        fixed_phone_flip=phone_flip,
     )
     pred = run_loader(model, make_loader(ds, batch_size, num_workers), device)
+    if protocol == EIGHT_PROTOCOL:
+        from mobileposer_research.position.metrics import eight_class_metrics
+        return eight_class_metrics(pred, meta), pred
     metrics = metrics_from_pred(pred)
     attach_seq_stats(metrics, meta, pred, "test", cfg["data"]["fps"], k_frames)
     fps = float(cfg["data"]["fps"])
@@ -654,6 +664,9 @@ def main():
     yaw_align = bool(args.yaw_align)
 
     cfg = load_config(resolve_path(args.config))
+    from mobileposer_research.position.placement import config_protocol, EIGHT_PROTOCOL
+    if config_protocol(cfg) == EIGHT_PROTOCOL:
+        raise ValueError("Eight-class evaluation uses mobileposer_research.position.evaluate_real")
     set_seed(cfg["experiment"]["seed"])
     device_name = args.device or (
         cfg["train"]["device"] if torch.cuda.is_available() else "cpu"

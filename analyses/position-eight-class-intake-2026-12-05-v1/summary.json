@@ -1,0 +1,675 @@
+{
+  "root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/eight_class_v1",
+  "files_checked": 1584,
+  "hash_errors": [],
+  "unregistered_clip_files": [],
+  "errors": [],
+  "by_subject": [
+    {
+      "subject": "p01",
+      "partition": "train",
+      "clips": 158,
+      "windows": 8525,
+      "possible_windows": 8852,
+      "seconds": 4852.3,
+      "valid_seconds": 4827.233333333333
+    },
+    {
+      "subject": "p02",
+      "partition": "train",
+      "clips": 137,
+      "windows": 5784,
+      "possible_windows": 6280,
+      "seconds": 3511.7000000000007,
+      "valid_seconds": 3483.1333333333337
+    },
+    {
+      "subject": "p03",
+      "partition": "train",
+      "clips": 77,
+      "windows": 5109,
+      "possible_windows": 5303,
+      "seconds": 2864.133333333333,
+      "valid_seconds": 2856.933333333333
+    },
+    {
+      "subject": "p04",
+      "partition": "val",
+      "clips": 77,
+      "windows": 4175,
+      "possible_windows": 4580,
+      "seconds": 2500.9666666666667,
+      "valid_seconds": 2486.7999999999997
+    },
+    {
+      "subject": "p05",
+      "partition": "test",
+      "clips": 79,
+      "windows": 5282,
+      "possible_windows": 5379,
+      "seconds": 2903.7666666666664,
+      "valid_seconds": 2898.333333333333
+    }
+  ],
+  "by_partition": [
+    {
+      "partition": "test",
+      "clips": 79,
+      "windows": 5282,
+      "possible_windows": 5379,
+      "seconds": 2903.7666666666664,
+      "valid_seconds": 2898.333333333333
+    },
+    {
+      "partition": "train",
+      "clips": 372,
+      "windows": 19418,
+      "possible_windows": 20435,
+      "seconds": 11228.133333333322,
+      "valid_seconds": 11167.299999999994
+    },
+    {
+      "partition": "val",
+      "clips": 77,
+      "windows": 4175,
+      "possible_windows": 4580,
+      "seconds": 2500.9666666666667,
+      "valid_seconds": 2486.7999999999997
+    }
+  ],
+  "by_subject_combo": [
+    {
+      "subject": "p01",
+      "combo": "lw_lh",
+      "clips": 10,
+      "windows": 1112,
+      "possible_windows": 1118,
+      "seconds": 586.0333333333334,
+      "valid_seconds": 585.8666666666668
+    },
+    {
+      "subject": "p01",
+      "combo": "lw_lp",
+      "clips": 28,
+      "windows": 1008,
+      "possible_windows": 1053,
+      "seconds": 601.8666666666666,
+      "valid_seconds": 587.3333333333333
+    },
+    {
+      "subject": "p01",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 823,
+      "possible_windows": 934,
+      "seconds": 494.36666666666673,
+      "valid_seconds": 491.3333333333333
+    },
+    {
+      "subject": "p01",
+      "combo": "lw_rp",
+      "clips": 30,
+      "windows": 1317,
+      "possible_windows": 1421,
+      "seconds": 789.7333333333335,
+      "valid_seconds": 785.4666666666668
+    },
+    {
+      "subject": "p01",
+      "combo": "rw_lh",
+      "clips": 10,
+      "windows": 831,
+      "possible_windows": 874,
+      "seconds": 463.8333333333333,
+      "valid_seconds": 461.16666666666663
+    },
+    {
+      "subject": "p01",
+      "combo": "rw_lp",
+      "clips": 30,
+      "windows": 1329,
+      "possible_windows": 1347,
+      "seconds": 755.2666666666668,
+      "valid_seconds": 754.8666666666667
+    },
+    {
+      "subject": "p01",
+      "combo": "rw_rh",
+      "clips": 10,
+      "windows": 842,
+      "possible_windows": 842,
+      "seconds": 447.8333333333333,
+      "valid_seconds": 447.8333333333333
+    },
+    {
+      "subject": "p01",
+      "combo": "rw_rp",
+      "clips": 30,
+      "windows": 1263,
+      "possible_windows": 1263,
+      "seconds": 713.3666666666667,
+      "valid_seconds": 713.3666666666667
+    },
+    {
+      "subject": "p02",
+      "combo": "lw_lh",
+      "clips": 10,
+      "windows": 802,
+      "possible_windows": 802,
+      "seconds": 428.80000000000007,
+      "valid_seconds": 428.80000000000007
+    },
+    {
+      "subject": "p02",
+      "combo": "lw_lp",
+      "clips": 30,
+      "windows": 906,
+      "possible_windows": 980,
+      "seconds": 568.7333333333333,
+      "valid_seconds": 560.6333333333334
+    },
+    {
+      "subject": "p02",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 503,
+      "possible_windows": 704,
+      "seconds": 379.8,
+      "valid_seconds": 371.73333333333335
+    },
+    {
+      "subject": "p02",
+      "combo": "lw_rp",
+      "clips": 29,
+      "windows": 825,
+      "possible_windows": 916,
+      "seconds": 537.6333333333333,
+      "valid_seconds": 530.1
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_lh",
+      "clips": 8,
+      "windows": 467,
+      "possible_windows": 531,
+      "seconds": 287.0,
+      "valid_seconds": 284.0333333333333
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_lp",
+      "clips": 30,
+      "windows": 790,
+      "possible_windows": 850,
+      "seconds": 507.4666666666666,
+      "valid_seconds": 505.6666666666666
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_rh",
+      "clips": 10,
+      "windows": 708,
+      "possible_windows": 708,
+      "seconds": 380.8666666666667,
+      "valid_seconds": 380.8666666666667
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_rp",
+      "clips": 10,
+      "windows": 783,
+      "possible_windows": 789,
+      "seconds": 421.4,
+      "valid_seconds": 421.3
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_lh",
+      "clips": 10,
+      "windows": 673,
+      "possible_windows": 681,
+      "seconds": 367.4333333333334,
+      "valid_seconds": 366.70000000000005
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_lp",
+      "clips": 9,
+      "windows": 677,
+      "possible_windows": 677,
+      "seconds": 363.9333333333333,
+      "valid_seconds": 363.9333333333333
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 653,
+      "possible_windows": 723,
+      "seconds": 388.9,
+      "valid_seconds": 386.50000000000006
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_rp",
+      "clips": 10,
+      "windows": 724,
+      "possible_windows": 761,
+      "seconds": 408.4666666666667,
+      "valid_seconds": 406.9333333333334
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_lh",
+      "clips": 10,
+      "windows": 545,
+      "possible_windows": 604,
+      "seconds": 329.2333333333333,
+      "valid_seconds": 327.5333333333333
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_lp",
+      "clips": 9,
+      "windows": 650,
+      "possible_windows": 670,
+      "seconds": 359.29999999999995,
+      "valid_seconds": 358.4666666666667
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_rh",
+      "clips": 9,
+      "windows": 538,
+      "possible_windows": 538,
+      "seconds": 294.5666666666667,
+      "valid_seconds": 294.5666666666667
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_rp",
+      "clips": 10,
+      "windows": 649,
+      "possible_windows": 649,
+      "seconds": 352.3,
+      "valid_seconds": 352.3
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_lh",
+      "clips": 10,
+      "windows": 593,
+      "possible_windows": 600,
+      "seconds": 327.23333333333335,
+      "valid_seconds": 326.6333333333333
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_lp",
+      "clips": 9,
+      "windows": 536,
+      "possible_windows": 552,
+      "seconds": 300.96666666666664,
+      "valid_seconds": 300.4
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 459,
+      "possible_windows": 590,
+      "seconds": 322.6333333333333,
+      "valid_seconds": 317.16666666666663
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_rp",
+      "clips": 10,
+      "windows": 494,
+      "possible_windows": 608,
+      "seconds": 331.4,
+      "valid_seconds": 328.59999999999997
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_lh",
+      "clips": 10,
+      "windows": 527,
+      "possible_windows": 580,
+      "seconds": 317.4666666666667,
+      "valid_seconds": 315.26666666666665
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_lp",
+      "clips": 9,
+      "windows": 464,
+      "possible_windows": 536,
+      "seconds": 292.7,
+      "valid_seconds": 290.3
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_rh",
+      "clips": 9,
+      "windows": 529,
+      "possible_windows": 529,
+      "seconds": 288.8333333333333,
+      "valid_seconds": 288.8333333333333
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_rp",
+      "clips": 10,
+      "windows": 573,
+      "possible_windows": 585,
+      "seconds": 319.7333333333333,
+      "valid_seconds": 319.59999999999997
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_lh",
+      "clips": 9,
+      "windows": 635,
+      "possible_windows": 635,
+      "seconds": 342.0666666666666,
+      "valid_seconds": 342.0666666666666
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_lp",
+      "clips": 10,
+      "windows": 725,
+      "possible_windows": 731,
+      "seconds": 392.4333333333333,
+      "valid_seconds": 392.23333333333335
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_rh",
+      "clips": 10,
+      "windows": 637,
+      "possible_windows": 693,
+      "seconds": 373.23333333333335,
+      "valid_seconds": 370.6333333333333
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_rp",
+      "clips": 10,
+      "windows": 710,
+      "possible_windows": 710,
+      "seconds": 381.56666666666666,
+      "valid_seconds": 381.56666666666666
+    },
+    {
+      "subject": "p05",
+      "combo": "rw_lh",
+      "clips": 10,
+      "windows": 655,
+      "possible_windows": 669,
+      "seconds": 361.23333333333323,
+      "valid_seconds": 360.2
+    },
+    {
+      "subject": "p05",
+      "combo": "rw_lp",
+      "clips": 10,
+      "windows": 672,
+      "possible_windows": 672,
+      "seconds": 363.8333333333333,
+      "valid_seconds": 363.8333333333333
+    },
+    {
+      "subject": "p05",
+      "combo": "rw_rh",
+      "clips": 10,
+      "windows": 630,
+      "possible_windows": 636,
+      "seconds": 345.0,
+      "valid_seconds": 344.93333333333334
+    },
+    {
+      "subject": "p05",
+      "combo": "rw_rp",
+      "clips": 10,
+      "windows": 618,
+      "possible_windows": 633,
+      "seconds": 344.4,
+      "valid_seconds": 342.8666666666667
+    }
+  ],
+  "actions": [
+    "ArmsCrossingAcrossTorso",
+    "BothArmRaises",
+    "BoxingAlternateArms",
+    "JumpingJacks",
+    "LeftLegRaises",
+    "RightLegRaises",
+    "Squats",
+    "WalkingStraight",
+    "WavingLeft",
+    "WavingRight"
+  ],
+  "missing_subject_combo_action": [
+    {
+      "subject": "p02",
+      "combo": "rw_lh",
+      "action": "ArmsCrossingAcrossTorso"
+    },
+    {
+      "subject": "p02",
+      "combo": "rw_lh",
+      "action": "BoxingAlternateArms"
+    },
+    {
+      "subject": "p03",
+      "combo": "lw_lp",
+      "action": "ArmsCrossingAcrossTorso"
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_lp",
+      "action": "JumpingJacks"
+    },
+    {
+      "subject": "p03",
+      "combo": "rw_rh",
+      "action": "BothArmRaises"
+    },
+    {
+      "subject": "p04",
+      "combo": "lw_lp",
+      "action": "WavingLeft"
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_lp",
+      "action": "ArmsCrossingAcrossTorso"
+    },
+    {
+      "subject": "p04",
+      "combo": "rw_rh",
+      "action": "RightLegRaises"
+    },
+    {
+      "subject": "p05",
+      "combo": "lw_lh",
+      "action": "WavingRight"
+    }
+  ],
+  "loader_compatibility": {
+    "eight-class exports require schema >= 3 model-frame acceleration/orientation": 528
+  },
+  "split_paths": {
+    "development": {
+      "delivered_source_root": "D:\\Lc\\studying\\Mocap\\AppleLive\\MocapLive\\mobileposer\\data\\new_datasets\\pos_train_eight_v2\\development",
+      "server_source_root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/eight_class_v1/development",
+      "backslash_clip_paths": 449
+    },
+    "external_test": {
+      "delivered_source_root": "D:\\Lc\\studying\\Mocap\\AppleLive\\MocapLive\\mobileposer\\data\\new_datasets\\pos_train_eight_v2\\external_test",
+      "server_source_root": "/home/caolindong/projects/mobileposer/data/raw/real_uwb/eight_class_v1/external_test",
+      "backslash_clip_paths": 79
+    }
+  },
+  "window_caches": {
+    "development": {
+      "windows_equal": false,
+      "clip_order_equal": true,
+      "cached_windows": 23593,
+      "recomputed_windows": 23593,
+      "index_fields": [
+        "clip_dirs",
+        "windows",
+        "window_len",
+        "stride"
+      ]
+    },
+    "external_test": {
+      "windows_equal": true,
+      "clip_order_equal": true,
+      "cached_windows": 5282,
+      "recomputed_windows": 5282,
+      "index_fields": [
+        "clip_dirs",
+        "windows",
+        "window_len",
+        "stride"
+      ]
+    }
+  },
+  "normalization": {
+    "test_equals_train": true,
+    "delivered_stats_fields": [
+      "mean",
+      "std"
+    ],
+    "none": {
+      "mean_max_abs_diff": 1.5898332095254375e-08,
+      "std_max_abs_diff": 2.4933291653539413e-08
+    },
+    "uniform_yaw": {
+      "mean_max_abs_diff": 0.5358704924583435,
+      "std_max_abs_diff": 0.25358696724263596
+    }
+  },
+  "excluded": [
+    {
+      "key": "p01/lw_lp/RightLegRaises/g02",
+      "session_id": "2AB48FD9-06A6-413A-9221-EE173D191C9C",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p01/lw_lp/RightLegRaises/g03",
+      "session_id": "63DA563B-FF1D-4C6F-B52A-DC48BBAC8E3E",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p02/lw_rp/ArmsCrossingAcrossTorso/g01",
+      "session_id": "E0FA6369-50AC-4681-9060-D56B6A36567F",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p03/lw_lp/ArmsCrossingAcrossTorso/g01",
+      "session_id": "8D17ABFC-B051-4FC3-9870-186F4C3D1EC9",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p03/rw_lp/JumpingJacks/g01",
+      "session_id": "C02426A3-6DFB-417E-BA73-79B2D10909F7",
+      "reason": "iphone: Unix/monotonic clock discontinuity; split recording"
+    },
+    {
+      "key": "p03/rw_rh/BothArmRaises/g01",
+      "session_id": "72401E70-D138-40AD-B58D-84D839244444",
+      "reason": "Invalid UWB or time grid"
+    },
+    {
+      "key": "p04/lw_lp/WavingLeft/g01",
+      "session_id": "C24587E5-48A4-4FC5-90C1-D104247097B3",
+      "reason": "incomplete_recording"
+    },
+    {
+      "key": "p04/rw_lp/ArmsCrossingAcrossTorso/g01",
+      "session_id": "5387D31B-1D0A-49AE-83EB-B0D64242E7D7",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p04/rw_rh/RightLegRaises/g01",
+      "session_id": "049AA098-095F-4D5A-B062-B00A42698CF8",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p05/lw_lh/WavingRight/g01",
+      "session_id": "6199E5A7-ACE2-49AD-BD1D-7D20D4E63ED9",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p02/rw_lh/ArmsCrossingAcrossTorso/g01",
+      "session_id": "6E6FD813-16E6-4994-A8F3-97DDAAD8899E",
+      "reason": "No complete IMU + UWB window"
+    },
+    {
+      "key": "p02/rw_lh/BoxingAlternateArms/g01",
+      "session_id": "0AFD6B18-FB9A-4844-AFDB-7D5B7BA84AF3",
+      "reason": "No complete IMU + UWB window"
+    }
+  ],
+  "cross_partition_overlap": {
+    "train/val": {
+      "subjects": [],
+      "sessions": [],
+      "label_hashes": []
+    },
+    "train/test": {
+      "subjects": [],
+      "sessions": [],
+      "label_hashes": []
+    },
+    "val/test": {
+      "subjects": [],
+      "sessions": [],
+      "label_hashes": []
+    }
+  },
+  "extrema": {
+    "seconds": {
+      "min": 10.6,
+      "max": 86.7
+    },
+    "uwb_min": {
+      "min": 0.0005995848914608359,
+      "max": 1.1790837049484253
+    },
+    "uwb_max": {
+      "min": 0.12531325221061707,
+      "max": 4.606311321258545
+    },
+    "uwb_age_min": {
+      "min": 2.559999998652529e-07,
+      "max": 0.004492543999999654
+    },
+    "uwb_age_max": {
+      "min": 0.1463807999999993,
+      "max": 0.49997764300000114
+    },
+    "rotation_error": {
+      "min": 7.609348218196033e-08,
+      "max": 1.0375623638037013e-07
+    },
+    "calibration_gravity_p95_max_deg": {
+      "min": 0.04709759897863875,
+      "max": 0.45465546707519783
+    },
+    "watch_hz": {
+      "min": 49.9350843899347,
+      "max": 49.947555067640735
+    },
+    "phone_hz": {
+      "min": 99.81036030351106,
+      "max": 99.89012088216094
+    }
+  },
+  "clock_accuracy_verified_clips": 0
+}

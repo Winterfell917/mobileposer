@@ -1,0 +1,9 @@
+{
+  "source": "yaw-only; no phone augmentation",
+  "n_cases": 6,
+  "held_out_test_membership": true,
+  "clip_accuracy_matches_primary_metrics": true,
+  "checkpoint_and_clip_hashes_unchanged": true,
+  "h264_video_durations_match_clips": true,
+  "full_body_motion_status": "awaiting matching video/pose source"
+}

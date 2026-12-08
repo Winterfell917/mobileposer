@@ -1,0 +1,37 @@
+{
+  "dataset_id": "real_uwb_controlled_front_v1_eight_max3m_v1",
+  "policy": {
+    "id": "selected_uwb_max3m_drop_window_v1",
+    "max_distance_m": 3.0,
+    "comparison": ">",
+    "window_len": 90,
+    "stride": 15,
+    "reject_entire_window_if_any_selected_frame_exceeds": true,
+    "fallback_after_rejection": false,
+    "raw_distances_preserved": true
+  },
+  "partitions": {
+    "train": {
+      "clips": 372,
+      "before": 19418,
+      "after": 19377,
+      "removed": 41,
+      "zero_window_clips": 0
+    },
+    "val": {
+      "clips": 77,
+      "before": 4175,
+      "after": 4126,
+      "removed": 49,
+      "zero_window_clips": 1
+    },
+    "test": {
+      "clips": 79,
+      "before": 5282,
+      "after": 5277,
+      "removed": 5,
+      "zero_window_clips": 0
+    }
+  },
+  "config": "configs/position/real_uwb_eight_p01p03_train_p04_val_yaw_max3m_s42_v1.yaml"
+}

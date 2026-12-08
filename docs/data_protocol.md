@@ -5,7 +5,7 @@
 `registry/datasets/real_uwb.yaml`。新协议 ID 为 `watch_wrist_phone_hand_pocket_v2`；
 已实现的旧口袋协议命名为 `watch_wrist_phone_pocket_v1`。
 
-八组合是当前项目的采集和开发目标，不代表现有模型已经支持手持手机。
+八组合已完成清洗版真实数据训练及p04/p05评测，见[评测报告](eight_class_clean_evaluation_2026-12-05.md)。
 以下窗口、特征和冻结数据描述现有实现；历史四组合数据不因本次约定变化被重标。
 
 输入窗口为 30 Hz、90 帧（3 秒），步长 15 帧。特征是手表和手机各自的模型坐标

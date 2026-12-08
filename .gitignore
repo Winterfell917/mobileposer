@@ -81,3 +81,12 @@ runs/**
 
 # Temporary inventory output; the dated frozen inventory is tracked explicitly.
 registry/migration/current_inventory.csv
+
+# Generated meeting playback videos; keep source scripts, metrics and still figures.
+reports/2026-12-06/yaw_only_cases_v2/assets/*.mp4
+reports/2026-12-06/yaw_only_cases_v1/
+reports/2026-12-06/yaw_pose_cases_v1/assets/*.mp4
+reports/2026-12-06/yaw_pose_cases_v1/pose/*.npz
+
+# Reproducible meeting figures; source and provenance entry are tracked separately.
+/report20261207/position_cases_v1/

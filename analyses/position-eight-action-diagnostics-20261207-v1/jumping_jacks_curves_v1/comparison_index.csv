@@ -1,0 +1,6 @@
+﻿comparison,subject,left_clip,right_clip,png
+01_左袋误判右袋,p02,development/clips/p02/JumpingJacks/lw_lp/JumpingJacks_lw_lp_screen_in_g01,development/clips/p02/JumpingJacks/lw_rp/JumpingJacks_lw_rp_screen_in_g01,paired_comparisons/01_左袋误判右袋.png
+02_右腕误判左腕,p05,external_test/clips/p05/JumpingJacks/rw_rh/JumpingJacks_rw_rh_handheld_g01,external_test/clips/p05/JumpingJacks/lw_rh/JumpingJacks_lw_rh_handheld_g01,paired_comparisons/02_右腕误判左腕.png
+03_异侧手持镜像错,p02,development/clips/p02/JumpingJacks/rw_lh/JumpingJacks_rw_lh_handheld_g01,development/clips/p02/JumpingJacks/lw_rh/JumpingJacks_lw_rh_handheld_g01,paired_comparisons/03_异侧手持镜像错.png
+04_左手持误判右手持,p02,development/clips/p02/JumpingJacks/lw_lh/JumpingJacks_lw_lh_handheld_g01,development/clips/p02/JumpingJacks/lw_rh/JumpingJacks_lw_rh_handheld_g01,paired_comparisons/04_左手持误判右手持.png
+05_右袋条件下手表误判,p03,development/clips/p03/JumpingJacks/rw_rp/JumpingJacks_rw_rp_screen_in_g01,development/clips/p03/JumpingJacks/lw_rp/JumpingJacks_lw_rp_screen_in_g01,paired_comparisons/05_右袋条件下手表误判.png

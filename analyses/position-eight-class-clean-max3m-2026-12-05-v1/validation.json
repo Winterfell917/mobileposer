@@ -1,0 +1,30 @@
+{
+  "train": {
+    "windows": 19377,
+    "max_network_uwb_m": 2.9613499641418457,
+    "all_features_finite": true
+  },
+  "val": {
+    "windows": 4126,
+    "max_network_uwb_m": 2.861818790435791,
+    "all_features_finite": true
+  },
+  "test": {
+    "windows": 5277,
+    "max_network_uwb_m": 2.7673842906951904,
+    "all_features_finite": true
+  },
+  "sha256": {
+    "configs/position/real_uwb_eight_p01p03_train_p04_val_yaw_max3m_s42_v1.yaml": "fb592269d126e528b3a8c427645367e103094afff4afa5a481f4da120c1cbbfb",
+    "registry/splits/real_uwb_controlled_front_v1_eight_max3m_v1_development.json": "c403046cc3e60215e80012a86eedf01603c0a69cf53b9cfb50fd220f8f7ab886",
+    "data/processed/position/real_uwb_controlled_front_v1_eight_max3m_yaw_v1/real_uwb_index.pt": "159598f849965de08e1f9f52ce8efbd8716260da1f1a8e84a0f953fe0f5123f4",
+    "data/processed/position/real_uwb_controlled_front_v1_eight_max3m_yaw_v1/norm_stats.pt": "047ed534df0f1d9cfc0fcfca9b0957e620996e3dc2133f86390287d745e50643",
+    "data/processed/position/real_uwb_controlled_front_v1_eight_max3m_v1/cleaning_manifest.json": "96b22698dd7b883f9d35645cfc5eeaa3c04e7e9d4c13769db076a024309d7b67"
+  },
+  "normalization_source": "cleaned p01/p02/p03 training windows, uniform-yaw moments",
+  "uwb_training_mean_std_m": [
+    0.5883069634437561,
+    0.4012323021888733
+  ],
+  "training_performed": false
+}

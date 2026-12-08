@@ -19,6 +19,8 @@ from mobileposer_research.position.data.live import load_real_uwb_pack, make_rea
 from mobileposer_research.position.data.pos_dataset import load_amass_rms_pack, make_amass_rms_loaders
 from mobileposer_research.position.data.uwb import use_uwb_from_cfg
 from mobileposer_research.position.models import PosClassifier
+from mobileposer_research.position.placement import config_protocol, placement_metadata, check_checkpoint, check_metadata
+from mobileposer_research.position.selection import selection_policy, check_selection_split
 
 
 @torch.no_grad()
@@ -69,6 +71,10 @@ def main():
     )
     args = parser.parse_args()
     cfg = load_config(resolve_path(args.config))
+    selection = selection_policy(cfg)
+    if selection == "fixed_epochs" and args.resume:
+        raise ValueError("fixed_epochs refits must start from scratch; no model-only resume")
+    protocol = config_protocol(cfg)
     set_seed(cfg["experiment"]["seed"])
 
     data_source = str(cfg["data"].get("source", "amass")).strip().lower()
@@ -88,6 +94,11 @@ def main():
                 f"{'build_real_uwb.py' if data_source == 'real_uwb' else 'build_amass.py'} "
                 "first."
             )
+
+    stats = load_norm_stats(stats_pt)
+    check_metadata(stats, protocol, context="normalization")
+    if data_source == "real_uwb":
+        pack = load_real_uwb_pack(cfg)
 
     ckpt_dir = resolve_path(cfg["train"]["ckpt_dir"])
     log_dir = resolve_path(cfg["train"]["log_dir"])
@@ -128,6 +139,7 @@ def main():
         manifest_path.write_text(
             json.dumps(
                 {
+                    **placement_metadata(protocol),
                     "schema_version": 1,
                     "experiment": cfg.get("experiment", {}),
                     "data_source": cfg["data"].get("source"),
@@ -136,6 +148,7 @@ def main():
                     "data_dir": str(data_dir),
                     "normalization": str(stats_pt),
                     "heading_aug": cfg["data"].get("heading_aug", "none"),
+                    "phone_orientation_aug": cfg["data"].get("phone_orientation_aug", "none"),
                     "checkpoint_dir": str(ckpt_dir),
                     "log_dir": str(log_dir),
                     "git_commit": commit,
@@ -150,18 +163,17 @@ def main():
         cfg["train"]["device"] if torch.cuda.is_available() else "cpu"
     )
     device = torch.device(device_name)
-    stats = load_norm_stats(stats_pt)
     if data_source == "real_uwb" and str(stats.get("heading_aug", "none")) != str(
         cfg["data"].get("heading_aug", "none")
     ):
         raise ValueError("normalization heading_aug does not match config")
     if data_source == "real_uwb":
-        pack = load_real_uwb_pack(cfg)
         train_loader, val_loader = make_real_uwb_loaders(cfg, stats, pack)
         data_protocol = (
             "recorded true mount; no synthetic R_BS; "
             + ("recorded UWB" if use_uwb_from_cfg(cfg["data"]) else "IMU only")
             + f"; train heading_aug={cfg['data'].get('heading_aug', 'none')}"
+            + f"; phone_orientation_aug={cfg['data'].get('phone_orientation_aug', 'none')}"
         )
     else:
         pack = load_amass_rms_pack(cfg)
@@ -189,13 +201,8 @@ def main():
         f"protocol={data_protocol} yaw_align={bool(args.yaw_align)}"
     )
 
-    model = PosClassifier(
-        n_input=cfg["data"]["input_dim"],
-        n_hidden=cfg["model"]["n_hidden"],
-        n_lstm_layers=cfg["model"]["n_lstm_layers"],
-        bidirectional=cfg["model"]["bidirectional"],
-        dropout=cfg["model"]["dropout"],
-    ).to(device)
+    model = PosClassifier.from_config(cfg).to(device)
+    check_selection_split(cfg, len(train_loader.dataset), len(val_loader.dataset))
 
     opt = torch.optim.AdamW(
         model.parameters(),
@@ -209,6 +216,7 @@ def main():
     best_joint = -1.0
     if resume.exists():
         payload = torch.load(resume, map_location=device)
+        check_checkpoint(payload, cfg)
         model.load_state_dict(payload["model"])
         start_epoch = int(payload.get("epoch", 0)) + 1
         best_joint = float(payload.get("metrics", {}).get("joint_acc", -1.0))
@@ -242,34 +250,36 @@ def main():
                     pbar.set_postfix(loss=running / max(n, 1))
 
             train_loss = running / max(n, 1)
-            metrics = evaluate(model, val_loader, device)
+            metrics = evaluate(model, val_loader, device) if selection == "best_joint_acc" else {}
             writer.writerow(
                 [
                     epoch,
                     f"{train_loss:.6f}",
-                    f"{metrics['loss']:.6f}",
-                    f"{metrics['watch_acc']:.4f}",
-                    f"{metrics['phone_acc']:.4f}",
-                    f"{metrics['joint_acc']:.4f}",
+                    f"{metrics['loss']:.6f}" if metrics else "",
+                    f"{metrics['watch_acc']:.4f}" if metrics else "",
+                    f"{metrics['phone_acc']:.4f}" if metrics else "",
+                    f"{metrics['joint_acc']:.4f}" if metrics else "",
                 ]
             )
             f.flush()
-            print(
+            if metrics: print(
                 f"[epoch {epoch}] train_loss={train_loss:.4f} "
                 f"val_loss={metrics['loss']:.4f} "
                 f"watch={metrics['watch_acc']:.3f} "
                 f"phone={metrics['phone_acc']:.3f} "
                 f"joint={metrics['joint_acc']:.3f}"
             )
+            else: print(f"[epoch {epoch}] train_loss={train_loss:.4f}; fixed_epochs, no validation")
 
             torch.save(
-                {"epoch": epoch, "model": model.state_dict(), "cfg": cfg, "metrics": metrics},
+                {**placement_metadata(protocol), "epoch": epoch, "model": model.state_dict(), "cfg": cfg, "metrics": metrics},
                 ckpt_dir / "last.pt",
             )
-            if metrics["joint_acc"] > best_joint:
+            if metrics and metrics["joint_acc"] > best_joint:
                 best_joint = metrics["joint_acc"]
                 torch.save(
                     {
+                        **placement_metadata(protocol),
                         "epoch": epoch,
                         "model": model.state_dict(),
                         "cfg": cfg,
@@ -278,8 +288,14 @@ def main():
                     ckpt_dir / "best_joint_acc.pt",
                 )
                 print(f"  -> saved best_joint_acc.pt ({best_joint:.4f})")
+            if selection == "fixed_epochs" and epoch == cfg["train"]["epochs"]:
+                torch.save({**placement_metadata(protocol), "epoch": epoch, "model": model.state_dict(),
+                            "cfg": cfg, "metrics": {}, "selection": selection,
+                            "epoch_selection_source": cfg["train"]["epoch_selection_source"]},
+                           ckpt_dir / "final.pt")
 
-    print(f"done. best joint_acc={best_joint:.4f}")
+    print(f"done. best joint_acc={best_joint:.4f}" if selection == "best_joint_acc"
+          else f"done. fixed_epochs={cfg['train']['epochs']}; final.pt")
     print(f"log: {log_path}")
 
 
