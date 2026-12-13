@@ -78,27 +78,32 @@ def main():
     set_seed(cfg["experiment"]["seed"])
 
     data_source = str(cfg["data"].get("source", "amass")).strip().lower()
-    if data_source not in {"amass", "real_uwb"}:
+    if data_source not in {"amass", "real_uwb", "amass_paraattach"}:
         raise ValueError(f"unsupported data.source={data_source!r}")
-    if data_source == "real_uwb" and args.yaw_align:
-        raise ValueError("--yaw-align is not supported for recorded real-UWB data")
+    if data_source != "amass" and args.yaw_align:
+        raise ValueError("--yaw-align is only supported for legacy AMASS")
 
     data_dir = resolve_path(cfg["data"]["out_dir"])
     stats_pt = data_dir / "norm_stats.pt"
-    idx_name = "real_uwb_index.pt" if data_source == "real_uwb" else "amass_index.pt"
+    idx_name, builder = {
+        "amass": ("amass_index.pt", "build_amass"),
+        "real_uwb": ("real_uwb_index.pt", "build_real_uwb"),
+        "amass_paraattach": ("paraattach_index.pt", "build_paraattach"),
+    }[data_source]
     idx_pt = data_dir / idx_name
     for p in (idx_pt, stats_pt):
         if not p.exists():
             raise FileNotFoundError(
-                f"Missing {p}. Run dataset/"
-                f"{'build_real_uwb.py' if data_source == 'real_uwb' else 'build_amass.py'} "
-                "first."
+                f"Missing {p}. Run python -m mobileposer_research.position.data.{builder} first."
             )
 
     stats = load_norm_stats(stats_pt)
     check_metadata(stats, protocol, context="normalization")
     if data_source == "real_uwb":
         pack = load_real_uwb_pack(cfg)
+    elif data_source == "amass_paraattach":
+        from mobileposer_research.position.data.paraattach_dataset import make_paraattach_loaders
+        train_loader, val_loader = make_paraattach_loaders(cfg, stats)
 
     ckpt_dir = resolve_path(cfg["train"]["ckpt_dir"])
     log_dir = resolve_path(cfg["train"]["log_dir"])
@@ -175,6 +180,8 @@ def main():
             + f"; train heading_aug={cfg['data'].get('heading_aug', 'none')}"
             + f"; phone_orientation_aug={cfg['data'].get('phone_orientation_aug', 'none')}"
         )
+    elif data_source == "amass_paraattach":
+        data_protocol = "AMASS ParaAttach; clip-constant R_MS mount; ideal device distance"
     else:
         pack = load_amass_rms_pack(cfg)
         train_loader, val_loader = make_amass_rms_loaders(
@@ -187,10 +194,9 @@ def main():
     use_uwb = use_uwb_from_cfg(cfg["data"])
     stats_dim = int(stats["mean"].shape[0])
     if stats_dim != n_in:
-        builder = "build_real_uwb.py" if data_source == "real_uwb" else "build_amass.py"
         raise RuntimeError(
             f"norm_stats dim={stats_dim} != config input_dim={n_in}. "
-            f"Re-run dataset/{builder} with this config."
+            f"Re-run mobileposer_research.position.data.{builder} with this config."
         )
     print(
         f"[position] source={data_source} "

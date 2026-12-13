@@ -4,8 +4,8 @@
 有效掩码和归一化来源也属于接口。
 
 项目位置范围统一为：**手表左/右手腕；手机左/右手或左/右大腿口袋**，共八组合。
-本文件同时记录八组合真实数据链路与旧四组合接口。`build_real_uwb`、`train`、
-`evaluate_real` 按显式位置协议选择；合成、历史分析和级联入口保持旧协议。
+八组合由真实数据和 `amass_paraattach` 两条独立数据链路支持。旧 `amass` 固定顶点数据、
+历史分析和级联入口保持四组合协议。合成数据的构建和验收见 [ADR 0007](adr/0007-amass-paraattach.md)。
 机器可读契约在 [数据登记表](../registry/datasets/real_uwb.yaml) 的 `placement_protocols`，
 决策见 [ADR 0003](adr/0003-eight-placement-contract.md)。
 
@@ -18,6 +18,8 @@
 | p02 独立测试 | `python -m mobileposer_research.position.evaluate_p02` |
 | 合成/历史协议评估 | `python -m mobileposer_research.position.evaluate` |
 | 构建真实索引 | `python -m mobileposer_research.position.data.build_real_uwb` |
+| 构建 AMASS 八组合数据 | `python -m mobileposer_research.position.data.build_paraattach` |
+| 核对合成数据和分类器输入 | `python -m mobileposer_research.position.data.check_paraattach` |
 | 多 seed 汇总 | `python -m mobileposer_research.position.analysis.multiseed` |
 | 构建冻结 yaw 评测视图 | `python -m mobileposer_research.position.data.heading_eval_views` |
 | 评估冻结 yaw 视图 | `python -m mobileposer_research.position.analysis.evaluate_heading_eval_views` |
@@ -88,7 +90,7 @@
 同异侧只比较物理左右：手机标签 0/2 为左、1/3 为右，不能把四类 `y_phone`
 直接与 `y_watch` 做 XOR 后当成手机类别。左右侧正确也不代表手持／口袋类别正确。
 
-八组合读取器要求导出声明 `placement_protocol`，并明确每设备的
+真实八组合读取器要求导出声明 `placement_protocol`，并明确每设备的
 `watch_placement`、`phone_placement` 和完整有序类名。字段可位于 `meta.json` 或
 `labels.pt` 顶层；两处都有时必须一致。八组合要求 schema≥3 的模型坐标
 `acceleration/orientation`，以及 `meta.convention.r_mi_mode: per_device`。

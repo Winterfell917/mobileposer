@@ -9,6 +9,7 @@ import glob
 from articulate.model import ParametricModel
 from articulate import math
 from config import paths, datasets, imuposer_dataset
+from amass_motion import AMASS_TO_MODEL, sample_frames, smpl24_axes
 
 
 # specify target FPS
@@ -71,10 +72,11 @@ def process_amass():
             # enable downsampling
             step = max(1, round(framerate / TARGET_FPS))
 
-            data_pose.extend(cdata['poses'][::step].astype(np.float32))
-            data_trans.extend(cdata['trans'][::step].astype(np.float32))
-            data_beta.append(cdata['betas'][:10])
-            length.append(cdata['poses'][::step].shape[0])
+            poses, translations, betas = sample_frames(cdata, step)
+            data_pose.extend(poses)
+            data_trans.extend(translations)
+            data_beta.append(betas)
+            length.append(len(poses))
 
         if len(data_pose) == 0:
             print(f"AMASS dataset, {ds_name} not supported")
@@ -83,14 +85,10 @@ def process_amass():
         length = torch.tensor(length, dtype=torch.int)
         shape = torch.tensor(np.asarray(data_beta, np.float32))
         tran = torch.tensor(np.asarray(data_trans, np.float32))
-        pose = torch.tensor(np.asarray(data_pose, np.float32)).view(-1, 52, 3)
-
-        # include the left and right index fingers in the pose
-        pose[:, 23] = pose[:, 37]     # right hand 
-        pose = pose[:, :24].clone()   # only use body + right and left fingers
+        pose = smpl24_axes(torch.tensor(np.asarray(data_pose, np.float32)))
 
         # align AMASS global frame with DIP
-        amass_rot = torch.tensor([[[1, 0, 0], [0, 0, 1], [0, -1, 0.]]])
+        amass_rot = AMASS_TO_MODEL.unsqueeze(0)
         tran = amass_rot.matmul(tran.unsqueeze(-1)).view_as(tran)
         pose[:, 0] = math.rotation_matrix_to_axis_angle(
             amass_rot.matmul(math.axis_angle_to_rotation_matrix(pose[:, 0])))

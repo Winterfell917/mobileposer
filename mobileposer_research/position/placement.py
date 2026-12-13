@@ -51,8 +51,11 @@ def config_protocol(cfg: dict, *, allow_template: bool = False) -> str:
     model_cfg = cfg.get("model", {})
     if int(model_cfg.get("n_phone_classes", count)) != count:
         raise ValueError("model.n_phone_classes conflicts with data.placement_protocol")
-    if protocol == EIGHT_PROTOCOL and cfg["data"].get("source") != "real_uwb":
-        raise ValueError("eight-class support currently requires real_uwb; synthetic/pose cascade remains legacy")
+    source = cfg.get("data", {}).get("source")
+    if protocol == EIGHT_PROTOCOL and source not in ("real_uwb", "amass_paraattach"):
+        raise ValueError("eight-class data requires real_uwb or amass_paraattach")
+    if source == "amass_paraattach" and protocol != EIGHT_PROTOCOL:
+        raise ValueError("amass_paraattach requires the eight-class placement protocol")
     return protocol
 
 

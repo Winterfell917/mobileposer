@@ -1,5 +1,13 @@
 # Position classification configs
 
+合成八组合默认使用 [amass_paraattach_eight_v4.yaml](amass_paraattach_eight_v4.yaml)。
+每条动作在训练集分层采样 4 套，在验证集和测试集分别固定随机采样 4 套和 8 套。
+`data.mount_seed` 固定为 42，模型可以独立修改 `experiment.seed`。
+手持手机在 T-pose 中 +Y 朝前时向指尖偏，朝后时向肘偏。左右手分别使用
+`[0, 60]` 和 `[-60, 0]`，翻面沿用 ParaAttach 的原始约定。
+六个区域的安装范围在 `data.regions`，角度用度，半径用米。构建和回读方法见
+[ADR 0007](../../docs/adr/0007-amass-paraattach.md)。
+
 `real_uwb_eight_yaw_phoneflip4_fold*_s42_v1.yaml`：2026-12-06五折口袋手机朝向增强，
 保留共同yaw；仅口袋手机随机右乘设备轴180度旋转，手持不翻转。
 每折新建归一化和窗口缓存，输出在原五折父目录的`yaw_phoneflip4_s42_v1/<fold>/`。

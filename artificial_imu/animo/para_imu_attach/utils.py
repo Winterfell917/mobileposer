@@ -1,6 +1,9 @@
 import torch
 import math
-from articulate.math.angular import euler_angle_to_rotation_matrix
+if __package__.startswith("artificial_imu."):
+    from ...articulate.math.angular import euler_angle_to_rotation_matrix
+else:  # Standalone animo package when launched from artificial_imu/.
+    from articulate.math.angular import euler_angle_to_rotation_matrix
 
 
 def _sample_euler_axis(n_sample, axis_range, device='cpu'):

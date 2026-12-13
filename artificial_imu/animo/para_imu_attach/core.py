@@ -17,7 +17,7 @@ Skeleton attachment convention:
 
     For leaf joints without children, the axis is defined by:
 
-        target_joint -> parent_joint
+        parent_joint -> target_joint, continued beyond the target
 
 IMU local coordinate convention:
     - IMU local Z axis is the sensor normal axis.
@@ -31,10 +31,11 @@ Attachment parameters:
         Position ratio along the bone axis.
         0 means near the target joint.
         1 means near the child joint.
-        For leaf joints, 1 means toward the parent joint.
+        For leaves, 1 extends by the incoming bone length in the leaf frame.
 
     radius:
-        Wearing radius, i.e., the distance from the bone axis to the IMU.
+        Nonnegative distance from the bone axis. At zero the normal still
+        comes from axis_twist, independently of the position.
 
     axis_twist:
         Rotation angle around the bone axis.
@@ -81,8 +82,7 @@ from typing import Any, Dict, List, Tuple, Union
 import torch
 import torch.nn.functional as F
 
-from animo.skeleton.smpl_body import AnimoSMPLBody
-from articulate.math.angular import *
+from ..skeleton.smpl_body import AnimoSMPLBody
 from .utils import *
 
 
@@ -480,9 +480,9 @@ class ParaAttach:
                         f"at joint {joint_id}."
                     )
 
-                if radius <= 0.0:
+                if not math.isfinite(radius) or radius < 0.0:
                     raise ValueError(
-                        f"radius should be positive, got {radius} at joint {joint_id}."
+                        f"radius should be finite and nonnegative, got {radius} at joint {joint_id}."
                     )
 
                 joint_ids.append(int(joint_id))
