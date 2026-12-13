@@ -137,6 +137,9 @@ class EightPlacementTest(unittest.TestCase):
             manifest = root / "split.json"
             manifest.write_text(json.dumps(split))
             cfg = tiny_config()
+            if getattr(self, "transformer", False):
+                cfg["model"] = dict(architecture="transformer", d_model=16, n_heads=2,
+                                    n_layers=2, dim_feedforward=32, dropout=0.1, n_phone_classes=4)
             cfg["experiment"] = {"name": "temporary-eight-class-smoke", "seed": 42}
             cfg["data"].update(raw_real_uwb_dir=str(raw), split_manifest=str(manifest),
                                out_dir=str(root / "cache"), fps=30, window_len=4,
@@ -178,6 +181,10 @@ class EightPlacementTest(unittest.TestCase):
             manifest.write_text(json.dumps(split))
             self.assertIn("escapes", run("data.build_real_uwb", "--dry-run", ok=False).stderr)
 
+
+    def test_end_to_end_transformer(self):
+        self.transformer = True
+        self.test_end_to_end_build_train_eval_explicit_eight_classes()
 
     def test_end_to_end_pocket_flip_training_and_unmodified_validation(self):
         self.phone_aug = "pocket_flip4"

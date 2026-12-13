@@ -530,3 +530,15 @@ eight_same_action_report_cases_20261207_v1:
   entrypoint: tools/render_same_action_report_cases.py
   report: docs/eight_action_group_generalization_2026-12-07.md
   note: User-requested meeting directory; frozen same-action predictions, same-person/action/repeat real target-placement controls; yaw only, no action holdout or phone augmentation.
+
+eight_transformer_s42_20261213_v1:
+  id: position-eight-transformer-s42-20261213-v1
+  status: configured
+  source_experiment: eight_p1235_generalization_yaw_20261207_v1
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  config: configs/position/eight_transformer_s42_v1/model.yaml
+  run_dir: runs/position/position-eight-transformer-s42-20261213-v1
+  entrypoint: tools/eight_transformer_cv.py
+  report: docs/adr/0006-position-transformer.md
+  seed: 42
+  note: Four same-action folds, p04 boundary only. No real results yet.

@@ -122,9 +122,9 @@ def verify_index(cfg,expected,rows):
     assert len(idx['train_index'])==sum(r['windows'] for r in rows if r['path'] in set(actual))
     return idx
 
-def run_job(ident,device):
+def run_job(ident,device, *, family_dir=None):
     import torch
-    root=resolve_path('.');family=resolve_path(RUN);suite=read(family/'suite_manifest.json')
+    root=resolve_path('.');family=resolve_path(family_dir or RUN);suite=read(family/'suite_manifest.json')
     job=next(j for j in suite['jobs'] if j['id']==ident);run=resolve_path(job['run_dir']);run.mkdir(parents=True,exist_ok=True)
     if (run/'verification.json').exists():raise FileExistsError('Completed job must not be overwritten: '+ident)
     inventory=read(family/'source_inventory.json')

@@ -81,6 +81,15 @@ def check_checkpoint(payload: dict, cfg: dict) -> None:
     if config_protocol(payload.get("cfg", {})) != protocol:
         raise ValueError("checkpoint placement protocol differs from requested configuration")
     check_metadata(payload, protocol, context="checkpoint")
+    saved = payload.get("cfg", {})
+    architecture = cfg.get("model", {}).get("architecture", "bilstm")
+    if saved.get("model", {}).get("architecture", "bilstm") != architecture:
+        raise ValueError("checkpoint architecture mismatch")
+    if architecture == "transformer":
+        # Changing the head count preserves tensor shapes but changes attention.
+        for section, key in (("model", "n_heads"), ("data", "window_len")):
+            if saved[section][key] != cfg[section][key]:
+                raise ValueError(f"checkpoint Transformer {key} mismatch")
     from .data.phone_augmentation import check_aug_metadata
     check_aug_metadata(payload.get("cfg", {}).get("data", {}), cfg)
     count = phone_class_count(protocol)

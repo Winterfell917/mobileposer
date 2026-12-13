@@ -46,6 +46,17 @@ class PosClassifier(nn.Module):
     def from_config(cls, cfg: dict, *, evaluation: bool = False):
         from mobileposer_research.position.placement import config_protocol, phone_class_count
         protocol = config_protocol(cfg)
+        architecture = cfg["model"].get("architecture", "bilstm")
+        if architecture == "transformer":
+            from .pos_transformer import PosTransformer
+            data = cfg["data"]
+            if phone_class_count(protocol) != 4 or data["input_dim"] != 25 or not data.get("use_uwb"):
+                raise ValueError("Transformer requires eight placements and 25-channel IMU+UWB")
+            options = {k: cfg["model"][k] for k in ("d_model", "n_heads", "n_layers", "dim_feedforward")}
+            return PosTransformer(**options, window_len=data["window_len"],
+                                  dropout=0.0 if evaluation else cfg["model"]["dropout"])
+        if architecture != "bilstm":
+            raise ValueError(f"Unknown position architecture: {architecture}")
         opts = {k: cfg["model"][k] for k in ("n_hidden", "n_lstm_layers", "bidirectional", "dropout")}
         if evaluation:
             opts["dropout"] = 0.0

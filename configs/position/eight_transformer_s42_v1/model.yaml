@@ -1,0 +1,9 @@
+# Model override for the four frozen same_actions folds.
+model:
+  architecture: transformer
+  n_phone_classes: 4
+  d_model: 128
+  n_heads: 4
+  n_layers: 2
+  dim_feedforward: 1024
+  dropout: 0.3
