@@ -18,7 +18,24 @@ from .paraattach import (JOINTS, META, PLACEMENTS, SPLITS, ParaAttach, extract_m
                          region_generator, sample_for_split, simulate)
 from .paraattach_dataset import INDEX, SCHEMA, pair_features, recipe_id, validate_config
 
-DEFAULT_CONFIG = "configs/position/amass_paraattach_eight_v4.yaml"
+DEFAULT_CONFIG = "configs/position/amass_paraattach_eight_v5.yaml"
+
+
+def load_smpl_models(data):
+    """Load each template once, preserving the single-model V1–V4 interface."""
+    if "smpl_files" not in data:
+        path = resolve_path(data["smpl_file"])
+        return ParametricModel(str(path)), hashlib.sha256(path.read_bytes()).hexdigest()
+
+    paths = {key: resolve_path(value) for key, value in data["smpl_files"].items()}
+    hashes = {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in paths.items()}
+    if hashes["male"] == hashes["female"]:
+        raise ValueError("smpl_files must reference distinct male and female templates")
+    models = {key: ParametricModel(str(path)) for key, path in paths.items()}
+    for key, model in models.items():
+        if model._shapedirs.shape != (6890, 3, 10) or len(model.parent) != 24:
+            raise ValueError(f"{key}: expected 24-joint SMPL with 10 shape parameters")
+    return models, hashes
 
 
 def split_for(source, data):
@@ -91,8 +108,7 @@ def build(cfg):
     data = cfg["data"]
     root, out = resolve_path(data["raw_dir"]), resolve_path(data["out_dir"])
     sources = inventory(data)
-    model_file = resolve_path(data["smpl_file"])
-    body = ParametricModel(str(model_file))
+    body, model_hashes = load_smpl_models(data)
     generator = region_generator(data["regions"])
     simulator = ParaAttach()
     shared = dict(**META, schema=SCHEMA, recipe_id=recipe_id(cfg), build_id=uuid.uuid4().hex,
@@ -146,7 +162,9 @@ def build(cfg):
                    short_without_windows=sum(not r["windows"] for r in records),
                    windows={s: len(tensors[f"{s}_index"]) for s in SPLITS},
                    motions={s: sum(r["split"] == s for r in records) for s in SPLITS},
-                   skipped=skipped, recovered=recovered, smpl_sha256=hashlib.sha256(model_file.read_bytes()).hexdigest())
+                   skipped=skipped, recovered=recovered, smpl_sha256=model_hashes)
+    if "smpl_files" in data:
+        summary["by_template"] = dict(Counter(r["gender"] for r in records))
     torch.save(dict(**shared, **stats), out / "norm_stats.pt")
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     (out / "manifest.json").write_text(json.dumps(dict(config=cfg, records=records), ensure_ascii=False, indent=2))

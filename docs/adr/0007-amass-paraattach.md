@@ -3,7 +3,25 @@
 2026-12-13，已实现。采用 [八组合标签顺序](../interfaces.md#标签与槽位)，注册独立
 `data.source=amass_paraattach`。旧 `amass` 的六顶点数据、四列距离、安装旋转增强及级联评估保持原协议。
 
-## V4 各划分的安装采样
+## V5 按 AMASS 性别字段选择 SMPL 模板
+
+V5 在正向运动学前读取动作的 `gender`，用对应的 SMPL 模板和原始前 10 个
+`betas` 计算关节位置。保留 V4 的源动作划分、采样规则、安装种子和输入格式。
+姿态与根平移的提取方式不变，骨架变化会影响设备轨迹及测距。
+
+在本地准备标准 SMPL 模型（24 关节，10 个形状参数）。`data.smpl_files.male`
+指向 `mobileposer/smpl/basicmodel_m.pkl`，`data.smpl_files.female` 指向
+`mobileposer/smpl/basicmodel_f.pkl`。两份文件在构建开始时各加载一次。
+缺少文件或两份文件内容相同会中止构建。性别字段支持字符串和字节串，
+去掉首尾空白并转小写。缺失或无法匹配的动作沿用异常记录和恢复流程，
+验收会报告未恢复的异常，避免静默套用其他模板。
+
+`summary.json` 的 `smpl_sha256` 分别记录两个文件的摘要，`by_template` 统计各模板
+处理的动作数。旧配置仍按 `data.smpl_file` 使用单模板。已有 V4 缓存可用
+`python -m mobileposer_research.position.data.check_paraattach --config configs/position/amass_paraattach_eight_v4.yaml`
+验收。V5 指向独立的输出目录，需在生成后才能读取。
+
+## V4 和 V5 各划分的安装采样
 
 沿用 [V3 的动作划分和安装范围](../../configs/position/amass_paraattach_eight_v3.yaml)。
 每条动作只属于一个划分。每套安装参数在整条动作内固定，生成八种佩戴组合，八类的窗口数相等。
@@ -27,7 +45,7 @@
 验收报告的 `replayed_mount_sets` 记录各划分按种子重新采样后与缓存逐项一致的安装套数。
 `stratified_training_motions` 记录通过四个手机区域分层检查的训练动作数，包括过短而未产生窗口的动作。
 
-## V3 和 V4 的手持朝向
+## V3 起的手持朝向
 
 手机 +Y 沿长边，人体在 T-pose 中朝 +Z。以肘到腕为安装轴正向，从垂直位置偏转 0°～60°。
 若 +Y 朝前，向腕外延长线偏。若 +Y 朝后，向肘偏。安装参数在每段动作内固定，
@@ -54,7 +72,7 @@
 ## 构建和读取
 
 在仓库根目录使用 mobileposer Python 环境。默认配置见
-[amass_paraattach_eight_v4.yaml](../../configs/position/amass_paraattach_eight_v4.yaml)。
+[amass_paraattach_eight_v5.yaml](../../configs/position/amass_paraattach_eight_v5.yaml)。
 已有缓存可直接运行验收。构建命令只创建新目录，修改参数后需指定新的 `data.out_dir`。
 
 ```bash
@@ -69,20 +87,20 @@ from mobileposer_research.common.paths import resolve_path
 from mobileposer_research.position.data import load_config, load_norm_stats
 from mobileposer_research.position.data.paraattach_dataset import make_paraattach_loaders
 
-cfg = load_config(resolve_path("configs/position/amass_paraattach_eight_v4.yaml"))
+cfg = load_config(resolve_path("configs/position/amass_paraattach_eight_v5.yaml"))
 stats = load_norm_stats(resolve_path(cfg["data"]["out_dir"]) / "norm_stats.pt")
 train, val = make_paraattach_loaders(cfg, stats)
 x, y_watch, y_phone = next(iter(train))
 print(x.shape, y_watch.shape, y_phone.shape)
 ```
 
-训练入口为 `python -m mobileposer_research.position.train --config configs/position/amass_paraattach_eight_v4.yaml`。
+训练入口为 `python -m mobileposer_research.position.train --config configs/position/amass_paraattach_eight_v5.yaml`。
 训练会创建独立 run，默认设备为 CPU。验收只用随机初始化的分类器核对输入和双头输出。
 
 ## 四步实现与验收
 
 1. [读取原动作](../../mobileposer/amass_motion.py)。沿用原脚本的 SMPL+H 关节映射、
-   前 10 个 betas 和同步抽帧。使用配置指定的同一份 SMPL 男性模板，记录源 gender。
+   前 10 个 betas 和同步抽帧。记录源 gender，V5 据此选择对应的模板。
    仅接受可整倍数降至 30 Hz 的数据。检查 `summary.json` 中的输入数、模型摘要、
    排除原因和恢复清单。若解压文件不可读，可在原始数据根下的 `_recovered/<原相对路径>`
    保存从同一压缩包重新提取的完整副本，程序优先尝试原件。

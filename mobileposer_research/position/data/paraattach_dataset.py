@@ -28,6 +28,13 @@ def validate_config(cfg):
     d = cfg["data"]
     if config_protocol(cfg) != EIGHT_PROTOCOL or d["source"] != "amass_paraattach":
         raise ValueError("expected amass_paraattach with explicit eight-placement metadata")
+    if ("smpl_file" in d) == ("smpl_files" in d):
+        raise ValueError("specify either smpl_file or smpl_files")
+    if "smpl_files" in d:
+        paths = d["smpl_files"]
+        if (not isinstance(paths, dict) or set(paths) != {"male", "female"}
+                or not all(isinstance(p, str) and p.strip() for p in paths.values())):
+            raise ValueError("smpl_files requires male and female model paths")
     if (d["fps"], d["input_dim"], d["use_uwb"], d["acc_scale"]) != (FPS, 25, True, 30):
         raise ValueError("ParaAttach v1 requires 30 Hz, 25 features, UWB in meters and acc_scale=30")
     for key in ("window_len", "train_stride", "test_stride"):

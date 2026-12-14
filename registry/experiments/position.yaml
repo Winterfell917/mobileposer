@@ -4,6 +4,17 @@ task: watch_phone_position_classification
 # The expanded project target is defined in registry/datasets/real_uwb.yaml;
 # accepting that contract does not upgrade these historical runs.
 existing_experiments_placement_protocol: watch_wrist_phone_pocket_v1
+amass_paraattach_eight_s42_v5:
+  id: position-amass-paraattach-eight-s42-v5
+  status: configured
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  config: configs/position/amass_paraattach_eight_v5.yaml
+  data_cache: data/processed/position/amass_paraattach_eight_s42_v5
+  run_dir: runs/position/position-amass-paraattach-eight-s42-v5
+  entrypoint: mobileposer_research.position.data.build_paraattach
+  decision: docs/adr/0007-amass-paraattach.md
+  seed: 42
+  note: Select the male or female SMPL template by AMASS gender. Retain V4 splits and mount sampling.
 amass_paraattach_eight_s42_v4:
   id: position-amass-paraattach-eight-s42-v4
   status: data_prepared_not_trained

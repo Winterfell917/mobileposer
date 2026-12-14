@@ -95,6 +95,7 @@ def check(cfg):
                     or len(raw["poses"][::int(fps / FPS)]) >= 3):
                 raise ValueError(f"unexpected exclusion: {skip}")
     seen, checked = set(), Counter()
+    by_template = Counter()
     generator = region_generator(data["regions"])
     replayed = Counter()
     stratified = 0
@@ -112,6 +113,10 @@ def check(cfg):
             raise ValueError(f"duplicate or incorrectly split motion: {source}")
         seen.add(source)
         clip = read_clip(root, record, index)
+        if "smpl_files" in data:
+            if clip["gender"] != record["gender"] or clip["gender"] not in data["smpl_files"]:
+                raise ValueError(f"{source}: inconsistent SMPL template selection")
+            by_template[clip["gender"]] += 1
         mount_error = _check_mounts(clip, data["regions"])
         if clip["attach_config"] != sample_for_split(generator, cfg, source, split):
             raise ValueError(f"{source}: saved mounts differ from seeded replay")
@@ -159,6 +164,8 @@ def check(cfg):
             errors[name] = max(errors[name], value)
         peak = max(peak, (a.norm(dim=-1).max().item(), source))
 
+    if "smpl_files" in data and dict(by_template) != summary["by_template"]:
+        raise ValueError("SMPL template counts differ from the build summary")
     if (len(seen) + len(summary["skipped"]) != summary["input_count"]
             or any(checked[s] != len(index[f"{s}_index"]) for s in SPLITS)):
         raise ValueError("manifest coverage mismatch")

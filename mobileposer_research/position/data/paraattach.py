@@ -40,7 +40,14 @@ def extract_motion(path: Path, body) -> dict:
             raise ValueError(f"{path}: cannot decimate {fps} Hz exactly to {FPS} Hz")
         step = int(fps / FPS)
         poses, translations, betas = sample_frames(raw, step)
-        gender = str(raw["gender"].item())
+        gender = raw["gender"].item()
+    if isinstance(gender, bytes):
+        gender = gender.decode("utf-8")
+    gender = str(gender).strip().lower()
+    if isinstance(body, dict):
+        if gender not in body:
+            raise ValueError(f"{path}: unsupported AMASS gender {gender!r}")
+        body = body[gender]
     n = len(poses)
     if poses.shape != (n, 156) or translations.shape != (n, 3) or betas.shape != (10,) or not n:
         raise ValueError(f"{path}: expected SMPL+H poses [T,156], trans [T,3], >=10 betas")

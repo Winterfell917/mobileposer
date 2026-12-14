@@ -1,6 +1,8 @@
 # Position classification configs
 
-合成八组合默认使用 [amass_paraattach_eight_v4.yaml](amass_paraattach_eight_v4.yaml)。
+合成八组合默认使用 [amass_paraattach_eight_v5.yaml](amass_paraattach_eight_v5.yaml)。
+V5 从 AMASS 的 `gender` 选择 `data.smpl_files` 中的男女模板，模型文件在本地准备。
+读取现有单模板缓存时使用 [V4 配置](amass_paraattach_eight_v4.yaml)。
 每条动作在训练集分层采样 4 套，在验证集和测试集分别固定随机采样 4 套和 8 套。
 `data.mount_seed` 固定为 42，模型可以独立修改 `experiment.seed`。
 手持手机在 T-pose 中 +Y 朝前时向指尖偏，朝后时向肘偏。左右手分别使用

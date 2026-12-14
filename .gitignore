@@ -42,6 +42,8 @@ venv.bak/
 
 
 # Custom
+# Local SMPL model files. Previously tracked models remain tracked.
+/mobileposer/smpl/*.pkl
 **/.DS_Store
 **/__pycache__/
 **/lightning_logs/

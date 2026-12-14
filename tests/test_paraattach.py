@@ -16,9 +16,11 @@ import yaml
 
 from mobileposer_research.common.paths import resolve_path
 from mobileposer_research.position.data import load_config
-from mobileposer_research.position.data.build_paraattach import DEFAULT_CONFIG, build
+from mobileposer_research.position.data.build_paraattach import DEFAULT_CONFIG, build, load_smpl_models
 from mobileposer_research.position.data.check_paraattach import _check_hand_tpose, _check_strata, check
-from mobileposer_research.position.data.paraattach import ParaAttach, region_generator, sample_for_split, simulate
+from mobileposer_research.position.data.paraattach import (
+    ParaAttach, extract_motion, region_generator, sample_for_split, simulate,
+)
 from mobileposer_research.position.data.paraattach_dataset import (
     ParaAttachDataset, load_index, read_clip, recipe_id, validate_config,
 )
@@ -26,6 +28,47 @@ from mobileposer_research.position.placement import POCKET_PROTOCOL
 
 
 class ParaAttachTest(unittest.TestCase):
+    def test_gender_templates(self):
+        cfg = load_config(resolve_path(DEFAULT_CONFIG))
+        validate_config(cfg)
+        paths = cfg["data"]["smpl_files"]
+        if not all(resolve_path(p).is_file() for p in paths.values()):
+            self.skipTest("both SMPL templates required")
+        models, hashes = load_smpl_models(cfg["data"])
+        self.assertNotEqual(hashes["male"], hashes["female"])
+        legacy = load_config(resolve_path("configs/position/amass_paraattach_eight_v4.yaml"))
+        male, digest = load_smpl_models(legacy["data"])
+        self.assertEqual(digest, hashes["male"])
+
+        def extract(gender, body):
+            with io.BytesIO() as raw:
+                np.savez(raw, poses=np.zeros((6, 156)), trans=np.zeros((6, 3)),
+                         betas=np.linspace(-0.5, 0.5, 16), gender=gender, mocap_framerate=60)
+                raw.seek(0)
+                return extract_motion(raw, body)
+
+        female = extract(b" Female ", models)
+        self.assertEqual(female["gender"], "female")
+        torch.testing.assert_close(female["joint22"], extract("female", models["female"])["joint22"])
+        old = extract("female", male)
+        torch.testing.assert_close(extract("male", models)["joint22"], old["joint22"])
+        self.assertFalse(torch.allclose(female["joint22"], old["joint22"]))
+        for key in ("pose22", "trans", "betas"):
+            torch.testing.assert_close(female[key], old[key])
+        with self.assertRaisesRegex(ValueError, "unsupported AMASS gender"):
+            extract("unknown", models)
+
+    def test_template_config_is_unambiguous(self):
+        cfg = load_config(resolve_path(DEFAULT_CONFIG))
+        data = cfg["data"]
+        data["smpl_file"] = data["smpl_files"]["male"]
+        with self.assertRaisesRegex(ValueError, "either"):
+            validate_config(cfg)
+        del data["smpl_file"]
+        del data["smpl_files"]["female"]
+        with self.assertRaisesRegex(ValueError, "female"):
+            validate_config(cfg)
+
     def test_split_sampling_and_seed_independence(self):
         cfg = load_config(resolve_path(DEFAULT_CONFIG))
         v3 = load_config(resolve_path("configs/position/amass_paraattach_eight_v3.yaml"))
@@ -116,7 +159,9 @@ class ParaAttachTest(unittest.TestCase):
 
     def test_acceleration_windows_and_training(self):
         cfg = load_config(resolve_path(DEFAULT_CONFIG))
-        if not resolve_path(cfg["data"]["smpl_file"]).exists():
+        if not resolve_path(cfg["data"]["smpl_files"]["female"]).is_file():
+            cfg = load_config(resolve_path("configs/position/amass_paraattach_eight_v4.yaml"))
+        if "smpl_file" in cfg["data"] and not resolve_path(cfg["data"]["smpl_file"]).is_file():
             self.skipTest("SMPL model unavailable")
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -130,7 +175,8 @@ class ParaAttachTest(unittest.TestCase):
                 trans = np.zeros((len(time), 3))
                 trans[:, 2] = (2 if subject in ("02", "04") else 0.5) * time**2
                 np.savez(folder / "motion_poses.npz", poses=np.zeros((len(time), 156)),
-                         trans=trans, betas=np.zeros(16), gender="male", mocap_framerate=hz)
+                         trans=trans, betas=np.zeros(16), gender="female" if subject == "02" else "male",
+                         mocap_framerate=hz)
             cfg["data"].update(raw_dir=str(raw), out_dir=str(cache), amass_subsets=["CMU", "TotalCapture"],
                                val_subjects=["CMU/02"], test_subsets=["TotalCapture"])
             cfg["model"].update(n_hidden=8, n_lstm_layers=1, dropout=0.)
@@ -139,6 +185,8 @@ class ParaAttachTest(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 summary = build(cfg)
             self.assertEqual(summary["short_without_windows"], 1)
+            if "smpl_files" in cfg["data"]:
+                self.assertEqual(summary["by_template"], {"male": 3, "female": 1})
             self.assertEqual(summary["windows"], {"train": 64, "val": 64, "test": 128})
             with self.assertRaises(FileExistsError):
                 build(cfg)
