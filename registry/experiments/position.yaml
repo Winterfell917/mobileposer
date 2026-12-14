@@ -6,7 +6,7 @@ task: watch_phone_position_classification
 existing_experiments_placement_protocol: watch_wrist_phone_pocket_v1
 amass_paraattach_eight_s42_v7:
   id: position-amass-paraattach-eight-s42-v7
-  status: configured
+  status: data_prepared_not_trained
   placement_protocol: watch_wrist_phone_hand_pocket_v2
   config: configs/position/amass_paraattach_eight_v7.yaml
   data_cache: data/processed/position/amass_paraattach_eight_s42_v7
