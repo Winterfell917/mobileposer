@@ -4,6 +4,27 @@ task: watch_phone_position_classification
 # The expanded project target is defined in registry/datasets/real_uwb.yaml;
 # accepting that contract does not upgrade these historical runs.
 existing_experiments_placement_protocol: watch_wrist_phone_pocket_v1
+amass_paraattach_eight_s42_v7_b1024:
+  id: position-amass-paraattach-eight-s42-v7-b1024
+  status: completed
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  config: configs/position/amass_paraattach_eight_v7_b1024.yaml
+  data_cache: data/processed/position/amass_paraattach_eight_s42_v7
+  build_id: 10162d83c0a649b5b98e1bc7aa9ccb30
+  run_dir: runs/position/position-amass-paraattach-eight-s42-v7-b1024
+  entrypoint: mobileposer_research.position.train_paraattach
+  evaluation: mobileposer_research.position.evaluate_paraattach
+  checkpoint: runs/position/position-amass-paraattach-eight-s42-v7-b1024/checkpoints/best_joint_acc.pt
+  metrics: runs/position/position-amass-paraattach-eight-s42-v7-b1024/evaluation/metrics.json
+  report: docs/paraattach_v7_evaluation_2026-12-14.md
+  best_epoch: 12
+  epochs_completed: 18
+  val_joint_acc: 0.9142693730529595
+  test_joint_acc: 0.9212861264027101
+  real_pooled_joint_acc: 0.25056277056277054
+  external_p05_joint_acc: 0.16887542597500946
+  seed: 42
+  note: Full unfiltered V7 windows, single-GPU BiLSTM. Select by synthetic validation joint accuracy only.
 amass_paraattach_eight_s42_v7:
   id: position-amass-paraattach-eight-s42-v7
   status: data_prepared_not_trained
