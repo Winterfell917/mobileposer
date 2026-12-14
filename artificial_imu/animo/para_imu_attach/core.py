@@ -1003,7 +1003,7 @@ class ParaAttach:
         return state
 
     @staticmethod
-    def calc_signal(state, fps, acc_noise_std=0.0):
+    def calc_signal(state, fps, acc_noise_std=0.0, smooth_n=2):
         """
         模拟理想 IMU 信号（无漂移、含重力）。
 
@@ -1011,24 +1011,27 @@ class ParaAttach:
             ori:  [B, T, N, 3, 3]  IMU 全局朝向
             pos:  [B, T, N, 3]     IMU 全局位置
             fps:  帧率
+            smooth_n: 中心差分在当前帧前后各跨的帧数，1 表示不平滑。
 
         Returns:
             dict: ori_signal [B, T, N, 3, 3], acc_signal [B, T, N, 3]
         """
         ori, pos = state["imu_orientation"], state["imu_position"]
-        B, T, n_imu = ori.shape[:3]
+        if type(smooth_n) is not int or smooth_n < 1:
+            raise ValueError("smooth_n must be a positive integer")
 
-        # 并行化中心差分计算加速度: acc[i] = (pos[i] + pos[i+2] - 2*pos[i+1]) * fps^2
-        pos_prev = pos[:, :-2]    # [B, T-2, N, 3]  pos[:, i]
-        pos_curr = pos[:, 1:-1]   # [B, T-2, N, 3]  pos[:, i+1]
-        pos_next = pos[:, 2:]     # [B, T-2, N, 3]  pos[:, i+2]
-        acc = (pos_prev + pos_next - 2 * pos_curr) * fps ** 2  # [B, T-2, N, 3]
+        # 首尾帧补零。内部默认相邻帧差分，两侧帧数充足时改用跨帧二阶差分。
+        def difference(h):
+            return (pos[:, :-2*h] + pos[:, 2*h:] - 2 * pos[:, h:-h]) * (fps / h) ** 2
+
+        acc = torch.zeros_like(pos)
+        acc[:, 1:-1] = difference(1)
+        if smooth_n > 1 and pos.shape[1] > 2 * smooth_n:
+            acc[:, smooth_n:-smooth_n] = difference(smooth_n)
 
         if acc_noise_std > 0.0:
-            acc += torch.randn_like(acc) * acc_noise_std
+            acc[:, 1:-1] += torch.randn_like(acc[:, 1:-1]) * acc_noise_std
 
-        # 首尾补零，恢复原始时间维度
-        acc = torch.cat([torch.zeros_like(acc[:, [0]]), acc, torch.zeros_like(acc[:, [0]])], dim=1)
         # 模拟加速度计自带的重力加速度测量 默认加速度是世界坐标系下的加速度测量值
         acc += G[None, None, None, :].to(acc.device)
 

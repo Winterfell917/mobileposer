@@ -16,10 +16,16 @@ import yaml
 
 from mobileposer_research.common.paths import resolve_path
 from mobileposer_research.position.data import load_config
-from mobileposer_research.position.data.build_paraattach import DEFAULT_CONFIG, build, load_smpl_models
-from mobileposer_research.position.data.check_paraattach import _check_hand_tpose, _check_strata, check
+from artificial_imu.animo.para_imu_attach.core import G
+from mobileposer_research.position.data.build_paraattach import (
+    DEFAULT_CONFIG, anomaly_counts, build, count_anomalies, load_smpl_models,
+)
+from mobileposer_research.position.data.check_paraattach import (
+    _acceleration_error, _check_hand_tpose, _check_strata, check,
+)
 from mobileposer_research.position.data.paraattach import (
-    ParaAttach, extract_motion, region_generator, sample_for_split, simulate,
+    ParaAttach, acceleration_peaks, configured_smooth_n, extract_motion, region_generator,
+    rotation_jumps, sample_for_split, simulate,
 )
 from mobileposer_research.position.data.paraattach_dataset import (
     ParaAttachDataset, load_index, read_clip, recipe_id, validate_config,
@@ -28,6 +34,80 @@ from mobileposer_research.position.placement import POCKET_PROTOCOL
 
 
 class ParaAttachTest(unittest.TestCase):
+    def test_smooth_n_cross_frame_difference(self):
+        # A one-frame displacement distinguishes a wide difference from adjacent frames.
+        pos = torch.zeros(2, 9, 6, 3)
+        pos[0, 4, 5, 0] = 1.
+        pos[1, :, :, 2] = torch.arange(9.)[:, None].square()
+
+        def linear(p, **kwargs):
+            state = dict(imu_position=p, imu_orientation=torch.eye(3).expand(*p.shape[:-1], 3, 3))
+            return ParaAttach.calc_signal(state, fps=30, **kwargs)["acc_signal"] - G
+
+        acc = linear(pos)
+        torch.testing.assert_close(acc[0, :, 5, 0], torch.tensor([0., 0., 225., 0., -450., 0., 225., 0., 0.]))
+        self.assertEqual(linear(pos, smooth_n=1)[0, 4, 5, 0], -1800.)
+        self.assertEqual(linear(pos, smooth_n=3)[0, 4, 5, 0], -200.)
+        self.assertTrue((acc[1, 1:-1, :, 2] == 1800.).all())
+        self.assertGreater(_acceleration_error(pos, acc, 1), 0.)
+        for length in (3, 4, 5, 9):
+            p = pos[:, :length]
+            for lag in (1, 2, 3, 8):
+                self.assertLess(_acceleration_error(p, linear(p, smooth_n=lag), lag), 1e-4)
+        with self.assertRaisesRegex(ValueError, "smooth_n"):
+            linear(pos, smooth_n=0)
+
+    def test_anomaly_config(self):
+        cfg = load_config(resolve_path(DEFAULT_CONFIG))
+        d = cfg["data"]
+        self.assertEqual(d["smooth_n"], 2)
+        self.assertEqual(d["anomaly_thresholds"], dict(rotation_jump_deg=45., acceleration_m_s2=100.))
+        identity = recipe_id(cfg)
+        del d["smooth_n"]
+        self.assertEqual(configured_smooth_n(d), 2)
+        legacy = load_config(resolve_path("configs/position/amass_paraattach_eight_v5.yaml"))
+        self.assertEqual(configured_smooth_n(legacy["data"]), 1)
+        d["smooth_n"] = 1
+        self.assertNotEqual(identity, recipe_id(cfg))
+        for bad in (0, -1, True, 1.5):
+            d["smooth_n"] = bad
+            with self.assertRaisesRegex(ValueError, "smooth_n"):
+                validate_config(cfg)
+        d["smooth_n"] = 2
+        for key, bad in (("rotation_jump_deg", 181), ("acceleration_m_s2", float("nan")),
+                         ("acceleration_m_s2", 0)):
+            d["anomaly_thresholds"] = dict(rotation_jump_deg=45., acceleration_m_s2=100.)
+            d["anomaly_thresholds"][key] = bad
+            with self.assertRaisesRegex(ValueError, key):
+                validate_config(cfg)
+
+    def test_rotation_jump_before_decimation(self):
+        poses = np.zeros((6, 156))
+        poses[1, 3 * 19] = math.pi / 2  # discarded when sampling 60 Hz at 30 Hz
+        poses[:, 0] = np.deg2rad([179, -179] * 3)
+        poses[1, 66] = math.pi  # finger rotations are out of scope
+        jumps = rotation_jumps(poses, 60, 45)
+        self.assertEqual([(e["raw_frame_from"], e["raw_frame_to"], e["joint"]) for e in jumps],
+                         [(0, 1, "right_elbow"), (1, 2, "right_elbow")])
+        self.assertAlmostEqual(jumps[0]["angle_deg"], 90.)
+        self.assertEqual(jumps[0]["time_s"], 1 / 60)
+        self.assertEqual(rotation_jumps(poses[::2], 30, 45), [])
+        self.assertEqual(rotation_jumps(poses, 60, 91), [])
+
+    def test_acceleration_anomaly_counting(self):
+        a = torch.zeros(2, 5, 6, 3)
+        a[:, 2, 4, :2] = torch.tensor([80., 80.])
+        a[0, 1, 0, 0] = 100.
+        peaks = acceleration_peaks(a, 100)
+        self.assertEqual([(e["variant"], e["frame"], e["placement"]) for e in peaks],
+                         [(0, 2, "left_hand"), (1, 2, "left_hand")])
+        self.assertAlmostEqual(peaks[0]["norm_m_s2"], math.hypot(80, 80), places=4)
+        counts = anomaly_counts()
+        count_anomalies(counts, "train", [dict(joint_id=19)], peaks)
+        self.assertEqual(counts["train"], dict(flagged_motions=1, rotation_motions=1, rotation_jumps=1,
+                                              acceleration_motions=1, acceleration_peaks=2))
+        self.assertEqual(counts["test"]["flagged_motions"], 0)
+
     def test_gender_templates(self):
         cfg = load_config(resolve_path(DEFAULT_CONFIG))
         validate_config(cfg)
@@ -174,7 +254,11 @@ class ParaAttachTest(unittest.TestCase):
                 # Keep a very different validation distribution to detect leakage.
                 trans = np.zeros((len(time), 3))
                 trans[:, 2] = (2 if subject in ("02", "04") else 0.5) * time**2
-                np.savez(folder / "motion_poses.npz", poses=np.zeros((len(time), 156)),
+                poses = np.zeros((len(time), 156))
+                if subject == "03":  # No complete windows. Both diagnostics must still run.
+                    poses[1, 3 * 19] = math.pi / 2
+                    trans[10, 0] = 1.
+                np.savez(folder / "motion_poses.npz", poses=poses,
                          trans=trans, betas=np.zeros(16), gender="female" if subject == "02" else "male",
                          mocap_framerate=hz)
             cfg["data"].update(raw_dir=str(raw), out_dir=str(cache), amass_subsets=["CMU", "TotalCapture"],
@@ -185,6 +269,12 @@ class ParaAttachTest(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 summary = build(cfg)
             self.assertEqual(summary["short_without_windows"], 1)
+            if "anomaly_thresholds" in cfg["data"]:
+                train_counts = summary["anomalies"]["by_split"]["train"]
+                self.assertEqual(train_counts["flagged_motions"], 1)
+                self.assertEqual(train_counts["rotation_jumps"], 2)
+                self.assertEqual(train_counts["acceleration_peaks"], 4 * 6 * 3)
+                self.assertEqual(summary["smooth_n"], 2)
             if "smpl_files" in cfg["data"]:
                 self.assertEqual(summary["by_template"], {"male": 3, "female": 1})
             self.assertEqual(summary["windows"], {"train": 64, "val": 64, "test": 128})

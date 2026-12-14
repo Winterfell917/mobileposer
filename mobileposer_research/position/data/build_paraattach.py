@@ -14,11 +14,26 @@ import torch
 from mobileposer.articulate.model import ParametricModel
 from mobileposer_research.common.paths import resolve_path
 from . import load_config
-from .paraattach import (JOINTS, META, PLACEMENTS, SPLITS, ParaAttach, extract_motion,
-                         region_generator, sample_for_split, simulate)
+from .paraattach import (JOINTS, META, PLACEMENTS, SPLITS, ParaAttach, acceleration_peaks,
+                         configured_smooth_n, extract_motion, region_generator, sample_for_split, simulate)
 from .paraattach_dataset import INDEX, SCHEMA, pair_features, recipe_id, validate_config
 
-DEFAULT_CONFIG = "configs/position/amass_paraattach_eight_v5.yaml"
+DEFAULT_CONFIG = "configs/position/amass_paraattach_eight_v6.yaml"
+ANOMALY_LOG = "anomalies.jsonl"
+
+
+def anomaly_counts():
+    return {split: dict(flagged_motions=0, rotation_motions=0, rotation_jumps=0,
+                        acceleration_motions=0, acceleration_peaks=0) for split in SPLITS}
+
+
+def count_anomalies(counts, split, jumps, peaks):
+    row = counts[split]
+    row["flagged_motions"] += bool(jumps or peaks)
+    row["rotation_motions"] += bool(jumps)
+    row["rotation_jumps"] += len(jumps)
+    row["acceleration_motions"] += bool(peaks)
+    row["acceleration_peaks"] += len(peaks)
 
 
 def load_smpl_models(data):
@@ -111,10 +126,15 @@ def build(cfg):
     body, model_hashes = load_smpl_models(data)
     generator = region_generator(data["regions"])
     simulator = ParaAttach()
+    smooth_n = configured_smooth_n(data)
+    thresholds = data.get("anomaly_thresholds", {})
     shared = dict(**META, schema=SCHEMA, recipe_id=recipe_id(cfg), build_id=uuid.uuid4().hex,
-                  placements=PLACEMENTS, joint_ids=list(JOINTS), variants=data["variants"])
+                  placements=PLACEMENTS, joint_ids=list(JOINTS), variants=data["variants"], smooth_n=smooth_n)
     out.mkdir(parents=True, exist_ok=False)
     (out / "motions").mkdir()
+    if thresholds:
+        anomalies = anomaly_counts()
+        (out / ANOMALY_LOG).touch(exist_ok=False)
     moments = TrainingMoments()
     records, skipped, recovered = [], [], []
     indices = {key: [] for key in SPLITS}
@@ -124,20 +144,29 @@ def build(cfg):
         split = split_for(source, data)
         path = root / source
         try:
-            motion = extract_motion(path, body)
+            motion = extract_motion(path, body, rotation_jump_deg=thresholds.get("rotation_jump_deg"))
         except (BadZipFile, EOFError, OSError, ValueError, KeyError) as exc:
             backup = root / "_recovered" / source
             if not backup.exists():
                 skipped.append({"source": source, "error": str(exc)})
                 continue
-            motion = extract_motion(backup, body)
+            motion = extract_motion(backup, body, rotation_jump_deg=thresholds.get("rotation_jump_deg"))
             recovered.append(source)
         n = len(motion["trans"])
         if n < 3:
             skipped.append({"source": source, "error": "fewer than 3 resampled frames"})
             continue
         mounts = sample_for_split(generator, cfg, source, split)
-        signals = simulate(motion, mounts, simulator)
+        signals = simulate(motion, mounts, simulator, smooth_n=smooth_n)
+        if thresholds:
+            jumps = motion.pop("rotation_jumps")
+            peaks = acceleration_peaks(signals["acceleration"], thresholds["acceleration_m_s2"])
+            if jumps or peaks:
+                count_anomalies(anomalies, split, jumps, peaks)
+                report = dict(source=source, split=split, source_fps=motion["source_fps"], fps=motion["fps"],
+                              rotation_jumps=jumps, acceleration_peaks=peaks)
+                with (out / ANOMALY_LOG).open("a", encoding="utf-8") as log:
+                    log.write(json.dumps(report, allow_nan=False) + "\n")
         clip = dict(shared, variants=len(mounts), source=source, split=split, **motion, **signals)
         dest = f"motions/{i:05d}.pt"
         torch.save(clip, out / dest)
@@ -165,6 +194,8 @@ def build(cfg):
                    skipped=skipped, recovered=recovered, smpl_sha256=model_hashes)
     if "smpl_files" in data:
         summary["by_template"] = dict(Counter(r["gender"] for r in records))
+    if thresholds:
+        summary["anomalies"] = dict(file=ANOMALY_LOG, thresholds=thresholds, by_split=anomalies)
     torch.save(dict(**shared, **stats), out / "norm_stats.pt")
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     (out / "manifest.json").write_text(json.dumps(dict(config=cfg, records=records), ensure_ascii=False, indent=2))

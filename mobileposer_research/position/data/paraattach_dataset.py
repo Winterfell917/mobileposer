@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import torch
@@ -37,6 +38,17 @@ def validate_config(cfg):
             raise ValueError("smpl_files requires male and female model paths")
     if (d["fps"], d["input_dim"], d["use_uwb"], d["acc_scale"]) != (FPS, 25, True, 30):
         raise ValueError("ParaAttach v1 requires 30 Hz, 25 features, UWB in meters and acc_scale=30")
+    if "smooth_n" in d and (type(d["smooth_n"]) is not int or d["smooth_n"] <= 0):
+        raise ValueError("smooth_n must be a positive integer")
+    if "anomaly_thresholds" in d:
+        thresholds = d["anomaly_thresholds"]
+        if not isinstance(thresholds, dict) or set(thresholds) != {"rotation_jump_deg", "acceleration_m_s2"}:
+            raise ValueError("anomaly_thresholds requires rotation_jump_deg and acceleration_m_s2")
+        for key, value in thresholds.items():
+            if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+                raise ValueError(f"{key} must be finite and positive")
+        if thresholds["rotation_jump_deg"] > 180:
+            raise ValueError("rotation_jump_deg cannot exceed 180 degrees")
     for key in ("window_len", "train_stride", "test_stride"):
         if type(d[key]) is not int or d[key] <= 0:
             raise ValueError(f"{key} must be a positive integer")
@@ -98,6 +110,7 @@ def read_clip(root: Path, record: dict, index: dict) -> dict:
     if (clip["schema"] != SCHEMA or clip["recipe_id"] != index["recipe_id"]
             or clip["build_id"] != index["build_id"]
             or clip["source"] != record["source"] or clip["split"] != record["split"]
+            or clip.get("smooth_n", 1) != index.get("smooth_n", 1)
             or clip["placements"] != PLACEMENTS or tuple(clip["joint_ids"]) != JOINTS
             or clip["fps"] != FPS):
         raise ValueError(f"cache/manifest mismatch: {record['file']}")

@@ -1,7 +1,10 @@
 # Position classification configs
 
-合成八组合默认使用 [amass_paraattach_eight_v5.yaml](amass_paraattach_eight_v5.yaml)。
-V5 从 AMASS 的 `gender` 选择 `data.smpl_files` 中的男女模板，模型文件在本地准备。
+合成八组合默认使用 [amass_paraattach_eight_v6.yaml](amass_paraattach_eight_v6.yaml)。
+V6 在 30 Hz 设备位置上用 `data.smooth_n: 2` 做跨帧二阶差分，设为 1 可关闭平滑。
+`data.anomaly_thresholds` 控制原始关节旋转和合成加速度的报告阈值，超限记录在
+`anomalies.jsonl`，保留原窗口和标签。
+V5 起从 AMASS 的 `gender` 选择 `data.smpl_files` 中的男女模板，模型文件在本地准备。
 读取现有单模板缓存时使用 [V4 配置](amass_paraattach_eight_v4.yaml)。
 每条动作在训练集分层采样 4 套，在验证集和测试集分别固定随机采样 4 套和 8 套。
 `data.mount_seed` 固定为 42，模型可以独立修改 `experiment.seed`。

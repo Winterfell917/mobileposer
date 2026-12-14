@@ -12,10 +12,26 @@ import torch
 from mobileposer_research.common.paths import resolve_path
 from mobileposer_research.position.models import PosClassifier
 from . import load_config
-from .build_paraattach import DEFAULT_CONFIG, split_for
-from .paraattach import (FPS, JOINTS, PLACEMENTS, SPLITS, ParaAttach, region_generator,
-                         sample_for_split, variant_count)
+from .build_paraattach import ANOMALY_LOG, DEFAULT_CONFIG, anomaly_counts, count_anomalies, split_for
+from .paraattach import (FPS, JOINTS, PLACEMENTS, SPLITS, ParaAttach, acceleration_peaks,
+                         configured_smooth_n, region_generator, rotation_jumps, sample_for_split, variant_count)
 from .paraattach_dataset import ParaAttachDataset, load_index, read_clip
+
+
+def _acceleration_error(p, a, smooth_n):
+    """Independently select each frame's two neighbours, including edge fallbacks."""
+    t = torch.arange(1, p.shape[1] - 1)
+    wide = (t >= smooth_n) & (t + smooth_n < p.shape[1])
+    h = torch.where(wide, smooth_n, 1)
+    scale = torch.where(wide, (FPS / smooth_n) ** 2, float(FPS ** 2))
+    expected = (p[:, t - h] + p[:, t + h] - 2 * p[:, t]) * scale[None, :, None, None]
+    return max((a[:, 1:-1] - expected).abs().max().item(), a[:, [0, -1]].abs().max().item())
+
+
+def _anomaly_reports(path):
+    with path.open(encoding="utf-8") as log:
+        for line in log:
+            yield json.loads(line)
 
 
 def _check_mounts(clip, regions):
@@ -87,6 +103,14 @@ def check(cfg):
     summary = json.loads((root / "summary.json").read_text())
     if summary["build_id"] != index["build_id"]:
         raise ValueError("summary and index refer to different builds")
+    smooth_n = configured_smooth_n(data)
+    if any(x.get("smooth_n", 1) != smooth_n for x in (summary, index)):
+        raise ValueError("inconsistent smooth_n")
+    thresholds = data.get("anomaly_thresholds")
+    if thresholds:
+        reports = _anomaly_reports(root / ANOMALY_LOG)
+        counts = anomaly_counts()
+        raw_root = resolve_path(data["raw_dir"])
     for skip in summary["skipped"]:
         # Short clips cannot supply a single second difference. Verify this from the source.
         with np.load(resolve_path(data["raw_dir"]) / skip["source"], allow_pickle=False) as raw:
@@ -145,11 +169,21 @@ def check(cfg):
         if not all(torch.isfinite(clip[key]).all() for key in
                    ("joint22", "trans", "pose22", "imu_position", "orientation", "acceleration", "uwb_distance_m")):
             raise ValueError(f"non-finite cache: {source}")
-        diff = (p[:, :-2] + p[:, 2:] - 2 * p[:, 1:-1]) * FPS**2
+        if thresholds:
+            path = raw_root / "_recovered" / source if source in summary["recovered"] else raw_root / source
+            with np.load(path, allow_pickle=False) as raw:
+                fps = float(raw["mocap_framerate"])
+                jumps = rotation_jumps(raw["poses"], fps, thresholds["rotation_jump_deg"])
+            peaks = acceleration_peaks(a, thresholds["acceleration_m_s2"])
+            if jumps or peaks:
+                count_anomalies(counts, split, jumps, peaks)
+                if next(reports, None) != dict(source=source, split=split, source_fps=fps, fps=FPS,
+                                               rotation_jumps=jumps, acceleration_peaks=peaks):
+                    raise ValueError(f"{source}: anomaly report differs from raw motions or cached signals")
         d = torch.stack([(p[:, :, w] - p[:, :, 2 + f]).norm(dim=-1)
                          for w in range(2) for f in range(4)], dim=-1)
         err = dict(root_m=clip["joint22"][:, 0].abs().max().item(), mount_m=mount_error,
-                   acceleration_m_s2=(a[:, 1:-1] - diff).abs().max().item(),
+                   acceleration_m_s2=_acceleration_error(p, a, smooth_n),
                    distance_m=(d - clip["uwb_distance_m"]).abs().max().item())
         if "hand_tpose_projection" in limits:
             err["hand_tpose_projection"] = _check_hand_tpose(clip, body, hand_counts)
@@ -164,6 +198,9 @@ def check(cfg):
             errors[name] = max(errors[name], value)
         peak = max(peak, (a.norm(dim=-1).max().item(), source))
 
+    if thresholds and (next(reports, None) is not None or summary["anomalies"] != dict(
+            file=ANOMALY_LOG, thresholds=thresholds, by_split=counts)):
+        raise ValueError("anomaly log or summary mismatch")
     if "smpl_files" in data and dict(by_template) != summary["by_template"]:
         raise ValueError("SMPL template counts differ from the build summary")
     if (len(seen) + len(summary["skipped"]) != summary["input_count"]
@@ -181,6 +218,7 @@ def check(cfg):
     if lw.shape != (8, 2) or lp.shape != (8, 4) or not all(torch.isfinite(t).all() for t in (x, lw, lp)):
         raise ValueError("invalid model input or output")
     return dict(build_id=index["build_id"], motions=len(seen), frames=total_frames,
+                smooth_n=smooth_n, anomalies=summary.get("anomalies"),
                 variants=data["variants"], replayed_mount_sets=dict(replayed),
                 stratified_training_motions=stratified,
                 hand_tpose_mounts=dict(hand_counts),

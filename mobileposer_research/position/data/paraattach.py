@@ -6,10 +6,12 @@ import math
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial.transform import Rotation
 import torch
 
 from artificial_imu.animo.para_imu_attach import AttachmentConfigGenerator, ParaAttach
 from artificial_imu.animo.para_imu_attach.core import G
+from artificial_imu.animo.skeleton.smpl_body import JOINT_NAME
 from mobileposer.amass_motion import AMASS_TO_MODEL, sample_frames, smpl24_axes
 from mobileposer.articulate.math import axis_angle_to_rotation_matrix
 from mobileposer_research.position.placement import EIGHT_PROTOCOL, placement_metadata
@@ -31,15 +33,52 @@ def mount_seed(cfg):
     return cfg["data"].get("mount_seed", cfg["experiment"]["seed"])
 
 
+def configured_smooth_n(data):
+    # V1–V5 predate both fields. Preserve their signal definition and recipe hashes.
+    if "smooth_n" not in data and "anomaly_thresholds" not in data:
+        return 1
+    return data.get("smooth_n", 2)
+
+
+def rotation_jumps(poses, fps, threshold_deg):
+    """Shortest relative angle of each body joint at the native AMASS frame rate."""
+    if poses.ndim != 2 or poses.shape[1] != 156:
+        raise ValueError("expected raw SMPL+H poses [T,156]")
+    axes = poses[:, :66].reshape(-1, 3)
+    if not np.isfinite(axes).all():
+        raise ValueError("non-finite raw body rotation")
+    if len(poses) < 2:
+        return []
+    q = Rotation.from_rotvec(axes).as_quat().reshape(-1, 22, 4)
+    # q and -q represent the same rotation, including across the +/- pi boundary.
+    dot = np.einsum("tji,tji->tj", q[:-1], q[1:])
+    angles = np.degrees(2 * np.arccos(np.minimum(np.abs(dot), 1.0)))
+    return [dict(raw_frame_from=t, raw_frame_to=t + 1, time_s=(t + 1) / fps,
+                 joint_id=j, joint=JOINT_NAME[j], angle_deg=float(angles[t, j]))
+            for t, j in np.argwhere(angles > threshold_deg).tolist()]
+
+
+def acceleration_peaks(acceleration, threshold_m_s2):
+    """One event per variant, frame and device, before windowing or normalization."""
+    norms = acceleration.norm(dim=-1)
+    return [dict(variant=v, frame=t, time_s=t / FPS, placement=PLACEMENTS[j],
+                 norm_m_s2=norms[v, t, j].item())
+            for v, t, j in (norms > threshold_m_s2).nonzero().tolist()]
+
+
 @torch.no_grad()
-def extract_motion(path: Path, body) -> dict:
+def extract_motion(path: Path, body, *, rotation_jump_deg=None) -> dict:
     """Run the original SMPL FK without root translation or mesh skinning."""
     with np.load(path, allow_pickle=False) as raw:
         fps = float(raw["mocap_framerate"])
         if not math.isfinite(fps) or fps < FPS or fps % FPS:
             raise ValueError(f"{path}: cannot decimate {fps} Hz exactly to {FPS} Hz")
         step = int(fps / FPS)
-        poses, translations, betas = sample_frames(raw, step)
+        arrays = {key: raw[key] for key in ("poses", "trans", "betas")}
+        diagnostics = {}
+        if rotation_jump_deg is not None:
+            diagnostics["rotation_jumps"] = rotation_jumps(arrays["poses"], fps, rotation_jump_deg)
+        poses, translations, betas = sample_frames(arrays, step)
         gender = raw["gender"].item()
     if isinstance(gender, bytes):
         gender = gender.decode("utf-8")
@@ -62,7 +101,7 @@ def extract_motion(path: Path, body) -> dict:
     if not all(torch.isfinite(x).all() for x in (pose22, joint22, trans, shape)):
         raise ValueError(f"{path}: non-finite motion")
     return dict(pose22=pose22, joint22=joint22, trans=trans, betas=shape, gender=gender,
-                source_fps=fps, fps=FPS)
+                source_fps=fps, fps=FPS, **diagnostics)
 
 
 def region_generator(regions: dict) -> AttachmentConfigGenerator:
@@ -125,7 +164,7 @@ def sample_for_split(generator, cfg, source, split):
 
 
 @torch.no_grad()
-def simulate(motion: dict, mounts: list, simulator: ParaAttach) -> dict:
+def simulate(motion: dict, mounts: list, simulator: ParaAttach, *, smooth_n=2) -> dict:
     """Each variant supplies six candidate trajectories, reused across eight pairs."""
     if len(motion["trans"]) < 3 or motion["fps"] != FPS or not mounts:
         raise ValueError("need >=3 frames at 30 Hz and at least one mount")
@@ -135,7 +174,7 @@ def simulate(motion: dict, mounts: list, simulator: ParaAttach) -> dict:
             raise ValueError("wrong joint order or device count")
         state = simulator.forward(motion["pose22"][None], motion["joint22"][None],
                                   motion["trans"][None], config)
-        simulator.calc_signal(state, fps=FPS)
+        simulator.calc_signal(state, fps=FPS, smooth_n=smooth_n)
         pos = state["imu_position"][0]
         acc = state["acc_signal"][0] - G
         ori = state["ori_signal"][0]  # R_MS already includes the mount.
