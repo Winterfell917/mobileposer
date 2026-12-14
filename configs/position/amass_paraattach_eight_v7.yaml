@@ -1,0 +1,105 @@
+experiment:
+  name: position-amass-paraattach-eight-s42-v7
+  seed: 42
+data:
+  source: amass_paraattach
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  raw_dir: data/raw/AMASS
+  smpl_files:
+    male: mobileposer/smpl/basicmodel_m.pkl
+    female: mobileposer/smpl/basicmodel_f.pkl
+  out_dir: data/processed/position/amass_paraattach_eight_s42_v7
+  amass_subsets: [ACCAD, BioMotionLab_NTroje, CMU, TotalCapture]
+  # Fixed development groups. Keep all TotalCapture recordings separate.
+  test_subsets: [TotalCapture]
+  val_subjects:
+    - BioMotionLab_NTroje/rub002
+    - BioMotionLab_NTroje/rub011
+    - BioMotionLab_NTroje/rub022
+    - BioMotionLab_NTroje/rub033
+    - BioMotionLab_NTroje/rub044
+    - BioMotionLab_NTroje/rub055
+    - BioMotionLab_NTroje/rub066
+    - BioMotionLab_NTroje/rub077
+    - BioMotionLab_NTroje/rub088
+    - BioMotionLab_NTroje/rub099
+    - CMU/02
+    - CMU/11
+    - CMU/25
+    - CMU/35
+    - CMU/45
+    - CMU/55
+    - CMU/70
+    - CMU/80
+    - CMU/90
+    - CMU/102
+  fps: 30
+  # Central second difference at t +/- smooth_n (30 Hz). Use 1 to disable smoothing.
+  smooth_n: 2
+  # Diagnostic only. Never remove motions, change windows or clip accelerations.
+  anomaly_thresholds:
+    rotation_jump_deg: 45.0  # consecutive original AMASS frames, before decimation
+    # pos_eight p01-p05: highest individual P99.99, rounded up to 5 m/s^2.
+    # Both sides share a threshold. See ADR 0007 for the read-only calibration.
+    acceleration_m_s2:
+      wrist: 100.0
+      thigh_pocket: 90.0
+      hand: 95.0
+  window_len: 90
+  train_stride: 15
+  test_stride: 15
+  acc_scale: 30.0
+  input_dim: 25
+  use_uwb: true
+  # Freeze the mounts independently of model initialization and loader shuffling.
+  mount_seed: 42
+  variants: {train: 4, val: 4, test: 8}
+  # Cross normal_flip with the two halves of each phone's normal_twist_deg.
+  # Validation and test always use fixed, independent random draws.
+  train_sampling: stratified
+  # Initial geometric priors, not measured mounts. Angles in degrees.
+  regions:
+    left_wrist: &watch
+      axial_pos: [0.85, 0.98]
+      radius_m: [0.025, 0.040]
+      axis_twist_deg: [-30, 30]
+      normal_twist_deg: [-15, 15]
+      normal_flip_prob: 0.0
+    right_wrist: *watch
+    left_thigh_pocket: &pocket
+      axial_pos: [0.15, 0.40]
+      radius_m: [0.07, 0.11]
+      axis_twist_deg: [-30, 30]
+      normal_twist_deg: [60, 120]
+      normal_flip_prob: 0.5
+    right_thigh_pocket: *pocket
+    left_hand: &hand
+      axial_pos: [0.20, 0.40]
+      radius_m: [0.0, 0.02]
+      axis_twist_deg: [-60, 60]
+      # In T-pose the unflipped phone +Y points backward on the left,
+      # forward on the right. Flipping reverses both +Y projections.
+      normal_twist_deg: [0, 60]
+      normal_flip_prob: 0.5
+    right_hand:
+      <<: *hand
+      normal_twist_deg: [-60, 0]
+checks:
+  hand_tpose: true
+model:
+  n_phone_classes: 4
+  n_hidden: 128
+  n_lstm_layers: 2
+  bidirectional: true
+  dropout: 0.3
+train:
+  run_dir: runs/position/position-amass-paraattach-eight-s42-v7
+  ckpt_dir: runs/position/position-amass-paraattach-eight-s42-v7/checkpoints
+  log_dir: runs/position/position-amass-paraattach-eight-s42-v7/logs
+  batch_size: 128
+  num_workers: 0
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 40
+  device: cpu
+  log_every: 20

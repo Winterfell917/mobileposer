@@ -19,6 +19,8 @@ from mobileposer_research.position.placement import EIGHT_PROTOCOL, placement_me
 # Channel order is physical placement order, independent of legacy mesh slots.
 META = placement_metadata(EIGHT_PROTOCOL)
 PLACEMENTS = META["watch_classes"] + META["phone_classes"]
+# Keep the physical channel order, sharing a diagnostic limit across left/right.
+ACC_GROUPS = tuple(name.split("_", 1)[1] for name in PLACEMENTS)
 JOINTS = (18, 19, 1, 2, 20, 21)
 SPLITS = ("train", "val", "test")
 FPS = 30
@@ -58,12 +60,31 @@ def rotation_jumps(poses, fps, threshold_deg):
             for t, j in np.argwhere(angles > threshold_deg).tolist()]
 
 
+def acceleration_limits(threshold_m_s2):
+    """Expand V6's scalar or V7's placement groups in physical device order."""
+    if isinstance(threshold_m_s2, dict):
+        if set(threshold_m_s2) != set(ACC_GROUPS):
+            raise ValueError("acceleration_m_s2 requires wrist, thigh_pocket and hand")
+        limits = tuple(threshold_m_s2[group] for group in ACC_GROUPS)
+    else:
+        limits = (threshold_m_s2,) * len(PLACEMENTS)
+    if any(type(x) not in (int, float) or not math.isfinite(x) or x <= 0 for x in limits):
+        raise ValueError("acceleration_m_s2 limits must be finite and positive")
+    return limits
+
+
 def acceleration_peaks(acceleration, threshold_m_s2):
     """One event per variant, frame and device, before windowing or normalization."""
+    limits = acceleration_limits(threshold_m_s2)
     norms = acceleration.norm(dim=-1)
-    return [dict(variant=v, frame=t, time_s=t / FPS, placement=PLACEMENTS[j],
-                 norm_m_s2=norms[v, t, j].item())
-            for v, t, j in (norms > threshold_m_s2).nonzero().tolist()]
+    events = []
+    for v, t, j in (norms > norms.new_tensor(limits)).nonzero().tolist():
+        event = dict(variant=v, frame=t, time_s=t / FPS, placement=PLACEMENTS[j],
+                     norm_m_s2=norms[v, t, j].item())
+        if isinstance(threshold_m_s2, dict):
+            event["threshold_m_s2"] = limits[j]
+        events.append(event)
+    return events
 
 
 @torch.no_grad()

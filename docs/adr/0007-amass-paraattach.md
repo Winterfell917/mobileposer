@@ -3,6 +3,33 @@
 2026-12-13，已实现。采用 [八组合标签顺序](../interfaces.md#标签与槽位)，注册独立
 `data.source=amass_paraattach`。旧 `amass` 的六顶点数据、四列距离、安装旋转增强及级联评估保持原协议。
 
+## V7 按佩戴位置校准加速度告警
+
+[默认配置](../../configs/position/amass_paraattach_eight_v7.yaml)保留 V6 的信号、安装、窗口与划分。
+`data.anomaly_thresholds.acceleration_m_s2` 分三组，左右侧共用阈值。新明细的每个加速度事件
+记录 `threshold_m_s2`，汇总中的 `peaks_by_placement` 分别统计六个设备位置的超限帧数。
+[旧配置](../../configs/position/amass_paraattach_eight_v6.yaml)仍可传单个数值，明细和汇总格式保持不变。
+
+在仓库根目录运行 `python -m mobileposer_research.position.data.calibrate_paraattach` 可只读复核。
+[统计脚本](../../mobileposer_research/position/data/calibrate_paraattach.py)按 `data/raw/real_uwb/pos_eight`
+随附的两份冻结清单读取 p01–p05 共 528 个片段。对每台设备仅使用 `motion_valid` 有效的
+30 Hz 线加速度帧，按三轴模长统计，切窗前每帧只计一次。每个位置先对每人计算 P99.99，
+取五人中最高值，再向上取整到 5 m/s² 的整数倍。这是偏保守的复核规则，避免长录制主导分位数。
+
+| 位置 | 有效设备帧 | 最高个人 P99.99 | 实测最大值 | 告警阈值 | 实测超限帧 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 腕表 wrist | 498986 | 95.68 | 115.65 | 100 | 9 |
+| 裤兜 thigh_pocket | 273195 | 88.22 | 98.43 | 90 | 3 |
+| 手持 hand | 225791 | 91.85 | 101.19 | 95 | 2 |
+
+加速度单位均为 m/s²。实测 14 个超限设备帧均出现在开合跳中，超限本身不能判定动作错误。
+本批仅 2 名女性、3 名男性，组内个体差异较大，暂不按性别分别设限。
+真实记录没有同步的 SMPL 关节姿态，旋转跳变阈值仍为 45°，跨帧间隔仍为 2。
+
+统计包含验证人员 p04 和外部测试人员 p05，以上计数是样本内描述。阈值仅影响报告，
+不参与样本筛选、数值裁剪、归一化或训练。若要用于这些环节，应只用对应训练划分另行估计。
+生成与验收合成缓存不依赖这批真实数据。
+
 ## V6 跨帧平滑与异常检测
 
 在 30 Hz 的设备世界位置轨迹上，令 `h = data.smooth_n`，使用
@@ -17,7 +44,7 @@
 - `rotation_jump_deg` 默认 45°。抽帧前对原始 AMASS 前 22 个关节（根朝向和其余局部旋转）
   计算相邻帧的最短相对旋转角。使用单位四元数内积的绝对值，避免轴角在 ±180° 附近产生假跳变。
   阈值按原始帧间隔设置，60 Hz 和 120 Hz 下对应的角速度不同。
-- `acceleration_m_s2` 默认 100 m/s²。平滑、去重力后，在缩放和切窗前检查六个设备的三轴模长。
+- V6 的 `acceleration_m_s2` 统一为 100 m/s²。平滑、去重力后，在缩放和切窗前检查六个设备的三轴模长。
   每个超限的安装变体、帧、设备记一次，连续超限逐帧计数，八种组合共享设备时不重复计数。
 
 构建时在新缓存根目录写入 `anomalies.jsonl`，每条已处理且超限的源动作一行。
@@ -96,7 +123,7 @@ V5 在正向运动学前读取动作的 `gender`，用对应的 SMPL 模板和�
 ## 构建和读取
 
 在仓库根目录使用 mobileposer Python 环境。默认配置见
-[amass_paraattach_eight_v6.yaml](../../configs/position/amass_paraattach_eight_v6.yaml)。
+[amass_paraattach_eight_v7.yaml](../../configs/position/amass_paraattach_eight_v7.yaml)。
 已有缓存可直接运行验收。构建命令只创建新目录，修改参数后需指定新的 `data.out_dir`。
 
 ```bash
@@ -111,14 +138,14 @@ from mobileposer_research.common.paths import resolve_path
 from mobileposer_research.position.data import load_config, load_norm_stats
 from mobileposer_research.position.data.paraattach_dataset import make_paraattach_loaders
 
-cfg = load_config(resolve_path("configs/position/amass_paraattach_eight_v6.yaml"))
+cfg = load_config(resolve_path("configs/position/amass_paraattach_eight_v7.yaml"))
 stats = load_norm_stats(resolve_path(cfg["data"]["out_dir"]) / "norm_stats.pt")
 train, val = make_paraattach_loaders(cfg, stats)
 x, y_watch, y_phone = next(iter(train))
 print(x.shape, y_watch.shape, y_phone.shape)
 ```
 
-训练入口为 `python -m mobileposer_research.position.train --config configs/position/amass_paraattach_eight_v6.yaml`。
+训练入口为 `python -m mobileposer_research.position.train --config configs/position/amass_paraattach_eight_v7.yaml`。
 训练会创建独立 run，默认设备为 CPU。验收只用随机初始化的分类器核对输入和双头输出。
 
 ## 四步实现与验收

@@ -109,7 +109,7 @@ def check(cfg):
     thresholds = data.get("anomaly_thresholds")
     if thresholds:
         reports = _anomaly_reports(root / ANOMALY_LOG)
-        counts = anomaly_counts()
+        counts = anomaly_counts(thresholds["acceleration_m_s2"])
         raw_root = resolve_path(data["raw_dir"])
     for skip in summary["skipped"]:
         # Short clips cannot supply a single second difference. Verify this from the source.

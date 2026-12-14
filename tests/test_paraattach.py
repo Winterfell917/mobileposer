@@ -20,6 +20,7 @@ from artificial_imu.animo.para_imu_attach.core import G
 from mobileposer_research.position.data.build_paraattach import (
     DEFAULT_CONFIG, anomaly_counts, build, count_anomalies, load_smpl_models,
 )
+from mobileposer_research.position.data.calibrate_paraattach import subject_limits
 from mobileposer_research.position.data.check_paraattach import (
     _acceleration_error, _check_hand_tpose, _check_strata, check,
 )
@@ -61,7 +62,12 @@ class ParaAttachTest(unittest.TestCase):
         cfg = load_config(resolve_path(DEFAULT_CONFIG))
         d = cfg["data"]
         self.assertEqual(d["smooth_n"], 2)
-        self.assertEqual(d["anomaly_thresholds"], dict(rotation_jump_deg=45., acceleration_m_s2=100.))
+        limits = dict(wrist=100., thigh_pocket=90., hand=95.)
+        self.assertEqual(d["anomaly_thresholds"], dict(rotation_jump_deg=45., acceleration_m_s2=limits))
+        validate_config(cfg)
+        v6 = load_config(resolve_path("configs/position/amass_paraattach_eight_v6.yaml"))
+        validate_config(v6)
+        self.assertEqual(v6["data"]["anomaly_thresholds"]["acceleration_m_s2"], 100.)
         identity = recipe_id(cfg)
         del d["smooth_n"]
         self.assertEqual(configured_smooth_n(d), 2)
@@ -75,11 +81,39 @@ class ParaAttachTest(unittest.TestCase):
                 validate_config(cfg)
         d["smooth_n"] = 2
         for key, bad in (("rotation_jump_deg", 181), ("acceleration_m_s2", float("nan")),
-                         ("acceleration_m_s2", 0)):
+                         ("acceleration_m_s2", 0), ("acceleration_m_s2", {"wrist": 100}),
+                         ("acceleration_m_s2", dict(limits, hand=True)),
+                         ("acceleration_m_s2", dict(limits, thigh_pocket=-1)),
+                         ("acceleration_m_s2", dict(limits, wrist=float("inf")))):
             d["anomaly_thresholds"] = dict(rotation_jump_deg=45., acceleration_m_s2=100.)
             d["anomaly_thresholds"][key] = bad
             with self.assertRaisesRegex(ValueError, key):
                 validate_config(cfg)
+
+    def test_anomaly_subject_limits(self):
+        # A short recording must still contribute its individual high percentile.
+        result = subject_limits({"a": [np.zeros(100000)], "b": [np.array([92., 92.])]})
+        self.assertEqual(result["threshold_m_s2"], 95)
+        self.assertEqual(result["frames"], 100002)
+        self.assertEqual(result["above_threshold"], 0)
+
+    def test_anomaly_limits_by_placement(self):
+        limits = load_config(resolve_path(DEFAULT_CONFIG))["data"]["anomaly_thresholds"]["acceleration_m_s2"]
+        a = torch.zeros(1, 3, 6, 3)
+        a[0, 0, :, 0] = torch.tensor([100, 100, 90, 90, 95, 95])
+        a[0, 1, :, 0] = 93
+        a[0, 2, :, 0] = 96
+        peaks = acceleration_peaks(a, limits)
+        self.assertEqual([(e["frame"], e["placement"], e["threshold_m_s2"]) for e in peaks],
+                         [(1, "left_thigh_pocket", 90), (1, "right_thigh_pocket", 90),
+                          (2, "left_thigh_pocket", 90), (2, "right_thigh_pocket", 90),
+                          (2, "left_hand", 95), (2, "right_hand", 95)])
+        self.assertEqual(acceleration_peaks(a, 100), [])
+        counts = anomaly_counts(limits)
+        count_anomalies(counts, "test", [], peaks)
+        self.assertEqual(counts["test"]["peaks_by_placement"]["left_thigh_pocket"], 2)
+        self.assertEqual(sum(counts["test"]["peaks_by_placement"].values()), 6)
+        self.assertEqual(sum(counts["train"]["peaks_by_placement"].values()), 0)
 
     def test_rotation_jump_before_decimation(self):
         poses = np.zeros((6, 156))
@@ -99,6 +133,7 @@ class ParaAttachTest(unittest.TestCase):
         a[:, 2, 4, :2] = torch.tensor([80., 80.])
         a[0, 1, 0, 0] = 100.
         peaks = acceleration_peaks(a, 100)
+        self.assertNotIn("threshold_m_s2", peaks[0])
         self.assertEqual([(e["variant"], e["frame"], e["placement"]) for e in peaks],
                          [(0, 2, "left_hand"), (1, 2, "left_hand")])
         self.assertAlmostEqual(peaks[0]["norm_m_s2"], math.hypot(80, 80), places=4)

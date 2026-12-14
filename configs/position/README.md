@@ -1,7 +1,9 @@
 # Position classification configs
 
-合成八组合默认使用 [amass_paraattach_eight_v6.yaml](amass_paraattach_eight_v6.yaml)。
-V6 在 30 Hz 设备位置上用 `data.smooth_n: 2` 做跨帧二阶差分，设为 1 可关闭平滑。
+合成八组合默认使用 [amass_paraattach_eight_v7.yaml](amass_paraattach_eight_v7.yaml)。
+V7 根据五人实测数据，设置腕表、裤兜、手持的加速度告警阈值为 100、90、95 m/s²。
+这些阈值使用了外部测试人员的数据，仅用于诊断。V6 的统一阈值配置仍可使用。
+V6 起在 30 Hz 设备位置上用 `data.smooth_n: 2` 做跨帧二阶差分，设为 1 可关闭平滑。
 `data.anomaly_thresholds` 控制原始关节旋转和合成加速度的报告阈值，超限记录在
 `anomalies.jsonl`，保留原窗口和标签。
 V5 起从 AMASS 的 `gender` 选择 `data.smpl_files` 中的男女模板，模型文件在本地准备。

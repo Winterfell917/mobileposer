@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader, Dataset
 from mobileposer_research.common.paths import resolve_path
 from mobileposer_research.position.placement import EIGHT_PROTOCOL, check_metadata, config_protocol
 from . import make_rms_features
-from .paraattach import FPS, PLACEMENTS, JOINTS, SPLITS, mount_seed, variant_count
+from .paraattach import FPS, PLACEMENTS, JOINTS, SPLITS, acceleration_limits, mount_seed, variant_count
 
 SCHEMA = "amass_paraattach_v1"
 INDEX = "paraattach_index.pt"
@@ -44,11 +44,10 @@ def validate_config(cfg):
         thresholds = d["anomaly_thresholds"]
         if not isinstance(thresholds, dict) or set(thresholds) != {"rotation_jump_deg", "acceleration_m_s2"}:
             raise ValueError("anomaly_thresholds requires rotation_jump_deg and acceleration_m_s2")
-        for key, value in thresholds.items():
-            if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
-                raise ValueError(f"{key} must be finite and positive")
-        if thresholds["rotation_jump_deg"] > 180:
-            raise ValueError("rotation_jump_deg cannot exceed 180 degrees")
+        angle = thresholds["rotation_jump_deg"]
+        if type(angle) not in (int, float) or not math.isfinite(angle) or not 0 < angle <= 180:
+            raise ValueError("rotation_jump_deg must be in (0, 180]")
+        acceleration_limits(thresholds["acceleration_m_s2"])
     for key in ("window_len", "train_stride", "test_stride"):
         if type(d[key]) is not int or d[key] <= 0:
             raise ValueError(f"{key} must be a positive integer")

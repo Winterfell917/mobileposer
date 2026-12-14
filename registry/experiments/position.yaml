@@ -4,6 +4,17 @@ task: watch_phone_position_classification
 # The expanded project target is defined in registry/datasets/real_uwb.yaml;
 # accepting that contract does not upgrade these historical runs.
 existing_experiments_placement_protocol: watch_wrist_phone_pocket_v1
+amass_paraattach_eight_s42_v7:
+  id: position-amass-paraattach-eight-s42-v7
+  status: configured
+  placement_protocol: watch_wrist_phone_hand_pocket_v2
+  config: configs/position/amass_paraattach_eight_v7.yaml
+  data_cache: data/processed/position/amass_paraattach_eight_s42_v7
+  run_dir: runs/position/position-amass-paraattach-eight-s42-v7
+  entrypoint: mobileposer_research.position.data.build_paraattach
+  decision: docs/adr/0007-amass-paraattach.md
+  seed: 42
+  note: Placement-specific diagnostic limits from five real subjects including the external test subject. No clipping or filtering.
 amass_paraattach_eight_s42_v6:
   id: position-amass-paraattach-eight-s42-v6
   status: configured

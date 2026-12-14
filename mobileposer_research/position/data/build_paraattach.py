@@ -18,13 +18,17 @@ from .paraattach import (JOINTS, META, PLACEMENTS, SPLITS, ParaAttach, accelerat
                          configured_smooth_n, extract_motion, region_generator, sample_for_split, simulate)
 from .paraattach_dataset import INDEX, SCHEMA, pair_features, recipe_id, validate_config
 
-DEFAULT_CONFIG = "configs/position/amass_paraattach_eight_v6.yaml"
+DEFAULT_CONFIG = "configs/position/amass_paraattach_eight_v7.yaml"
 ANOMALY_LOG = "anomalies.jsonl"
 
 
-def anomaly_counts():
-    return {split: dict(flagged_motions=0, rotation_motions=0, rotation_jumps=0,
-                        acceleration_motions=0, acceleration_peaks=0) for split in SPLITS}
+def anomaly_counts(acceleration_m_s2=None):
+    counts = {split: dict(flagged_motions=0, rotation_motions=0, rotation_jumps=0,
+                          acceleration_motions=0, acceleration_peaks=0) for split in SPLITS}
+    if isinstance(acceleration_m_s2, dict):
+        for row in counts.values():
+            row["peaks_by_placement"] = dict.fromkeys(PLACEMENTS, 0)
+    return counts
 
 
 def count_anomalies(counts, split, jumps, peaks):
@@ -34,6 +38,9 @@ def count_anomalies(counts, split, jumps, peaks):
     row["rotation_jumps"] += len(jumps)
     row["acceleration_motions"] += bool(peaks)
     row["acceleration_peaks"] += len(peaks)
+    if "peaks_by_placement" in row:
+        for peak in peaks:
+            row["peaks_by_placement"][peak["placement"]] += 1
 
 
 def load_smpl_models(data):
@@ -133,7 +140,7 @@ def build(cfg):
     out.mkdir(parents=True, exist_ok=False)
     (out / "motions").mkdir()
     if thresholds:
-        anomalies = anomaly_counts()
+        anomalies = anomaly_counts(thresholds["acceleration_m_s2"])
         (out / ANOMALY_LOG).touch(exist_ok=False)
     moments = TrainingMoments()
     records, skipped, recovered = [], [], []
